@@ -1,0 +1,55 @@
+<resources>
+    <string name="app_name">Westend Calling</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="skip">Skip</string>
+    <string name="previous">Previous</string>
+    <string name="next">Next</string>
+    <string name="welcome_screen_title_1">WELCOME TO THE WEST END CALLING VOTING APP</string>
+    <string name="welcome_screen_description_1">West End Calling is a competition for young musical theater performers in the UK. Using our app, voting for your favorite performers couldn’t be easier.</string>
+    <string name="welcome_screen_title_2">GET YOUR TICKETS</string>
+    <string name="welcome_screen_description_2">Purchase tickets from our website and receive a unique voting code. 1 ticket = 2 votes.</string>
+    <string name="welcome_screen_title_3">WATCH THE SHOW</string>
+    <string name="welcome_screen_description_3">Sit back and enjoy the show, making sure you keep track of your favourite performances.</string>
+    <string name="welcome_screen_title_4">TIME TO VOTE</string>
+    <string name="welcome_screen_description_4">When the show has finished, you have 5 minutes to select the performers who you’d like to go through to the next round!</string>
+    <string name="get_started">Get Started</string>
+    <string name="alert">Alert</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="message_no_internet">No Internet Connection</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="welcome">Welcome!</string>
+    <string name="email">Email</string>
+    <string name="your_email">Your Email</string>
+    <string name="your_password">Your Password</string>
+    <string name="password">Password</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="login">Login</string>
+    <string name="dont_have_account">Don\'t have an account?</string>
+    <string name="sign_up"> Sign Up</string>
+    <string name="hello">Hello!</string>
+    <string name="register_to_get_start">Register to get started</string>
+    <string name="first_name">First Name</string>
+    <string name="last_name">Last Name</string>
+    <string name="conf_password">Confirm Password</string>
+    <string name="term_of_service">Term of Service and Privacy Policy</string>
+    <string name="privacy_policy">Privacy Policy\n</string>
+    <string name="register">Register</string>
+    <string name="already_have_account">Already have an account?</string>
+    <string name="forgot_description">Don\'t worry - it happens! Please enter the email address linked with your account</string>
+    <string name="send_otp">Send One-Time Passcode</string>
+    <string name="remember_password">Remember Password?</string>
+    <string name="otp_verification">OTP Verifivation</string>
+    <string name="otp_description">Enter the verification code we just sent to your email address</string>
+    <string name="verify">Verify</string>
+    <string name="did_not_receive">Didn’t receive a code?</string>
+    <string name="resend"> Resend</string>
+    <string name="create_password">Create New Password</string>
+    <string name="password_description">Your new password must be different to those used previously.</string>
+    <string name="new_password">New Password</string>
+    <string name="reset">Reset</string>
+    <string name="password_changed">Password Changed!</string>
+    <string name="changed_successfully">Your password has been changed successfully.</string>
+    <string name="back_to_login">Back to Login</string>
+</resources>

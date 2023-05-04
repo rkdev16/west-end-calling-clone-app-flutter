@@ -68,4 +68,13 @@
         android:name="com.westendcalling.fragments.SuccessfullyChangePasswordFragment"
         android:label="fragment_successfully_change_password"
         tools:layout="@layout/fragment_successfully_change_password" />
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.westendcalling.dashboard.DashboardFragment"
+        android:label="fragment_dashboard"
+        tools:layout="@layout/fragment_dashboard" />
+
+
+    <action android:id="@+id/action_global_dashboardFragment"
+        app:destination="@id/dashboardFragment"/>
 </navigation>

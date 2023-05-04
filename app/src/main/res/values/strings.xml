@@ -52,4 +52,24 @@
     <string name="password_changed">Password Changed!</string>
     <string name="changed_successfully">Your password has been changed successfully.</string>
     <string name="back_to_login">Back to Login</string>
+    <string name="vote_remaining">Vote Remaining: 2</string>
+    <string name="enter_your_ticket">Enter your ticket code to claim your votes</string>
+    <string name="ticket_description">Enter your unique ticket code below to add votes to your account. Each ticket gives you 2 votes which must be used on different contestants in the same show.</string>
+    <string name="enter_code">Enter Code</string>
+    <string name="apply">Apply</string>
+    <string name="shows">Shows</string>
+    <string name="show_info">Show Info</string>
+    <string name="home">Home</string>
+    <string name="vote">Vote</string>
+    <string name="result">Result</string>
+    <string name="profile">Profile</string>
+    <string name="vote_for_contestant">Vote for your favourite contestants below</string>
+    <string name="vote_for_contestant_description">Select two contestants and then tap ’Vote’ to submit your votes. If you have more than 2 votes, repeat this process.</string>
+    <string name="today_show">Today\'s Shows</string>
+    <string name="view_result">View Result</string>
+    <string name="previous_show">Past Shows</string>
+    <string name="star">************</string>
+    <string name="change_password">Change password</string>
+    <string name="logout">Logout</string>
+    <string name="sign_out">Sign Out</string>
 </resources>

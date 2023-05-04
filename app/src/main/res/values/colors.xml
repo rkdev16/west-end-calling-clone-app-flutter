@@ -6,7 +6,16 @@
     <color name="teal_200">#FF03DAC5</color>
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
+    <color name="black_50">#80000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="color_primary">#409BE0</color>
     <color name="yellow">#FFFC00</color>
+    <color name="blue">#D9266EFC</color>
+    <color name="color_39">#393939</color>
+    <color name="color_D1">#D1D1D1</color>
+    <color name="color_77">#777777</color>
+    <color name="color_F9">#F9F9F9</color>
+    <color name="color_F5">#F5F5F5</color>
+    <color name="color_62">#626262</color>
+    <color name="color_E6">#E6332A</color>
 </resources>

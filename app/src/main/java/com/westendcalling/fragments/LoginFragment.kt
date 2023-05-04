@@ -9,6 +9,7 @@ import android.view.WindowManager
 import androidx.navigation.fragment.findNavController
 import com.chirp.utils.extentions.hideKeyboard
 import com.chirp.utils.extentions.setSafeOnClickListener
+import com.westendcalling.NavGraphDirections
 import com.westendcalling.R
 import com.westendcalling.databinding.FragmentLoginBinding
 
@@ -47,6 +48,11 @@ private lateinit var binding : FragmentLoginBinding
 
         binding.btForgotPassword.setSafeOnClickListener {
             val direction = LoginFragmentDirections.actionLoginFragmentToForgotPasswordFragment()
+            findNavController().navigate(direction)
+        }
+
+        binding.btLogin.setOnClickListener {
+            val direction  = NavGraphDirections.actionGlobalDashboardFragment()
             findNavController().navigate(direction)
         }
     }

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="CustomCardBottom32" parent="@style/Widget.MaterialComponents.CardView">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay_card_custom_corners</item>
+    </style>
+
+
+    <style name="ShapeAppearanceOverlay_card_custom_corners" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopRight">0dp</item>
+        <item name="cornerSizeTopLeft">0dp</item>
+        <item name="cornerSizeBottomRight">32dp</item>
+        <item name="cornerSizeBottomLeft">32dp</item>
+    </style>
+
+    <style name="ShapeAppearance.App.Small_round_20" parent="ShapeAppearance.MaterialComponents.SmallComponent">
+        <item name="cornerSizeTopLeft">20dp</item>
+        <item name="cornerSizeTopRight">20dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+        <item name="cornerFamily">rounded</item>
+    </style>
+
+
+
+
+    <style name="EditTextStyle2" parent="Widget.Design.TextInputLayout">
+    <item name="android:layout_width">0dp</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:background">@drawable/bg_et_stroke_white_8</item>
+    <item name="android:textColor">@color/white</item>
+    <item name="fontFamily">@font/poppins_regular</item>
+    <item name="colorAccent">@color/white</item>
+    <item name="colorPrimary">@color/white</item>
+    <item name="colorPrimaryVariant">@color/white</item>
+    <item name="colorOnPrimary">@color/white</item>
+    <item name="colorPrimaryDark">@color/white</item>
+        <item name="android:padding">16dp</item>
+        <item name="android:textSize">15sp</item>
+    <item name="android:gravity">center|left</item>
+    <item name="android:textColorHint">@color/white</item>
+    <item name="android:textAppearance">@style/TextAppearance.AppCompat.Body1</item>
+    </style>
+</resources>

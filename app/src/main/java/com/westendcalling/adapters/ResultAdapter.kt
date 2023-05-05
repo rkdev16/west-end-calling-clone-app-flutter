@@ -3,12 +3,13 @@ package com.westendcalling.adapters
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.chirp.utils.extentions.setSafeOnClickListener
 import com.westendcalling.databinding.AdapterHomeShowsBinding
 import com.westendcalling.databinding.AdapterResultBinding
 import com.westendcalling.models.TestingResModel
 
 class ResultAdapter  : RecyclerView.Adapter<ResultAdapter.ResultViewHolder>() {
-
+private var mCallback : ResultAdapter.IResult?=null
     val data = arrayListOf(
         TestingResModel("Manchester Heat 1"),
         TestingResModel("Manchester Heat 2"),
@@ -22,6 +23,10 @@ class ResultAdapter  : RecyclerView.Adapter<ResultAdapter.ResultViewHolder>() {
         RecyclerView.ViewHolder(binding.root) {
         fun bindView(testingResModel: TestingResModel) {
             binding.tvShowsName.text = testingResModel.testing
+
+            binding.btResult.setSafeOnClickListener {
+                mCallback?.onResultClick(adapterPosition)
+            }
         }
     }
 
@@ -37,5 +42,16 @@ class ResultAdapter  : RecyclerView.Adapter<ResultAdapter.ResultViewHolder>() {
 
     override fun onBindViewHolder(holder: ResultViewHolder, position: Int) {
         holder.bindView(data[position])
+    }
+
+
+
+
+    fun setonResultClickListener(callback : IResult){
+        mCallback = callback
+
+    }
+    interface IResult{
+        fun onResultClick(position: Int)
     }
 }

@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/img_bg"
+    tools:context=".fragments.VotingFragment">
+
+    <ImageView
+        android:id="@+id/iv_back"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="32dp"
+        android:src="@drawable/ic_back"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="contentDescription" />
+
+
+    <ImageView
+        android:id="@+id/iv_logo"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:layout_marginTop="52dp"
+        android:src="@drawable/ic_westend_vote"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/iv_back"
+        tools:ignore="contentDescription" />
+
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/iv_winner"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="40dp"
+        android:layout_marginEnd="40dp"
+        android:scaleType="centerCrop"
+        android:layout_marginTop="16dp"
+        android:src="@drawable/img_voting"
+        app:layout_constraintDimensionRatio="16:9"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/iv_logo"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.App.Small_round_8" />
+
+    <TextView
+        android:id="@+id/tv_voting"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:fontFamily="@font/poppins_semi_bold"
+        android:gravity="center"
+        android:text="@string/thanks_for_voting"
+        android:textColor="@color/white"
+        android:textSize="18sp"
+        android:textAllCaps="true"
+        app:layout_constraintEnd_toEndOf="@+id/iv_winner"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toStartOf="@+id/iv_winner"
+        app:layout_constraintTop_toBottomOf="@+id/iv_winner" />
+
+    <TextView
+        android:id="@+id/tv_voting_description"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/poppins_regular"
+        android:gravity="center"
+        android:text="@string/voting_description"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="@+id/tv_voting"
+        app:layout_constraintStart_toStartOf="@+id/tv_voting"
+        app:layout_constraintTop_toBottomOf="@+id/tv_voting" />
+
+    <ImageView
+        android:id="@+id/iv_facebook"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginTop="32dp"
+        android:src="@drawable/ic_facebook_logo"
+        android:layout_marginEnd="8dp"
+        app:layout_constraintEnd_toStartOf="@+id/iv_instagram"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintHorizontal_chainStyle="packed"
+        app:layout_constraintStart_toStartOf="@+id/tv_voting_description"
+        app:layout_constraintTop_toBottomOf="@+id/tv_voting_description"
+        tools:ignore="contentDescription" />
+
+    <ImageView
+        android:id="@+id/iv_instagram"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:src="@drawable/ic_instagram"
+        app:layout_constraintBottom_toBottomOf="@+id/iv_facebook"
+        app:layout_constraintEnd_toStartOf="@+id/iv_twitter"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@+id/iv_facebook"
+        app:layout_constraintTop_toTopOf="@+id/iv_facebook"
+        tools:ignore="contentDescription" />
+
+    <ImageView
+        android:id="@+id/iv_twitter"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:src="@drawable/ic_twitter"
+         android:layout_marginEnd="8dp"
+        android:layout_marginStart="8dp"
+        app:layout_constraintBottom_toBottomOf="@+id/iv_instagram"
+        app:layout_constraintEnd_toStartOf="@+id/iv_tiktok"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@+id/iv_instagram"
+        app:layout_constraintTop_toTopOf="@+id/iv_instagram"
+        tools:ignore="contentDescription" />
+
+    <ImageView
+        android:id="@+id/iv_tiktok"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:src="@drawable/ic_tiktok"
+
+        app:layout_constraintBottom_toBottomOf="@+id/iv_twitter"
+        app:layout_constraintEnd_toStartOf="@+id/iv_youtube"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@+id/iv_twitter"
+        app:layout_constraintTop_toTopOf="@+id/iv_twitter"
+        tools:ignore="contentDescription" />
+
+    <ImageView
+        android:id="@+id/iv_youtube"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:src="@drawable/ic_youtube"
+        android:layout_marginStart="8dp"
+        app:layout_constraintBottom_toBottomOf="@+id/iv_tiktok"
+        app:layout_constraintEnd_toEndOf="@+id/tv_voting_description"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@+id/iv_tiktok"
+        app:layout_constraintTop_toTopOf="@+id/iv_tiktok"
+        tools:ignore="contentDescription" />
+
+    <TextView
+        android:id="@+id/tv_compition_info"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/poppins_regular"
+        android:gravity="center"
+        android:layout_marginTop="16dp"
+        android:text="@string/compition_description"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="@+id/tv_voting"
+        app:layout_constraintStart_toStartOf="@+id/tv_voting"
+        app:layout_constraintTop_toBottomOf="@+id/iv_facebook" />
+
+
+    <Button
+        android:id="@+id/bt_westend_calling"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:backgroundTint="@color/yellow"
+        android:fontFamily="@font/poppins_semi_bold"
+        android:text="@string/west_end_calling"
+        android:layout_marginTop="16dp"
+        android:textColor="@color/color_5F"
+        app:cornerRadius="8dp"
+        android:textSize="15sp"
+        app:layout_constraintEnd_toEndOf="@+id/tv_compition_info"
+        app:layout_constraintStart_toStartOf="@+id/tv_compition_info"
+        app:layout_constraintTop_toBottomOf="@+id/tv_compition_info" />
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

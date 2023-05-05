@@ -20,11 +20,10 @@
     <ImageView
         android:id="@+id/ic_welcome_bg"
         android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_height="180dp"
         android:scaleType="fitXY"
-        android:layout_marginTop="-62dp"
         android:src="@drawable/img_welcome_bg"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toBottomOf="@+id/iv_image"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/iv_image"

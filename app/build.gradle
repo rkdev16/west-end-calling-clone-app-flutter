@@ -96,4 +96,8 @@ dependencies {
 
     // tab indicator
     implementation 'com.tbuonomo:dotsindicator:4.3'
+
+
+    //gif view
+    implementation 'pl.droidsonroids.gif:android-gif-drawable:1.2.17'
 }

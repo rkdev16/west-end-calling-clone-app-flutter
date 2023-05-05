@@ -6,17 +6,24 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
+import androidx.navigation.NavController
+import androidx.navigation.findNavController
+import androidx.navigation.fragment.findNavController
+import com.chirp.utils.extentions.setSafeOnClickListener
+import com.westendcalling.NavGraphDirections
 import com.westendcalling.R
 import com.westendcalling.adapters.ResultAdapter
 import com.westendcalling.databinding.FragmentResultBinding
+import okhttp3.internal.wait
 
-class ResultFragment : Fragment() {
+class ResultFragment : Fragment() ,ResultAdapter.IResult{
     private lateinit var binding : FragmentResultBinding
     private var mResultAdapter : ResultAdapter ?= null
-
+    private val mainNavController : NavController? by lazy { activity?.findNavController(R.id.nav_host_fragment) }
    override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
      mResultAdapter = ResultAdapter()
+       mResultAdapter?.setonResultClickListener(this)
     }
 
     override fun onCreateView(
@@ -42,6 +49,15 @@ class ResultFragment : Fragment() {
     }
 
     private fun setupClickListener() {
+        binding.ivNotification.setSafeOnClickListener {
+            val direction = NavGraphDirections.actionGlobalNotificationFragment()
+            mainNavController?.navigate(direction)
+        }
 
+    }
+
+    override fun onResultClick(position: Int) {
+        val direction = NavGraphDirections.actionGlobalWinnerFragment()
+        mainNavController?.navigate(direction)
     }
 }

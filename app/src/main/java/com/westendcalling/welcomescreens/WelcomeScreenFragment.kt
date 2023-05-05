@@ -118,10 +118,12 @@ class WelcomeScreenFragment : Fragment() {
 
     private fun setupClickListener() {
 
-
+        binding.tvSkip.setSafeOnClickListener {
+            val directions = NavGraphDirections.actionGlobalLoginFragment()
+            findNavController().navigate(directions)
+        }
         binding.btNext.setSafeOnClickListener {
             var currentPage = binding.viewPagerWelcomeScreen.currentItem
-            Toast.makeText(requireContext(), "${binding.viewPagerWelcomeScreen.currentItem}", Toast.LENGTH_SHORT).show()
             when(currentPage){
                 1 ->{
                     binding.viewPagerWelcomeScreen.setCurrentItem(++currentPage, true)

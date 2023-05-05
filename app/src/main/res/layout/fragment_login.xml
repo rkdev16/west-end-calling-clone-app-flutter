@@ -204,18 +204,12 @@
         android:layout_height="wrap_content"
         android:fontFamily="@font/poppins_semi_bold"
         android:text="@string/sign_up"
+        android:layout_marginStart="4dp"
         android:textColor="@color/white"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/tv_have_account"
         app:layout_constraintTop_toTopOf="@+id/tv_have_account" />
-
-
-
-
-
-
-
 
 
 

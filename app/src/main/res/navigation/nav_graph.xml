@@ -12,13 +12,21 @@
         tools:layout="@layout/fragment_splash" >
         <action
             android:id="@+id/action_splashFragment_to_welcomeScreenFragment"
-            app:destination="@id/welcomeScreenFragment" />
+            app:destination="@id/welcomeScreenFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true"
+            app:launchSingleTop="true"/>
     </fragment>
     <fragment
         android:id="@+id/welcomeScreenFragment"
         android:name="com.westendcalling.welcomescreens.WelcomeScreenFragment"
         android:label="fragment_welcome_screen"
-        tools:layout="@layout/fragment_welcome_screen" />
+        tools:layout="@layout/fragment_welcome_screen"
+      />
     <fragment
         android:id="@+id/loginFragment"
         android:name="com.westendcalling.fragments.LoginFragment"
@@ -26,12 +34,28 @@
         tools:layout="@layout/fragment_login" >
         <action
             android:id="@+id/action_loginFragment_to_signUpFragment"
-            app:destination="@id/signUpFragment" />
+            app:destination="@id/signUpFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"/>
         <action
             android:id="@+id/action_loginFragment_to_forgotPasswordFragment"
-            app:destination="@id/forgotPasswordFragment" />
+            app:destination="@id/forgotPasswordFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"/>
     </fragment>
-    <action android:id="@+id/action_global_loginFragment" app:destination="@id/loginFragment" />
+    <action android:id="@+id/action_global_loginFragment"
+        app:destination="@id/loginFragment"
+        app:enterAnim="@anim/slide_in_right"
+        app:exitAnim="@anim/slide_out_left"
+        app:popEnterAnim="@anim/slide_in_left"
+        app:popExitAnim="@anim/slide_out_right"
+        app:popUpTo="@id/nav_graph"
+        app:popUpToInclusive="true"
+        app:launchSingleTop="true"/>
     <fragment
         android:id="@+id/signUpFragment"
         android:name="com.westendcalling.fragments.SignUpFragment"
@@ -43,7 +67,11 @@
         tools:layout="@layout/fragment_forgot_password" >
         <action
             android:id="@+id/action_forgotPasswordFragment_to_verifyOtpFragment"
-            app:destination="@id/verifyOtpFragment" />
+            app:destination="@id/verifyOtpFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"/>
     </fragment>
     <fragment
         android:id="@+id/verifyOtpFragment"
@@ -52,7 +80,11 @@
         tools:layout="@layout/fragment_verify_otp" >
         <action
             android:id="@+id/action_verifyOtpFragment_to_createPasswordFragment"
-            app:destination="@id/createPasswordFragment" />
+            app:destination="@id/createPasswordFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"/>
     </fragment>
     <fragment
         android:id="@+id/createPasswordFragment"
@@ -61,7 +93,11 @@
         tools:layout="@layout/fragment_create_password" >
         <action
             android:id="@+id/action_createPasswordFragment_to_successfullyChangePasswordFragment"
-            app:destination="@id/successfullyChangePasswordFragment" />
+            app:destination="@id/successfullyChangePasswordFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"/>
     </fragment>
     <fragment
         android:id="@+id/successfullyChangePasswordFragment"
@@ -76,5 +112,75 @@
 
 
     <action android:id="@+id/action_global_dashboardFragment"
-        app:destination="@id/dashboardFragment"/>
+        app:destination="@id/dashboardFragment"
+        app:enterAnim="@anim/slide_in_right"
+        app:exitAnim="@anim/slide_out_left"
+        app:popEnterAnim="@anim/slide_in_left"
+        app:popExitAnim="@anim/slide_out_right"
+        app:popUpTo="@id/nav_graph"
+        app:popUpToInclusive="true"
+        app:launchSingleTop="true"/>
+    <fragment
+        android:id="@+id/changePasswordFragment"
+        android:name="com.westendcalling.fragments.ChangePasswordFragment"
+        android:label="fragment_change_password"
+        tools:layout="@layout/fragment_change_password" />
+    <action android:id="@+id/action_global_changePasswordFragment"
+        app:destination="@id/changePasswordFragment"
+        app:enterAnim="@anim/slide_in_right"
+        app:exitAnim="@anim/slide_out_left"
+        app:popEnterAnim="@anim/slide_in_left"
+        app:popExitAnim="@anim/slide_out_right"/>
+    <fragment
+        android:id="@+id/notificationFragment"
+        android:name="com.westendcalling.fragments.NotificationFragment"
+        android:label="fragment_notification"
+        tools:layout="@layout/fragment_notification" />
+    <action android:id="@+id/action_global_notificationFragment"
+        app:destination="@id/notificationFragment"
+        app:enterAnim="@anim/slide_in_right"
+        app:exitAnim="@anim/slide_out_left"
+        app:popEnterAnim="@anim/slide_in_left"
+        app:popExitAnim="@anim/slide_out_right"/>
+    <fragment
+        android:id="@+id/votingFragment"
+        android:name="com.westendcalling.fragments.VotingFragment"
+        android:label="fragment_voting"
+        tools:layout="@layout/fragment_voting" >
+
+        <argument
+            android:name="fromWinnerScreen"
+            app:argType="boolean" />
+    </fragment>
+    <action android:id="@+id/action_global_votingFragment"
+        app:destination="@id/votingFragment"
+        app:enterAnim="@anim/slide_in_right"
+        app:exitAnim="@anim/slide_out_left"
+        app:popEnterAnim="@anim/slide_in_left"
+        app:popExitAnim="@anim/slide_out_right"/>
+    <fragment
+        android:id="@+id/winnerFragment"
+        android:name="com.westendcalling.fragments.WinnerFragment"
+        android:label="fragment_winner"
+        tools:layout="@layout/fragment_winner" />
+    <action android:id="@+id/action_global_winnerFragment"
+        app:destination="@id/winnerFragment"
+        app:enterAnim="@anim/slide_in_right"
+        app:exitAnim="@anim/slide_out_left"
+        app:popEnterAnim="@anim/slide_in_left"
+        app:popExitAnim="@anim/slide_out_right"/>
+    <fragment
+        android:id="@+id/showsDetailFragment"
+        android:name="com.westendcalling.fragments.ShowsDetailFragment"
+        android:label="fragment_shows_detail"
+        tools:layout="@layout/fragment_shows_detail" />
+
+
+
+    <action android:id="@+id/action_global_showsDetailFragment"
+        app:destination="@id/showsDetailFragment"
+        app:enterAnim="@anim/slide_in_right"
+        app:exitAnim="@anim/slide_out_left"
+        app:popEnterAnim="@anim/slide_in_left"
+        app:popExitAnim="@anim/slide_out_right"/>
 </navigation>

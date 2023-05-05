@@ -1,11 +1,14 @@
 package com.westendcalling.fragments
 
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffColorFilter
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
+import androidx.core.content.ContextCompat
 import androidx.navigation.fragment.findNavController
 import com.chirp.utils.extentions.hideKeyboard
 import com.chirp.utils.extentions.setSafeOnClickListener

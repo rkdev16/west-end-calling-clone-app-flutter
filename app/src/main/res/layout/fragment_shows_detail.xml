@@ -72,7 +72,7 @@
             <ImageView
                 android:id="@+id/iv_westend_logo"
                 android:layout_width="0dp"
-                android:layout_height="50dp"
+                android:layout_height="60dp"
                 android:layout_marginTop="16dp"
                 android:src="@drawable/ic_westend_vote"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -80,7 +80,7 @@
                 app:layout_constraintTop_toTopOf="parent"
                 tools:ignore="contentDescription" />
 
-            <ImageView
+   <!--         <ImageView
                 android:id="@+id/iv_theatre_logo"
                 android:layout_width="45dp"
                 android:layout_height="45dp"
@@ -103,22 +103,39 @@
                 android:textSize="18sp"
                 app:layout_constraintEnd_toStartOf="@+id/gl_end"
                 app:layout_constraintStart_toEndOf="@+id/iv_theatre_logo"
-                app:layout_constraintTop_toTopOf="@+id/iv_theatre_logo" />
-
-            <TextView
-                android:id="@+id/tv_date"
+                app:layout_constraintTop_toTopOf="@+id/iv_theatre_logo" />-->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/mcv_theatre"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_regular"
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="10dp"
+                app:cardElevation="4dp"
+                app:layout_constraintEnd_toEndOf="@id/gl_end"
+                app:layout_constraintStart_toStartOf="@+id/gl_start"
+                app:layout_constraintTop_toBottomOf="@+id/iv_westend_logo" >
+            <TextView
+                android:id="@+id/tv_date"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_medium"
                 android:gravity="start"
+                android:layout_margin="16dp"
                 android:includeFontPadding="false"
-                android:text="23 June 2023 2:00 PM"
-                android:textColor="@color/black"
-                android:textSize="12sp"
-                app:layout_constraintEnd_toStartOf="@+id/gl_end"
-                app:layout_constraintStart_toStartOf="@+id/tv_title"
-                app:layout_constraintTop_toBottomOf="@+id/tv_title" />
-
+                android:text="Where? Hope Mill Theatre, Mancheste When? 23rd June 2024 Show time? 2:00PM"
+                android:textColor="@color/black_60"
+                android:textSize="12sp" />
+            </com.google.android.material.card.MaterialCardView>
+<com.google.android.material.card.MaterialCardView
+    android:id="@+id/mcv_judges"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="16dp"
+    app:cardCornerRadius="10dp"
+    app:cardElevation="4dp"
+    app:layout_constraintEnd_toEndOf="@id/gl_end"
+    app:layout_constraintStart_toStartOf="@+id/gl_start"
+    app:layout_constraintTop_toBottomOf="@+id/mcv_theatre" >
 
             <TextView
                 android:id="@+id/tv_Judges_header"
@@ -127,6 +144,7 @@
                 android:layout_marginTop="16dp"
                 android:fontFamily="@font/poppins_semi_bold"
                 android:gravity="center"
+                android:layout_marginStart="16dp"
                 android:includeFontPadding="false"
                 android:text="@string/judges"
                 android:textColor="@color/color_primary"
@@ -136,9 +154,13 @@
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rv_judges"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:paddingTop="16dp"
+                android:layout_marginTop="40dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginBottom="16dp"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                 app:layout_constraintEnd_toStartOf="@+id/gl_end"
                 app:layout_constraintStart_toStartOf="@+id/gl_start"
@@ -146,32 +168,54 @@
                 tools:itemCount="2"
                 tools:listitem="@layout/adapter_judges" />
 
+</com.google.android.material.card.MaterialCardView>
 
-            <TextView
-                android:id="@+id/tv_contestant_header"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:fontFamily="@font/poppins_semi_bold"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:text="@string/contestant"
-                android:textColor="@color/color_primary"
-                android:textSize="16sp"
-                app:layout_constraintStart_toStartOf="@+id/gl_start"
-                app:layout_constraintTop_toBottomOf="@+id/rv_judges" />
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rv_contestant"
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/mcv_contestant"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:paddingTop="16dp"
-                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                app:layout_constraintEnd_toStartOf="@+id/gl_end"
+                android:layout_marginTop="16dp"
+                app:cardElevation="4dp"
+                app:cardCornerRadius="10dp"
+                android:layout_marginBottom="16dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="@id/gl_end"
                 app:layout_constraintStart_toStartOf="@+id/gl_start"
-                app:layout_constraintTop_toBottomOf="@+id/tv_contestant_header"
-                tools:itemCount="4"
-                tools:listitem="@layout/adapter_contestant" />
+                app:layout_constraintTop_toBottomOf="@+id/mcv_judges">
+
+
+                <TextView
+                    android:id="@+id/tv_contestant_header"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="@font/poppins_semi_bold"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:text="@string/contestant"
+                    android:textColor="@color/color_primary"
+                    android:textSize="16sp"
+                    app:layout_constraintStart_toStartOf="@+id/gl_start"
+                    app:layout_constraintTop_toBottomOf="@+id/mcv_judges" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rv_contestant"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="32dp"
+                    android:layout_marginEnd="16dp"
+                    android:paddingTop="16dp"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    app:layout_constraintEnd_toStartOf="@+id/gl_end"
+                    app:layout_constraintStart_toStartOf="@+id/gl_start"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_contestant_header"
+                    tools:itemCount="4"
+                    tools:listitem="@layout/adapter_contestant" />
+
+            </com.google.android.material.card.MaterialCardView>
 
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/gl_start"
@@ -194,17 +238,17 @@
         android:layout_width="0dp"
         android:layout_height="50dp"
         android:layout_marginBottom="16dp"
-        android:background="@drawable/button_gradient"
         android:fontFamily="@font/poppins_semi_bold"
         android:layout_marginStart="32dp"
         android:layout_marginEnd="32dp"
-        android:text="@string/apply"
+        android:text="@string/vote_here"
         android:textAppearance="@style/TextAppearance.MaterialComponents.Body2"
         android:textColor="@color/white"
         app:cornerRadius="8dp"
         app:layout_constraintBottom_toTopOf="@+id/iv_facebook"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
+        android:background="@drawable/button_gradient"
         app:shapeAppearance="@drawable/button_gradient" />
 
 
@@ -212,7 +256,7 @@
                 android:id="@+id/iv_facebook"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
-                android:layout_marginEnd="8dp"
+                android:layout_marginEnd="16dp"
                 android:layout_marginBottom="32dp"
                 android:src="@drawable/ic_facebook_logo"
                 app:layout_constraintBottom_toBottomOf="parent"
@@ -238,8 +282,8 @@
                 android:id="@+id/iv_twitter"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
-                android:layout_marginStart="8dp"
-                android:layout_marginEnd="8dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
                 android:src="@drawable/ic_twitter"
                 app:layout_constraintBottom_toBottomOf="@+id/iv_instagram"
                 app:layout_constraintEnd_toStartOf="@+id/iv_tiktok"
@@ -265,7 +309,7 @@
                 android:id="@+id/iv_youtube"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
-                android:layout_marginStart="8dp"
+                android:layout_marginStart="16dp"
                 android:src="@drawable/ic_youtube"
                 app:layout_constraintBottom_toBottomOf="@+id/iv_tiktok"
                 app:layout_constraintEnd_toEndOf="@+id/bt_vote_here"

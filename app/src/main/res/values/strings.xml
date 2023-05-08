@@ -5,8 +5,8 @@
     <string name="skip">Skip</string>
     <string name="previous">Previous</string>
     <string name="next">Next</string>
-    <string name="welcome_screen_title_1">WELCOME TO THE WEST END CALLING VOTING APP</string>
-    <string name="welcome_screen_description_1">West End Calling is a competition for young musical theater performers in the UK. Using our app, voting for your favorite performers couldn’t be easier.</string>
+    <string name="welcome_screen_title_1">WELCOME TO OUR VOTING APP</string>
+    <string name="welcome_screen_description_1">West End Calling is a competition for young musical theatre performers in the UK. Use our app to vote for your favourite performers!</string>
     <string name="welcome_screen_title_2">GET YOUR TICKETS</string>
     <string name="welcome_screen_description_2">Purchase tickets from our website and receive a unique voting code. 1 ticket = 2 votes.</string>
     <string name="welcome_screen_title_3">WATCH THE SHOW</string>
@@ -33,7 +33,7 @@
     <string name="first_name">First Name</string>
     <string name="last_name">Last Name</string>
     <string name="conf_password">Confirm Password</string>
-    <string name="term_of_service">Term of Service and Privacy Policy</string>
+    <string name="term_of_service">I agree to the <b>Term of Service</b> and <b>Privacy Policy</b></string>
     <string name="privacy_policy">Privacy Policy\n</string>
     <string name="register">Register</string>
     <string name="already_have_account">Already have an account?</string>
@@ -85,8 +85,10 @@
     <string name="congratulation">CONGRATULATION</string>
     <string name="winner">Winner</string>
     <string name="runner_up">Runner up</string>
-    <string name="vote_added">Vote Added</string>
+    <string name="vote_added">Votes Added</string>
     <string name="okk">Ok</string>
     <string name="contestant">Contestants</string>
     <string name="thanks_for_watching">Thanks For Watching!</string>
+    <string name="vote_here">Vote Here</string>
+    <string name="resetPassword">Reset Password</string>
 </resources>

@@ -4,14 +4,25 @@
         <!-- Primary brand color. -->
         <item name="colorPrimary">@color/color_primary</item>
         <item name="colorPrimaryVariant">@color/purple_200</item>
-        <item name="colorOnPrimary">@color/black</item>
-        <!-- Secondary brand color. -->
-        <item name="colorSecondary">@color/black</item>
-        <item name="colorSecondaryVariant">@color/black</item>
-        <item name="colorOnSecondary">@color/black</item>
+            <item name="colorOnPrimary">@color/black</item>
+            <!-- Secondary brand color. -->
+            <item name="colorSecondary">@color/black</item>
+            <item name="colorSecondaryVariant">@color/black</item>
+            <item name="colorOnSecondary">@color/black</item>
         <!-- Status bar color. -->
         <item name="android:statusBarColor">@color/color_primary</item>
+
         <!-- Customize your theme here. -->
+
     </style>
+
+
+
+
+    <style name="EditTextTheme" parent="Theme.WestendCalling">
+        <item name="colorSecondary">@color/white</item>
+
+    </style>
+
 
 </resources>

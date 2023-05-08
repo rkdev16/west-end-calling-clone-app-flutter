@@ -7,6 +7,8 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="black_50">#80000000</color>
+    <color name="black_60">#99000000</color>
+    <color name="black_10">#1A000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="color_primary">#409BE0</color>
     <color name="yellow">#FFFC00</color>
@@ -23,4 +25,5 @@
     <color name="color_6C">#6C6C6C</color>
     <color name="color_5F">#5F5F5F</color>
     <color name="color_fb">#FBA428</color>
+    <color name="color_D2">#D2D2D2</color>
 </resources>

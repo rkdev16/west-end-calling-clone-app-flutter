@@ -41,7 +41,7 @@ class SplashFragment : Fragment() {
         Handler(Looper.getMainLooper()).postDelayed({
             val direction = SplashFragmentDirections.actionSplashFragmentToWelcomeScreenFragment()
             findNavController().navigate(direction)
-        }, 2000)
+        }, 3000)
     }
 
 }

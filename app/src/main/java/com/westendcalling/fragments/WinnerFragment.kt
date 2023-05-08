@@ -33,9 +33,6 @@ class WinnerFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        binding.mcvWinner.background =
-            ContextCompat.getDrawable(requireContext(), R.drawable.img_bg)
-
         setupAdapter()
         setupClickListener()
 

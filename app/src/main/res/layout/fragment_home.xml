@@ -4,13 +4,14 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/color_F5"
     tools:context=".dashboard.HomeFragment">
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/mcv_user_profile"
         style="@style/CustomCardBottom32"
         android:layout_width="match_parent"
-        android:layout_height="90dp"
+        android:layout_height="wrap_content"
         app:cardBackgroundColor="@color/blue"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -25,8 +26,8 @@
                 android:layout_width="52dp"
                 android:layout_height="52dp"
                 android:layout_marginStart="8dp"
-                android:layout_marginTop="16dp"
-                android:layout_marginBottom="16dp"
+                android:layout_marginTop="22dp"
+                android:layout_marginBottom="22dp"
                 android:src="@drawable/img_user_placeholder"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -65,7 +66,7 @@
                 android:id="@+id/iv_notification"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
+                android:layout_marginEnd="16dp"
                 android:src="@drawable/ic_notification"
                 app:layout_constraintBottom_toBottomOf="@+id/tv_remaining_vote"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -137,7 +138,8 @@
                         app:layout_constraintStart_toStartOf="@+id/tv_ticket_header"
                         app:layout_constraintTop_toBottomOf="@+id/tv_ticket_header" />
 
-                    <androidx.appcompat.widget.AppCompatEditText
+
+                    <EditText
                         android:id="@+id/et_ticket_code"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -151,13 +153,13 @@
                         android:inputType="text"
                         android:padding="12dp"
                         android:textColor="@color/black"
-                        android:textColorHint="@color/black"
+                        android:textColorHint="@color/black_50"
                         android:textSize="12sp"
+                        android:autofillHints="phone"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toStartOf="@+id/bt_apply"
                         app:layout_constraintStart_toStartOf="@+id/tv_ticket_description"
                         app:layout_constraintTop_toBottomOf="@+id/tv_ticket_description" />
-
 
                     <Button
                         android:id="@+id/bt_apply"
@@ -167,12 +169,12 @@
                         android:paddingStart="12dp"
                         android:paddingEnd="12dp"
                         android:background="@drawable/button_gradient"
-                        app:shapeAppearance="@drawable/button_gradient"
                         android:text="@string/apply"
                         android:textAppearance="@style/TextAppearance.MaterialComponents.Body2"
                         android:textColor="@color/white"
                         app:cornerRadius="8dp"
                         app:layout_constraintBottom_toBottomOf="@+id/et_ticket_code"
+                        app:shapeAppearance="@drawable/button_gradient"
                         app:layout_constraintEnd_toEndOf="@+id/tv_ticket_description"
                         app:layout_constraintTop_toTopOf="@+id/et_ticket_code" />
 

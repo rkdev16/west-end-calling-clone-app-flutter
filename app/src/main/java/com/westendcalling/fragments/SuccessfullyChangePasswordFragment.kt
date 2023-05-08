@@ -40,8 +40,6 @@ class SuccessfullyChangePasswordFragment : Fragment() {
             val direction = NavGraphDirections.actionGlobalLoginFragment()
             findNavController().navigate(direction)
         }
-        binding.ivBack.setSafeOnClickListener {
-            findNavController().navigateUp()
-        }
+
     }
 }

@@ -99,5 +99,5 @@ dependencies {
 
 
     //gif view
-    implementation 'pl.droidsonroids.gif:android-gif-drawable:1.2.17'
+    implementation 'pl.droidsonroids.gif:android-gif-drawable:1.2.25'
 }

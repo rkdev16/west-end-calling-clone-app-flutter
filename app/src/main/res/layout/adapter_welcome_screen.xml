@@ -10,7 +10,7 @@
         android:layout_width="wrap_content"
         android:layout_height="0dp"
         android:src="@drawable/img_welcome_1"
-        app:layout_constraintDimensionRatio="16:18"
+        app:layout_constraintDimensionRatio="16:21"
         app:layout_constraintEnd_toEndOf="parent"
         android:scaleType="centerCrop"
         app:layout_constraintStart_toStartOf="parent"

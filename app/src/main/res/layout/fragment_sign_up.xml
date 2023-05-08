@@ -19,7 +19,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
-        android:src="@drawable/ic_back"
+        android:src="@drawable/ic_back_arrow"
         app:layout_constraintStart_toStartOf="@+id/gl_start"
         app:layout_constraintTop_toTopOf="parent"
         tools:ignore="contentDescription" />
@@ -64,18 +64,19 @@
         app:layout_constraintStart_toStartOf="@+id/gl_start"
         app:layout_constraintTop_toBottomOf="@+id/tv_register_header" />
 
-    <androidx.appcompat.widget.AppCompatEditText
-        style="@style/EditTextStyle2"
-        android:id="@+id/et_first_name"
-        android:layout_marginTop="4dp"
-        android:hint="@string/first_name"
-        android:imeOptions="actionNext"
-        android:inputType="text"
-        app:layout_constraintEnd_toStartOf="@+id/gl_end"
-        app:layout_constraintStart_toStartOf="@+id/gl_start"
-        app:layout_constraintTop_toBottomOf="@+id/tv_name_header" />
+       <EditText
+           android:id="@+id/et_first_name"
+           style="@style/EditTextStyle2"
+           android:layout_marginTop="4dp"
+           android:hint="@string/first_name"
+           android:imeOptions="actionNext"
+           android:inputType="text"
+           app:layout_constraintEnd_toStartOf="@+id/gl_end"
+           app:layout_constraintHorizontal_bias="0.0"
+           app:layout_constraintStart_toStartOf="@+id/gl_start"
+           app:layout_constraintTop_toBottomOf="@+id/tv_name_header" />
 
-    <TextView
+       <TextView
         android:id="@+id/tv_last_name_header"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -88,7 +89,7 @@
         app:layout_constraintStart_toStartOf="@+id/gl_start"
         app:layout_constraintTop_toBottomOf="@+id/et_first_name" />
 
-    <androidx.appcompat.widget.AppCompatEditText
+    <EditText
         style="@style/EditTextStyle2"
         android:id="@+id/et_last_name"
         android:layout_marginTop="4dp"
@@ -113,7 +114,7 @@
         app:layout_constraintStart_toStartOf="@+id/gl_start"
         app:layout_constraintTop_toBottomOf="@+id/et_last_name" />
 
-    <androidx.appcompat.widget.AppCompatEditText
+    <EditText
         style="@style/EditTextStyle2"
         android:id="@+id/et_email"
         android:layout_marginTop="4dp"
@@ -147,6 +148,7 @@
         app:endIconMode="password_toggle"
         app:endIconTint="@color/white"
         app:hintEnabled="false"
+        android:theme="@style/EditTextTheme"
         app:layout_constraintEnd_toStartOf="@+id/gl_end"
         app:layout_constraintStart_toStartOf="@+id/gl_start"
         app:layout_constraintTop_toBottomOf="@+id/tv_password_header">
@@ -164,7 +166,6 @@
             android:textSize="15sp"
             android:textColor="@color/white"
             android:textColorHint="@color/white"
-            android:textCursorDrawable="@drawable/cursor_white"
             />
     </com.google.android.material.textfield.TextInputLayout>
     <TextView
@@ -188,6 +189,7 @@
         app:endIconMode="password_toggle"
         app:endIconTint="@color/white"
         app:hintEnabled="false"
+     android:theme="@style/EditTextTheme"
         app:layout_constraintEnd_toStartOf="@+id/gl_end"
         app:layout_constraintStart_toStartOf="@+id/gl_start"
         app:layout_constraintTop_toBottomOf="@+id/tv_conf_password_header">
@@ -200,7 +202,6 @@
             android:hint="@string/conf_password"
             android:imeOptions="actionDone"
             android:inputType="textPassword"
-            android:textCursorDrawable="@drawable/cursor_white"
             android:fontFamily="@font/poppins_regular"
             android:padding="15dp"
             android:textSize="15sp"
@@ -209,23 +210,23 @@
     </com.google.android.material.textfield.TextInputLayout>
 
 
-    <CheckBox
-        android:id="@+id/checkBox"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:buttonTint="@color/white"
-        android:fontFamily="@font/poppins_medium"
-        android:text="i agree to the"
-        android:textColor="@color/white"
-        app:layout_constraintStart_toStartOf="@+id/gl_start"
-        app:layout_constraintTop_toBottomOf="@+id/text_input_conf_password" />
+       <CheckBox
+           android:id="@+id/checkBox"
+           android:layout_width="wrap_content"
+           android:layout_height="wrap_content"
+           android:layout_marginTop="8dp"
+           android:buttonTint="@color/white"
+           android:fontFamily="@font/poppins_medium"
+           android:textColor="@color/white"
+           app:layout_constraintStart_toStartOf="parent"
+           app:layout_constraintTop_toBottomOf="@+id/text_input_conf_password" />
 
 
-<!--    <TextView
+ <TextView
         android:id="@+id/tv_term_condition"
         android:layout_width="wrap_content"
         android:layout_height="0dp"
-        android:fontFamily="@font/poppins_bold"
+        android:fontFamily="@font/poppins_medium"
         android:text="@string/term_of_service"
         android:layout_marginStart="4dp"
         android:textAppearance="@style/TextAppearance.MaterialComponents.Body1"
@@ -234,7 +235,7 @@
         android:gravity="center"
         app:layout_constraintBottom_toBottomOf="@+id/checkBox"
         app:layout_constraintStart_toEndOf="@+id/checkBox"
-        app:layout_constraintTop_toTopOf="@+id/checkBox" />-->
+        app:layout_constraintTop_toTopOf="@+id/checkBox" />
 
     <Button
         android:id="@+id/bt_register"
@@ -245,7 +246,7 @@
         android:text="@string/register"
         android:layout_marginTop="16dp"
         android:textAppearance="@style/TextAppearance.MaterialComponents.Body2"
-        android:textColor="@color/black"
+        android:textColor="@color/color_5F"
         app:cornerRadius="8dp"
         app:layout_constraintEnd_toStartOf="@+id/gl_end"
         app:layout_constraintStart_toStartOf="@+id/gl_start"

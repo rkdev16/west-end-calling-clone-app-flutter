@@ -22,40 +22,53 @@
         <item name="cornerFamily">rounded</item>
     </style>
 
- <style name="ShapeAppearance.App.Small_round_8" parent="ShapeAppearance.MaterialComponents.SmallComponent">
+    <style name="ShapeAppearance.App.Small_round_8" parent="ShapeAppearance.MaterialComponents.SmallComponent">
         <item name="cornerSize">8dp</item>
         <item name="cornerFamily">rounded</item>
     </style>
 
 
-
-
     <style name="EditTextStyle2" parent="Widget.Design.TextInputLayout">
-    <item name="android:layout_width">0dp</item>
-    <item name="android:layout_height">wrap_content</item>
-    <item name="android:background">@drawable/bg_et_stroke_white_8</item>
-    <item name="android:textColor">@color/white</item>
-    <item name="fontFamily">@font/poppins_regular</item>
-    <item name="colorAccent">@color/white</item>
-    <item name="colorPrimary">@color/white</item>
-    <item name="colorPrimaryVariant">@color/white</item>
-    <item name="colorOnPrimary">@color/white</item>
-    <item name="colorPrimaryDark">@color/white</item>
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_et_stroke_white_8</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="fontFamily">@font/poppins_regular</item>
+        <item name="colorAccent">@color/white</item>
+        <item name="colorPrimary">@color/white</item>
+        <item name="colorPrimaryVariant">@color/white</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryDark">@color/white</item>
         <item name="android:padding">16dp</item>
-       <item name="android:textSize">15sp</item>
-    <item name="android:gravity">center|left</item>
-    <item name="android:textColorHint">@color/white</item>
-    <item name="android:textAppearance">@style/TextAppearance.AppCompat.Body1</item>
+        <item name="android:textSize">15sp</item>
+        <item name="theme">@style/EditTextTheme</item>
+        <item name="android:gravity">center|left</item>
+        <item name="android:textColorHint">@color/white</item>
+        <item name="android:textAppearance">@style/TextAppearance.AppCompat.Body1</item>
     </style>
+
+
+  <style name="EditTextStyle" parent="Widget.AppCompat.EditText">
+      <item name="android:textCursorDrawable">@drawable/cursor_white</item>
+    </style>
+
+
+
+    <style name="You.EditText.Style" parent="@android:style/Widget.EditText">
+       <item name="colorPrimary">@color/yellow</item>
+        <item name="colorOnPrimary">@color/yellow</item>
+        <!-- Secondary brand color. -->
+        <item name="colorSecondary">@color/yellow</item>
+        <item name="colorSecondaryVariant">@color/yellow</item>
+        <item name="colorOnSecondary">@color/yellow</item>
+        <item name="android:gravity">center</item>
+    </style>
+
 
 
     <style name="CustomAlertDialog" parent="Theme.AppCompat.Light.Dialog.Alert">
         <item name="android:windowBackground">@drawable/round_corner_image</item>
     </style>
-
-
-
-
 
 
 </resources>

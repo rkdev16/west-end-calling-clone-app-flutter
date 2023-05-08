@@ -24,8 +24,8 @@
                 android:layout_width="52dp"
                 android:layout_height="52dp"
                 android:layout_marginStart="8dp"
-                android:layout_marginTop="16dp"
-                android:layout_marginBottom="16dp"
+                android:layout_marginTop="22dp"
+                android:layout_marginBottom="22dp"
                 android:src="@drawable/img_user_placeholder"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -51,6 +51,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
                 android:layout_marginTop="-2dp"
+
                 android:fontFamily="@font/poppins_medium"
                 android:includeFontPadding="false"
                 android:text="@string/vote_remaining"
@@ -64,7 +65,7 @@
                 android:id="@+id/iv_notification"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
+                android:layout_marginEnd="16dp"
                 android:src="@drawable/ic_notification"
                 app:layout_constraintBottom_toBottomOf="@+id/tv_remaining_vote"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -102,7 +103,8 @@
         android:layout_width="0dp"
         android:layout_height="150dp"
         android:layout_marginTop="60dp"
-        android:scaleType="centerCrop"
+        android:paddingEnd="1dp"
+       android:paddingStart="1dp"
         android:src="@drawable/img_profile_bg"
         app:layout_constraintEnd_toStartOf="@+id/gl_end"
         app:layout_constraintStart_toStartOf="@+id/gl_start"
@@ -140,17 +142,20 @@
         app:layout_constraintStart_toStartOf="@+id/gl_start"
         app:layout_constraintTop_toBottomOf="@+id/imageView2" />
 
-    <androidx.appcompat.widget.AppCompatEditText
+    <EditText
         android:id="@+id/et_first_name"
-        style="@style/EditTextStyle2"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:background="@drawable/bg_et_stroke_grey_8"
         android:hint="@string/first_name"
         android:imeOptions="actionNext"
         android:layout_marginEnd="4dp"
+        android:padding="16dp"
         android:inputType="textEmailAddress"
         android:textColorHint="@color/color_62"
         android:textColor="@color/black"
+        android:theme="@style/Theme.WestendCalling"
         app:layout_constraintEnd_toStartOf="@+id/et_last_name"
         app:layout_constraintStart_toStartOf="@+id/gl_start"
         app:layout_constraintTop_toBottomOf="@+id/tv_first_name" />
@@ -165,18 +170,22 @@
         android:textAppearance="@style/TextAppearance.MaterialComponents.Body1"
         android:textColor="@color/black_50"
         android:textSize="15sp"
+
         app:layout_constraintStart_toStartOf="@+id/et_last_name"
         app:layout_constraintTop_toTopOf="@+id/tv_first_name" />
 
-    <androidx.appcompat.widget.AppCompatEditText
+    <EditText
         android:id="@+id/et_last_name"
-        style="@style/EditTextStyle2"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         app:layout_constraintStart_toEndOf="@id/et_first_name"
         android:background="@drawable/bg_et_stroke_grey_8"
         android:hint="@string/last_name"
+        android:padding="16dp"
         android:textColor="@color/black"
         android:layout_marginStart="4dp"
+        android:theme="@style/Theme.WestendCalling"
         android:imeOptions="actionNext"
         android:inputType="textEmailAddress"
         android:textColorHint="@color/color_62"
@@ -198,14 +207,17 @@
         app:layout_constraintStart_toStartOf="@+id/gl_start"
         app:layout_constraintTop_toBottomOf="@+id/et_first_name" />
 
-    <androidx.appcompat.widget.AppCompatEditText
-        style="@style/EditTextStyle2"
+    <EditText
         android:id="@+id/et_email"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:hint="@string/your_email"
+        android:padding="15dp"
         android:imeOptions="actionDone"
         android:background="@drawable/bg_et_stroke_grey_8"
         android:inputType="textEmailAddress"
+        android:theme="@style/Theme.WestendCalling"
         android:textColorHint="@color/color_62"
         android:textColor="@color/black"
         app:layout_constraintEnd_toStartOf="@+id/gl_end"
@@ -250,7 +262,8 @@
         android:textAppearance="@style/TextAppearance.MaterialComponents.Body1"
         android:textColor="@color/color_E6"
         android:visibility="visible"
-        android:textSize="11sp"
+        android:padding="9dp"
+        android:textSize="9sp"
         android:layout_marginEnd="12dp"
         app:layout_constraintBottom_toBottomOf="@+id/tv_password"
         app:layout_constraintEnd_toStartOf="@+id/gl_end"

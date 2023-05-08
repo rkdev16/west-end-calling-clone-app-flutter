@@ -9,8 +9,8 @@
 
     <ImageView
         android:id="@+id/imageView"
-        android:layout_width="120dp"
-        android:layout_height="120dp"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
         android:layout_marginTop="80dp"
         android:src="@drawable/img_westend_calling_logo"
         app:layout_constraintEnd_toEndOf="parent"
@@ -22,7 +22,6 @@
         android:id="@+id/tv_welcome_header"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
         android:fontFamily="@font/poppins_bold"
         android:text="@string/welcome"
         android:textColor="@color/white"
@@ -43,13 +42,14 @@
         app:layout_constraintStart_toStartOf="@+id/gl_start"
         app:layout_constraintTop_toBottomOf="@+id/tv_welcome_header" />
 
-    <androidx.appcompat.widget.AppCompatEditText
+    <EditText
         style="@style/EditTextStyle2"
         android:id="@+id/et_email"
         android:layout_marginTop="4dp"
         android:hint="@string/your_email"
         android:imeOptions="actionNext"
         android:inputType="textEmailAddress"
+        android:theme="@style/EditTextTheme"
         app:layout_constraintEnd_toStartOf="@+id/gl_end"
         app:layout_constraintStart_toStartOf="@+id/gl_start"
         app:layout_constraintTop_toBottomOf="@+id/tv_email_header" />
@@ -75,6 +75,7 @@
         app:boxStrokeWidthFocused="0dp"
         app:endIconMode="password_toggle"
         app:endIconTint="@color/white"
+        android:theme="@style/EditTextTheme"
         app:hintEnabled="false"
         app:layout_constraintEnd_toStartOf="@+id/gl_end"
         app:layout_constraintStart_toStartOf="@+id/gl_start"
@@ -94,7 +95,7 @@
             android:textSize="15sp"
             android:textColor="@color/white"
             android:textColorHint="@color/white"
-            android:textCursorDrawable="@drawable/cursor_white"/>
+            android:theme="@style/EditTextTheme" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <Button
@@ -120,7 +121,7 @@
         android:fontFamily="@font/poppins_semi_bold"
         android:text="@string/login"
         android:textAppearance="@style/TextAppearance.MaterialComponents.Body2"
-        android:textColor="@color/black"
+        android:textColor="@color/color_5F"
         app:cornerRadius="8dp"
         app:layout_constraintEnd_toStartOf="@+id/gl_end"
         app:layout_constraintStart_toStartOf="@+id/gl_start"

@@ -1,19 +1,37 @@
 package com.westendcalling.fragments
 
 import android.os.Bundle
+import android.util.Patterns
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
+import com.accountable.utils.Global
+import com.chirp.utils.InternetConnectivity
 import com.chirp.utils.extentions.hideKeyboard
+import com.chirp.utils.extentions.isStrongPassword
 import com.chirp.utils.extentions.setSafeOnClickListener
+import com.chirp.utils.extentions.show
+import com.chirp.utils.extentions.showConfirmationDialog
+import com.chirp.utils.extentions.showNoInternetDialog
+import com.chirp.utils.extentions.showSimpleDialog
+import com.westendcalling.NavGraphDirections
 import com.westendcalling.R
+import com.westendcalling.activities.pref
 import com.westendcalling.databinding.FragmentSignUpBinding
+import com.westendcalling.models.CommonResModel
+import com.westendcalling.models.GlobalResModel
+import com.westendcalling.models.UserResModel
+import com.westendcalling.viewmodels.AuthViewModel
+import java.util.regex.Pattern
 
 
 class SignUpFragment : Fragment() {
 private lateinit var binding  : FragmentSignUpBinding
+private val authViewModel : AuthViewModel by viewModels()
+
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -32,7 +50,46 @@ private lateinit var binding  : FragmentSignUpBinding
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        setupObserver()
         setupClickListener()
+    }
+
+    private fun setupObserver() {
+        authViewModel.getRegisterUserObserver.observe(viewLifecycleOwner){
+            binding.progressBar.show(false)
+            handleRegisterUserResponse(it)
+        }
+    }
+
+    private fun handleRegisterUserResponse(it: CommonResModel<UserResModel>?) {
+        it?.response?.let { response ->
+         if(response.success){
+             pref.isUserLogin = true
+             pref.user = response.userData
+             pref.token = response.userData.token
+             showSimpleDialog(
+                 title = R.string.success,
+                 message = response.message ?: "",
+                 positiveText = R.string.ok,
+                 onResponse = {
+                     val direction = NavGraphDirections.actionGlobalDashboardFragment()
+                     findNavController().navigate(direction)
+                 }
+             )
+
+         }else{
+             Global.showMessage(requireView(),response.message)
+         }
+        }?:run {
+            showSimpleDialog(
+                title = R.string.alert,
+                message = it?.message ?: "",
+                positiveText = R.string.dismiss,
+                onResponse = {
+
+                }
+            )
+        }
     }
 
     private fun setupClickListener() {
@@ -47,5 +104,79 @@ private lateinit var binding  : FragmentSignUpBinding
         binding.ivBack.setSafeOnClickListener {
             findNavController().navigateUp()
         }
+        binding.checkBox.setOnClickListener {
+            toggleCheck()
+        }
+
+
+        binding.btRegister.setSafeOnClickListener {
+            validateData()
+        }
+    }
+
+    private fun toggleCheck() {
+        binding.checkBox.isSelected = !binding.checkBox.isSelected
+    }
+
+    private fun validateData() {
+        val firstName = binding.etFirstName.text.toString().trim()
+        val lastName = binding.etLastName.text.toString().trim()
+        val email = binding.etEmail.text.toString().trim()
+        val password = binding.etPassword.text.toString().trim()
+        val confPassword = binding.etConfPassword.text.toString().trim()
+        val termAndCondition = binding.checkBox
+
+
+     if (firstName.isEmpty()){
+         Global.showMessage(requireView(),getString(R.string.please_enter_first_name))
+         return
+     }
+
+        if (lastName.isEmpty()){
+            Global.showMessage(requireView(),getString(R.string.please_enter_last_name))
+            return
+        }
+
+        if (email.isEmpty()){
+            Global.showMessage(requireView(),getString(R.string.please_enter_email))
+            return
+        }
+
+        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()){
+            Global.showMessage(requireView(),getString(R.string.please_enter_valid_email))
+            return
+        }
+
+       if (password.isEmpty()){
+       Global.showMessage(requireView(),getString(R.string.please_enter_password))
+       return
+      }
+
+        if (!isStrongPassword(password)) {
+            Global.showMessage(requireView(),getString(R.string.strong_password))
+            return
+        }
+
+        if (confPassword.isEmpty()) {
+        Global.showMessage(requireView(),getString(R.string.please_enter_confirm_password))
+        return
+    }
+    if (password != confPassword) {
+        Global.showMessage(requireView(),getString(R.string.password_not_match))
+        return
+    }
+
+        if (!termAndCondition.isSelected){
+            Global.showMessage(requireView(),getString(R.string.please_accept_term_conditions))
+            return
+        }
+
+        if(InternetConnectivity.isConnected(requireContext())){
+            binding.progressBar.show(true)
+            authViewModel.registerUser(firstName, lastName, email, password)
+        }else{
+            showNoInternetDialog()
+        }
+
     }
 }

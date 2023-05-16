@@ -122,7 +122,7 @@ object Global {
     fun formatDate(source:String) : String {
         return try {
             val date =
-                SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).parse(source)
+                SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).parse(source)
 
             SimpleDateFormat("MMM dd, yyyy", Locale.getDefault()).format(date)
         } catch (e: Exception) {

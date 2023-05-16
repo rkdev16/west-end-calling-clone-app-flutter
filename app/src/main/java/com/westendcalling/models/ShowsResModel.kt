@@ -1,0 +1,22 @@
+package com.westendcalling.models
+
+import com.google.gson.annotations.SerializedName
+
+data class ShowsResModel(
+    @SerializedName("success")
+    val success: Boolean,
+    @SerializedName("message")
+    val message: String,
+    @SerializedName("data")
+    val shows: List<ShowsData>,
+)
+data class ShowsData(
+    @SerializedName("id") val id: Int?,
+    @SerializedName("name") var name: String?,
+    @SerializedName("date") val date : String?,
+    @SerializedName("start_time") val start_time : String?,
+    @SerializedName("end_time") val end_time: String?,
+    @SerializedName("image") val image: String?,
+    @SerializedName("created_at") val created_at: String?,
+    @SerializedName("updated_at") val updated_at: String?,
+)

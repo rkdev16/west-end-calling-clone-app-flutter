@@ -2,6 +2,7 @@ package com.westendcalling.fragments
 
 import android.content.Context
 import android.os.Bundle
+import android.os.CountDownTimer
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.KeyEvent
@@ -10,17 +11,31 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
+import androidx.navigation.fragment.navArgs
 import com.accountable.utils.Global
+import com.chirp.utils.InternetConnectivity
 import com.chirp.utils.extentions.hideKeyboard
 import com.chirp.utils.extentions.setSafeOnClickListener
+import com.chirp.utils.extentions.show
+import com.chirp.utils.extentions.showNoInternetDialog
+import com.chirp.utils.extentions.showSimpleDialog
 import com.westendcalling.NavGraphDirections
 import com.westendcalling.R
 import com.westendcalling.databinding.FragmentVerifyOtpBinding
+import com.westendcalling.models.CommonResModel
+import com.westendcalling.models.GlobalResModel
+import com.westendcalling.viewmodels.AuthViewModel
 
 
 class VerifyOtpFragment : Fragment() {
 private lateinit var binding : FragmentVerifyOtpBinding
+private val navArgs : VerifyOtpFragmentArgs by navArgs()
+    var timer : CountDownTimer?=null
+    private var timeLeft: Long = 0
+    private var resendOtp : String?=null
+    private val authViewModel : AuthViewModel by viewModels()
 
 
 
@@ -72,10 +87,38 @@ private lateinit var binding : FragmentVerifyOtpBinding
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        resendTimer()
+        setupObserver()
         setOtpText()
         setupClickListener()
     }
+    private fun setupObserver() {
+        authViewModel.getForgotPasswordObserver.observe(viewLifecycleOwner){
+            handleForgotPasswordResponse(it)
+        }
 
+    }
+
+    private fun handleForgotPasswordResponse(it: CommonResModel<GlobalResModel>?) {
+        it?.response?.let { response ->
+            if (response.success){
+               resendOtp = response.otp.toString()
+
+            }else{
+                Global.showMessage(requireView(),response.message)
+            }
+
+        }?:run{
+            showSimpleDialog(
+                title = R.string.alert,
+                message = it?.message ?: "",
+                positiveText = R.string.dismiss,
+                onResponse = {
+
+                }
+            )
+        }
+    }
     private fun setupClickListener() {
         binding.root.setSafeOnClickListener {
             hideKeyboard(requireActivity().window,requireView())
@@ -84,8 +127,41 @@ private lateinit var binding : FragmentVerifyOtpBinding
             findNavController().navigateUp()
         }
         binding.btVerify.setSafeOnClickListener {
-            val direction = VerifyOtpFragmentDirections.actionVerifyOtpFragmentToCreatePasswordFragment()
-            findNavController().navigate(direction)
+            hideKeyboard(requireActivity().window,requireView())
+            val inputOtp = buildString {
+                append(binding.etOtp1.text.toString().trim())
+                append(binding.etOtp2.text.toString().trim())
+                append(binding.etOtp3.text.toString().trim())
+                append(binding.etOtp4.text.toString().trim())
+            }
+            if (inputOtp.isEmpty()){
+                Global.showMessage(requireView(),getString(R.string.please_enter_otp))
+                return@setSafeOnClickListener
+            }
+
+            if (inputOtp == navArgs.serverOtp || inputOtp == resendOtp){
+                timer?.cancel()
+                val direction = VerifyOtpFragmentDirections.actionVerifyOtpFragmentToCreatePasswordFragment(navArgs.email)
+                    findNavController().navigate(direction)
+
+            }else{
+                Global.showMessage(requireView(),getString(R.string.please_enter_correct_otp))
+            }
+
+        }
+        binding.tvResend.setOnClickListener {
+            if (InternetConnectivity.isConnected(requireContext())) {
+                binding.etOtp1.text?.clear()
+                binding.etOtp2.text?.clear()
+                binding.etOtp3.text?.clear()
+                binding.etOtp4.text?.clear()
+                //      binding.progressBar.show(true)
+                resendTimer()
+               authViewModel.forgotPassword(navArgs.email)
+
+            }else{
+                showNoInternetDialog()
+            }
         }
 
     }
@@ -101,5 +177,35 @@ private lateinit var binding : FragmentVerifyOtpBinding
         binding.etOtp3.setOnKeyListener(GenericKeyEvent(binding.etOtp3, binding.etOtp2))
         binding.etOtp4.setOnKeyListener(GenericKeyEvent(binding.etOtp4, binding.etOtp3))
     }
+
+
+    private fun resendTimer() {
+        timer = object : CountDownTimer(55000, 1000) {
+
+            // Callback function, fired on regular interval
+            override fun onTick(millisUntilFinished: Long) {
+                timeLeft = millisUntilFinished
+                binding.tvResend.text = (" in " + timeLeft / 1000 + "s")
+                binding.tvResend.isEnabled = false
+                binding.tvResend.isFocusable = false
+            }
+
+            // Callback function, fired
+            // when the time is up
+            override fun onFinish() {
+                binding.tvResend.setText(R.string.resend)
+                binding.tvResend.isEnabled = true
+                binding.tvResend.isFocusable = true
+
+            }
+        }
+        timer?.start()
+    }
+    override fun onPause() {
+        super.onPause()
+        timer?.onTick(timeLeft)
+    }
+
+
 
 }

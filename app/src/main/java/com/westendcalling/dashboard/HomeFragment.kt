@@ -8,18 +8,31 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import androidx.core.content.ContextCompat
+import androidx.fragment.app.viewModels
 import androidx.navigation.NavController
 import androidx.navigation.findNavController
+import com.accountable.utils.Global
+import com.chirp.utils.InternetConnectivity
+import com.chirp.utils.extentions.loadFromUrl
 import com.chirp.utils.extentions.setSafeOnClickListener
+import com.chirp.utils.extentions.show
+import com.chirp.utils.extentions.showConfirmationDialog
+import com.chirp.utils.extentions.showNoInternetDialog
+import com.chirp.utils.extentions.showSimpleDialog
 import com.westendcalling.NavGraphDirections
 import com.westendcalling.R
+import com.westendcalling.activities.pref
 import com.westendcalling.adapters.HomeShowAdapter
 import com.westendcalling.databinding.FragmentHomeBinding
+import com.westendcalling.models.CommonResModel
+import com.westendcalling.models.ShowsResModel
+import com.westendcalling.viewmodels.ShowsViewModel
 
 
 class HomeFragment : Fragment(),HomeShowAdapter.IShowInfo {
     private lateinit var binding : FragmentHomeBinding
     private var mHomeShowAdapter : HomeShowAdapter ?=null
+    private val showsViewModel : ShowsViewModel by viewModels()
 
     private val mainNavController : NavController? by lazy { activity?.findNavController(R.id.nav_host_fragment) }
 
@@ -44,8 +57,65 @@ class HomeFragment : Fragment(),HomeShowAdapter.IShowInfo {
         super.onViewCreated(view, savedInstanceState)
 
         binding.mcvUserProfile.background = ContextCompat.getDrawable(requireContext(),R.drawable.card_gradient)
+        setUserData()
+        setupObserver()
+         getHomeShows()
         setupAdapter()
         setupClickListener()
+    }
+
+    private fun setUserData() {
+        binding.ivUser.loadFromUrl(pref.user.profile?:"")
+        binding.tvName.text = pref.user.name
+    }
+
+    private fun setupObserver() {
+        showsViewModel.gethomeShowsObserver.observe(viewLifecycleOwner){
+            binding.progressBar.show(false)
+            handleHomeShowsResponse(it)
+
+        }
+    }
+
+    private fun handleHomeShowsResponse(it: CommonResModel<ShowsResModel>?) {
+        it?.response?.let { response ->
+        if (response.success){
+         if (response.shows.isEmpty()){
+             binding.animationViewNoData.show(true)
+             mHomeShowAdapter?.submitList(arrayListOf())
+         }else{
+             binding.animationViewNoData.show(false)
+             mHomeShowAdapter?.submitList(response.shows)
+         }
+        }else{
+            Global.showMessage(requireView(),response.message)
+        }
+
+        }?:run{
+            showSimpleDialog(
+                title = R.string.alert,
+
+                message =   if (it?.statusCode == 401) "Unauthenticated" else it?.message?:"",
+                positiveText =  if (it?.statusCode == 401) R.string.login else R.string.dismiss,
+                isCancelable = false,
+                onResponse = {
+                    if (it?.statusCode == 401){
+                        pref.isUserLogin =false
+                        val direction = NavGraphDirections.actionGlobalLoginFragment()
+                        mainNavController?.navigate(direction)
+                    }
+                }
+            )
+        }
+    }
+
+    private fun getHomeShows() {
+        if(InternetConnectivity.isConnected(requireContext())){
+            binding.progressBar.show(true)
+            showsViewModel.homeShows("Bearer ${pref.token}")
+        }else{
+            showNoInternetDialog()
+        }
     }
 
     private fun setupAdapter() {

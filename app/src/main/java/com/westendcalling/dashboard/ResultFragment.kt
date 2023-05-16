@@ -9,9 +9,11 @@ import androidx.core.content.ContextCompat
 import androidx.navigation.NavController
 import androidx.navigation.findNavController
 import androidx.navigation.fragment.findNavController
+import com.chirp.utils.extentions.loadFromUrl
 import com.chirp.utils.extentions.setSafeOnClickListener
 import com.westendcalling.NavGraphDirections
 import com.westendcalling.R
+import com.westendcalling.activities.pref
 import com.westendcalling.adapters.ResultAdapter
 import com.westendcalling.databinding.FragmentResultBinding
 import okhttp3.internal.wait
@@ -39,8 +41,14 @@ class ResultFragment : Fragment() ,ResultAdapter.IResult{
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.mcvUserProfile.background = ContextCompat.getDrawable(requireContext(),R.drawable.card_gradient)
+        setUserData()
         setupAdapter()
         setupClickListener()
+    }
+
+    private fun setUserData() {
+        binding.ivUser.loadFromUrl(pref.user.profile?:"")
+        binding.tvName.text = pref.user.name
     }
 
     private fun setupAdapter() {

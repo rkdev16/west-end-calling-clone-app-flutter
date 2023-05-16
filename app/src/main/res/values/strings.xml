@@ -91,4 +91,20 @@
     <string name="thanks_for_watching">Thanks For Watching!</string>
     <string name="vote_here">Vote Here</string>
     <string name="resetPassword">Reset Password</string>
+    <string name="please_enter_first_name">Please enter your first name</string>
+    <string name="please_enter_last_name">Please enter your last name</string>
+    <string name="please_enter_email">Please enter your email address</string>
+    <string name="please_enter_valid_email">Please enter valid email address</string>
+    <string name="please_enter_password">Please enter your password</string>
+    <string name="strong_password">Must contain 8 characters,1 uppercase, 1 lowercase, 1 digit, 1 symbol</string>
+    <string name="please_enter_confirm_password">Please enter your confirm passward</string>
+    <string name="password_not_match">password does\'t match</string>
+    <string name="please_accept_term_conditions">Please accept terms and conditions</string>
+    <string name="please_enter_otp">Please enter otp</string>
+    <string name="please_enter_correct_otp">Please enter correct otp</string>
+    <string name="permission_Denied">Permission Denied</string>
+    <string name="success">Success</string>
+    <string name="ok">Ok</string>
+    <string name="please_enter_old_password">Please enter your old Password</string>
+    <string name="cancel">Cancel</string>
 </resources>

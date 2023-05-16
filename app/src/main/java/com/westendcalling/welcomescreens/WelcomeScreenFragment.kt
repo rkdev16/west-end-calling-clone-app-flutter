@@ -13,6 +13,7 @@ import com.chirp.utils.extentions.show
 import com.google.android.material.tabs.TabLayoutMediator
 import com.westendcalling.NavGraphDirections
 import com.westendcalling.R
+import com.westendcalling.activities.pref
 import com.westendcalling.adapters.WelcomeScreenAdapter
 import com.westendcalling.databinding.FragmentWelcomeScreenBinding
 import com.westendcalling.models.WelcomeScreenModel
@@ -119,6 +120,7 @@ class WelcomeScreenFragment : Fragment() {
     private fun setupClickListener() {
 
         binding.tvSkip.setSafeOnClickListener {
+            pref.isFirstVisit = false
             val directions = NavGraphDirections.actionGlobalLoginFragment()
             findNavController().navigate(directions)
         }
@@ -132,6 +134,7 @@ class WelcomeScreenFragment : Fragment() {
                     binding.viewPagerWelcomeScreen.setCurrentItem(++currentPage, true)
                 }
                 3 ->{
+                    pref.isFirstVisit = false
                   val direction  = NavGraphDirections.actionGlobalLoginFragment()
                     findNavController().navigate(direction)
                 }

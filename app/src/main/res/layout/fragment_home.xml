@@ -41,7 +41,7 @@
                 android:layout_marginTop="4dp"
                 android:fontFamily="@font/poppins_semi_bold"
                 android:includeFontPadding="false"
-                android:text="Danny Zuko"
+                tools:text="Danny Zuko"
                 android:textColor="@color/white"
                 android:textSize="18sp"
                 app:layout_constraintStart_toEndOf="@+id/iv_user"
@@ -174,7 +174,6 @@
                         android:textColor="@color/white"
                         app:cornerRadius="8dp"
                         app:layout_constraintBottom_toBottomOf="@+id/et_ticket_code"
-                        app:shapeAppearance="@drawable/button_gradient"
                         app:layout_constraintEnd_toEndOf="@+id/tv_ticket_description"
                         app:layout_constraintTop_toTopOf="@+id/et_ticket_code" />
 
@@ -203,12 +202,26 @@
                 android:layout_height="match_parent"
                 android:clipToPadding="false"
                 android:paddingTop="16dp"
+                android:visibility="visible"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@+id/gl_end"
                 app:layout_constraintStart_toStartOf="@+id/gl_start"
                 app:layout_constraintTop_toBottomOf="@+id/tv_shows_header"
                 tools:listitem="@layout/adapter_home_shows" />
+
+            <com.airbnb.lottie.LottieAnimationView
+                android:id="@+id/animationView_no_data"
+                android:layout_width="match_parent"
+                android:layout_height="350dp"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/gl_end"
+                app:layout_constraintStart_toStartOf="@+id/gl_start"
+                app:layout_constraintTop_toBottomOf="@+id/tv_shows_header"
+                app:lottie_autoPlay="true"
+                app:lottie_loop="true"
+                app:lottie_rawRes="@raw/no_data" />
 
 
             <androidx.constraintlayout.widget.Guideline
@@ -227,4 +240,17 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <ProgressBar
+        android:id="@+id/progress_bar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:elevation="8dp"
+        android:indeterminate="true"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

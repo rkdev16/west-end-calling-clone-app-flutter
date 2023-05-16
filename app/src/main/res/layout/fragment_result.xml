@@ -43,7 +43,7 @@
                 android:layout_marginTop="4dp"
                 android:fontFamily="@font/poppins_semi_bold"
                 android:includeFontPadding="false"
-                android:text="Danny Zuko"
+                tools:text="Danny Zuko"
                 android:textColor="@color/white"
                 android:textSize="18sp"
                 app:layout_constraintStart_toEndOf="@+id/iv_user"

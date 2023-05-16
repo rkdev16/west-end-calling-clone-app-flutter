@@ -12,7 +12,9 @@ import android.view.ViewGroup
 import android.view.Window
 import android.view.WindowManager
 import androidx.navigation.fragment.findNavController
+import com.westendcalling.NavGraphDirections
 import com.westendcalling.R
+import com.westendcalling.activities.pref
 import com.westendcalling.databinding.FragmentSplashBinding
 
 
@@ -38,10 +40,19 @@ class SplashFragment : Fragment() {
     }
 
     private fun moveToWelcomeScreen() {
-        Handler(Looper.getMainLooper()).postDelayed({
-            val direction = SplashFragmentDirections.actionSplashFragmentToWelcomeScreenFragment()
+        if (pref.isFirstVisit){
+            Handler(Looper.getMainLooper()).postDelayed({
+                val direction = SplashFragmentDirections.actionSplashFragmentToWelcomeScreenFragment()
+                findNavController().navigate(direction)
+            }, 3000)
+        }else if(pref.isUserLogin){
+            val direction = NavGraphDirections.actionGlobalDashboardFragment()
             findNavController().navigate(direction)
-        }, 3000)
+        }else{
+            val direction = NavGraphDirections.actionGlobalLoginFragment()
+            findNavController().navigate(direction)
+        }
+
     }
 
 }

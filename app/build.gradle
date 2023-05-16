@@ -100,4 +100,12 @@ dependencies {
 
     //gif view
     implementation 'pl.droidsonroids.gif:android-gif-drawable:1.2.25'
+
+    // image picker
+    implementation 'com.github.CanHub:Android-Image-Cropper:4.1.0'
+
+    // lottie animation
+    def lottieVersion = "3.4.4"
+    implementation "com.airbnb.android:lottie:$lottieVersion"
+
 }

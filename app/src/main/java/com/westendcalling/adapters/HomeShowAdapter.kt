@@ -2,33 +2,48 @@ package com.westendcalling.adapters
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.accountable.utils.Global
+import com.chirp.utils.extentions.loadFromImageUrl
+import com.chirp.utils.extentions.loadFromUrl
 import com.chirp.utils.extentions.setSafeOnClickListener
 import com.westendcalling.databinding.AdapterHomeShowsBinding
-import com.westendcalling.models.TestingResModel
+import com.westendcalling.models.ShowsData
 
-class HomeShowAdapter : RecyclerView.Adapter<HomeShowAdapter.HomeShowViewHolder>(){
+class HomeShowAdapter : ListAdapter<ShowsData,HomeShowAdapter.HomeShowViewHolder>(DiffUtilCallback()){
 private var mCallback : HomeShowAdapter.IShowInfo?=null
 
-
-    val data = arrayListOf(
-        TestingResModel("Manchester Heat 1"),
-        TestingResModel("Manchester Heat 2"),
-        TestingResModel("Manchester Heat 3"),
-        TestingResModel("Manchester Heat 4"),
-        TestingResModel("Manchester Heat 5"),
-    )
 
 
 
     inner class HomeShowViewHolder(private val binding : AdapterHomeShowsBinding) : RecyclerView.ViewHolder(binding.root){
-        fun bindView(testingResModel: TestingResModel){
-            binding.tvShowsName.text = testingResModel.testing
+        fun bindView(showsData: ShowsData){
+            binding.ivShow.loadFromImageUrl(showsData.image?:"")
+            binding.tvShowsName.text = showsData.name
+            binding.tvDate.text = Global.formatDate(showsData.date?:"")
+            binding.tvTime.text = buildString {
+                append(showsData.start_time)
+                append("-")
+                append(showsData.end_time)
+            }
 
         binding.btShowInfo.setSafeOnClickListener {
             mCallback?.onShowInfo(adapterPosition)
         }
 
+        }
+
+    }
+
+    class DiffUtilCallback : DiffUtil.ItemCallback<ShowsData>(){
+        override fun areItemsTheSame(oldItem: ShowsData, newItem: ShowsData): Boolean {
+            return oldItem.id == newItem.id
+        }
+
+        override fun areContentsTheSame(oldItem: ShowsData, newItem: ShowsData): Boolean {
+            return oldItem == newItem
         }
 
     }
@@ -39,12 +54,9 @@ private var mCallback : HomeShowAdapter.IShowInfo?=null
         return HomeShowViewHolder(binding)
     }
 
-    override fun getItemCount(): Int {
-      return data.size
-    }
 
     override fun onBindViewHolder(holder: HomeShowViewHolder, position: Int) {
-        holder.bindView(data[position])
+        holder.bindView(getItem(position))
     }
 
 

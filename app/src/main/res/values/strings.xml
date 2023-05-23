@@ -107,4 +107,5 @@
     <string name="ok">Ok</string>
     <string name="please_enter_old_password">Please enter your old Password</string>
     <string name="cancel">Cancel</string>
+    <string name="vote_close">Vote Closed</string>
 </resources>

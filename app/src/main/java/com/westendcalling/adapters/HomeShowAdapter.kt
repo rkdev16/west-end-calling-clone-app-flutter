@@ -30,7 +30,7 @@ private var mCallback : HomeShowAdapter.IShowInfo?=null
             }
 
         binding.btShowInfo.setSafeOnClickListener {
-            mCallback?.onShowInfo(adapterPosition)
+            mCallback?.onShowInfo(adapterPosition,showsData.id)
         }
 
         }
@@ -66,6 +66,6 @@ private var mCallback : HomeShowAdapter.IShowInfo?=null
 
     }
     interface IShowInfo{
-        fun onShowInfo(position: Int)
+        fun onShowInfo(position: Int,id:Int?)
     }
 }

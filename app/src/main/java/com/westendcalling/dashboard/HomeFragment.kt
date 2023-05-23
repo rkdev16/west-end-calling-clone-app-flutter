@@ -1,12 +1,15 @@
 package com.westendcalling.dashboard
 
 import android.app.AlertDialog
+import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
 import androidx.navigation.NavController
@@ -27,13 +30,16 @@ import com.westendcalling.databinding.FragmentHomeBinding
 import com.westendcalling.models.CommonResModel
 import com.westendcalling.models.ShowsResModel
 import com.westendcalling.viewmodels.ShowsViewModel
+import java.text.SimpleDateFormat
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
+import java.util.Calendar
 
 
 class HomeFragment : Fragment(),HomeShowAdapter.IShowInfo {
     private lateinit var binding : FragmentHomeBinding
     private var mHomeShowAdapter : HomeShowAdapter ?=null
     private val showsViewModel : ShowsViewModel by viewModels()
-
     private val mainNavController : NavController? by lazy { activity?.findNavController(R.id.nav_host_fragment) }
 
 
@@ -53,6 +59,7 @@ class HomeFragment : Fragment(),HomeShowAdapter.IShowInfo {
     }
 
 
+    @RequiresApi(Build.VERSION_CODES.O)
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -62,6 +69,7 @@ class HomeFragment : Fragment(),HomeShowAdapter.IShowInfo {
          getHomeShows()
         setupAdapter()
         setupClickListener()
+
     }
 
     private fun setUserData() {
@@ -70,11 +78,13 @@ class HomeFragment : Fragment(),HomeShowAdapter.IShowInfo {
     }
 
     private fun setupObserver() {
-        showsViewModel.gethomeShowsObserver.observe(viewLifecycleOwner){
+        showsViewModel.getShowsObserver.observe(viewLifecycleOwner){
             binding.progressBar.show(false)
             handleHomeShowsResponse(it)
 
         }
+
+
     }
 
     private fun handleHomeShowsResponse(it: CommonResModel<ShowsResModel>?) {
@@ -108,6 +118,7 @@ class HomeFragment : Fragment(),HomeShowAdapter.IShowInfo {
             )
         }
     }
+
 
     private fun getHomeShows() {
         if(InternetConnectivity.isConnected(requireContext())){
@@ -144,9 +155,12 @@ class HomeFragment : Fragment(),HomeShowAdapter.IShowInfo {
    }
     }
 
-    override fun onShowInfo(position: Int) {
-        val direction = NavGraphDirections.actionGlobalShowsDetailFragment()
-        mainNavController?.navigate(direction)
+    override fun onShowInfo(position: Int,id : Int?) {
+        id?.let {
+            val direction = NavGraphDirections.actionGlobalShowsDetailFragment(it.toString())
+            mainNavController?.navigate(direction)
+        }
+
     }
 
 }

@@ -84,7 +84,6 @@ class ProfileFragment : Fragment() {
         binding.mcvUserProfile.background = ContextCompat.getDrawable(requireContext(), R.drawable.card_gradient)
         setUserData()
         setupObserver()
-
         setupListener()
     }
 
@@ -118,7 +117,6 @@ class ProfileFragment : Fragment() {
         } ?: run {
             showSimpleDialog(
                 title = R.string.alert,
-
                 message =   if (it?.statusCode == 401) "Unauthenticated" else it?.message?:"",
                 positiveText =  if (it?.statusCode == 401) R.string.login else R.string.dismiss,
                 isCancelable = false,

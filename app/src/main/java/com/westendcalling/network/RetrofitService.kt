@@ -76,6 +76,17 @@ interface RetrofitService {
         @Header("Authorization") token: String,
     ): Deferred<Response<ShowsResModel>>
 
+  @GET("show-detail/{show_id}")
+    fun shoeDetailAsync(
+        @Header("Authorization") token: String,
+        @Path("show_id") showId: String,
+    ): Deferred<Response<ShowDetailResModel>>
+
+@GET("today-shows")
+    fun todayShowsAsync(
+        @Header("Authorization") token: String,
+    ): Deferred<Response<ResultResModel>>
+
 
 
     /*

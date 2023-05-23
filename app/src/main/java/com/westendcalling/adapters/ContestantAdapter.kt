@@ -2,41 +2,54 @@ package com.westendcalling.adapters
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.chirp.utils.extentions.loadFromUrl
 import com.westendcalling.databinding.AdapterContestantBinding
+import com.westendcalling.models.Contestants
 import com.westendcalling.models.TestingResModel
 
-class ContestantAdapter: RecyclerView.Adapter<ContestantAdapter.AdapterContestantViewHolder>() {
+class ContestantAdapter: ListAdapter<Contestants,ContestantAdapter.AdapterContestantViewHolder>(DiffUtilCallback()) {
 
-    val data = arrayListOf(
-        TestingResModel("Mike"),
-        TestingResModel("Julee"),
-        TestingResModel("Max"),
-        TestingResModel("Merry"),
-        TestingResModel("Minni"),
-        TestingResModel("Mike"),
-    )
+
 
     inner class AdapterContestantViewHolder(private val binding : AdapterContestantBinding) : RecyclerView.ViewHolder(binding.root){
-        fun bindView(testingResModel: TestingResModel){
-            binding.tvName.text = testingResModel.testing
+        fun bindView(contestants: Contestants){
+            val position = adapterPosition + 1
+             binding.tvCount.text = position.toString()
+            binding.ivProfile.loadFromUrl(contestants.image?:"")
+            binding.tvName.text = contestants.name
+            binding.tvAlbum.text = buildString {
+                append(contestants.song_name)
+                append("-")
+                append(contestants.play_name)
+            }
+
         }
 
 
     }
 
+
+    class DiffUtilCallback : DiffUtil.ItemCallback<Contestants>(){
+        override fun areItemsTheSame(oldItem: Contestants, newItem: Contestants): Boolean {
+            return oldItem.id == newItem.id
+        }
+
+        override fun areContentsTheSame(oldItem: Contestants, newItem: Contestants): Boolean {
+           return oldItem == newItem
+        }
+
+    }
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): AdapterContestantViewHolder {
         val inflater = LayoutInflater.from(parent.context)
         val binding = AdapterContestantBinding.inflate(inflater,parent,false)
         return AdapterContestantViewHolder(binding)
     }
 
-    override fun getItemCount(): Int {
-        return  data.size
-    }
-
     override fun onBindViewHolder(holder: AdapterContestantViewHolder, position: Int) {
-        holder.bindView(data[position])
+        holder.bindView(getItem(position))
     }
 
 

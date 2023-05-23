@@ -2,46 +2,58 @@ package com.westendcalling.adapters
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.accountable.utils.Global
 import com.chirp.utils.extentions.setSafeOnClickListener
 import com.westendcalling.databinding.AdapterHomeShowsBinding
 import com.westendcalling.databinding.AdapterResultBinding
+import com.westendcalling.models.ShowsData
 import com.westendcalling.models.TestingResModel
 
-class ResultAdapter  : RecyclerView.Adapter<ResultAdapter.ResultViewHolder>() {
+class ResultAdapter  : ListAdapter<ShowsData,ResultAdapter.ResultViewHolder>(DiffUtilCallback()) {
 private var mCallback : ResultAdapter.IResult?=null
-    val data = arrayListOf(
-        TestingResModel("Manchester Heat 1"),
-        TestingResModel("Manchester Heat 2"),
-        TestingResModel("Manchester Heat 3"),
-        TestingResModel("Manchester Heat 4"),
-        TestingResModel("Manchester Heat 5"),
-    )
 
 
     inner class ResultViewHolder(private val binding: AdapterResultBinding) :
         RecyclerView.ViewHolder(binding.root) {
-        fun bindView(testingResModel: TestingResModel) {
-            binding.tvShowsName.text = testingResModel.testing
-
+        fun bindView(showsData: ShowsData) {
+            binding.tvShowsName.text = showsData.name
+            binding.tvDate.text = Global.formatDate(showsData.date?:"")
+            binding.tvTime.text = buildString {
+                append(showsData.start_time)
+                append("-")
+                append(showsData.end_time)
+            }
             binding.btResult.setSafeOnClickListener {
                 mCallback?.onResultClick(adapterPosition)
             }
         }
     }
 
+
+
+    class DiffUtilCallback : DiffUtil.ItemCallback<ShowsData>(){
+        override fun areItemsTheSame(oldItem: ShowsData, newItem: ShowsData): Boolean {
+            return oldItem.id == newItem.id
+        }
+
+        override fun areContentsTheSame(oldItem: ShowsData, newItem: ShowsData): Boolean {
+            return oldItem == newItem
+        }
+
+    }
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ResultViewHolder {
         val inflater = LayoutInflater.from(parent.context)
         val binding = AdapterResultBinding.inflate(inflater, parent, false)
         return ResultViewHolder(binding)
     }
 
-    override fun getItemCount(): Int {
-        return data.size
-    }
+
 
     override fun onBindViewHolder(holder: ResultViewHolder, position: Int) {
-        holder.bindView(data[position])
+        holder.bindView(getItem(position))
     }
 
 

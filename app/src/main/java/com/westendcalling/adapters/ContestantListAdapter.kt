@@ -61,9 +61,15 @@ inner class ContestantListViewHolder(private val binding : AdapterContenstantLis
         holder.bindView(data[position])
     }
 
+    fun notifySelectedItem(position: Int, status : Boolean){
+        val  list = data.toMutableList()
+        //list[position].isSelected = status
+    //    submitList(list)
+        notifyDataSetChanged()
 
-    fun notifyTotalSelectedContestant(position: Int,status : Boolean){
+
     }
+
 
     fun setOnSelectedListener(callback :ISelectContestant ){
         mCallback = callback

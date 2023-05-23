@@ -54,6 +54,9 @@ class PreferenceHelper {
         return preferences.getString(key, defaultValue)
     }
 
+    var isFromShowDetailScreen : Boolean
+        get() = preferences.getBoolean(PrefKeys.KEY_PREF_IS_FROM_SHOW_DETAIL_SCREEN,false)
+        set(value) = preferences.edit().putBoolean(PrefKeys.KEY_PREF_IS_FROM_SHOW_DETAIL_SCREEN,value).apply()
 
 
 

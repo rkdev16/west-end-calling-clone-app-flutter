@@ -103,6 +103,8 @@
                 app:layout_constraintStart_toStartOf="@+id/gl_start"
                 app:layout_constraintTop_toTopOf="parent" />
 
+
+
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rv_today_result"
                 android:layout_width="0dp"
@@ -116,6 +118,18 @@
                 tools:itemCount="2"
                 tools:listitem="@layout/adapter_result" />
 
+            <com.airbnb.lottie.LottieAnimationView
+                android:id="@+id/animationView_no_data"
+                android:layout_width="match_parent"
+                android:layout_height="250dp"
+                android:visibility="gone"
+                app:layout_constraintEnd_toStartOf="@+id/gl_end"
+                app:layout_constraintStart_toStartOf="@+id/gl_start"
+                app:layout_constraintTop_toBottomOf="@+id/tv_shows_header"
+                app:lottie_autoPlay="true"
+                app:lottie_loop="true"
+                app:lottie_rawRes="@raw/no_data" />
+
             <TextView
                 android:id="@+id/tv_previous_show"
                 android:layout_width="wrap_content"
@@ -123,6 +137,7 @@
                 android:fontFamily="@font/poppins_semi_bold"
                 android:includeFontPadding="false"
                 android:text="@string/previous_show"
+                app:layout_goneMarginTop="250dp"
                 android:textColor="@color/black"
                 android:textSize="16sp"
                 app:layout_constraintStart_toStartOf="@+id/gl_start"
@@ -141,7 +156,18 @@
                 tools:itemCount="2"
                 tools:listitem="@layout/adapter_result" />
 
-
+            <com.airbnb.lottie.LottieAnimationView
+                android:id="@+id/animationView_no_data_past"
+                android:layout_width="match_parent"
+                android:layout_height="250dp"
+                android:visibility="gone"
+                app:layout_constraintEnd_toStartOf="@+id/gl_end"
+                app:layout_constraintStart_toStartOf="@+id/gl_start"
+                app:layout_constraintTop_toBottomOf="@+id/tv_previous_show"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:lottie_autoPlay="true"
+                app:lottie_loop="true"
+                app:lottie_rawRes="@raw/no_data" />
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/gl_start"
                 android:layout_width="wrap_content"
@@ -157,4 +183,18 @@
                 app:layout_constraintGuide_end="16dp" />
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <ProgressBar
+        android:id="@+id/progress_bar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:indeterminate="true"
+        android:elevation="8dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

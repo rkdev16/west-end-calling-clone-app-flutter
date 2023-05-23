@@ -7,6 +7,7 @@ class PrefKeys {
         const val KEY_USER_ACCESS_TOKEN = "key_user_access_token"
         const val KEY_PREF_IS_USER_LOGIN = "key_pref_is_user_login"
         const val KEY_PREF_IS_FIRST_VISIT = "key_pref_is_first_visit"
+        const val KEY_PREF_IS_FROM_SHOW_DETAIL_SCREEN = "key_pref_is_from_show_detail_screen"
         const val KEY_DEVICE_TOKEN = "key_device_token"
 
     }

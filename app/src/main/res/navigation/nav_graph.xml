@@ -117,7 +117,9 @@
         android:id="@+id/dashboardFragment"
         android:name="com.westendcalling.dashboard.DashboardFragment"
         android:label="fragment_dashboard"
-        tools:layout="@layout/fragment_dashboard" />
+        tools:layout="@layout/fragment_dashboard" >
+
+    </fragment>
 
 
     <action android:id="@+id/action_global_dashboardFragment"
@@ -182,7 +184,11 @@
         android:id="@+id/showsDetailFragment"
         android:name="com.westendcalling.fragments.ShowsDetailFragment"
         android:label="fragment_shows_detail"
-        tools:layout="@layout/fragment_shows_detail" />
+        tools:layout="@layout/fragment_shows_detail" >
+        <argument
+            android:name="id"
+            app:argType="string" />
+    </fragment>
 
 
 

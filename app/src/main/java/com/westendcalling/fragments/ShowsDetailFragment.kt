@@ -1,23 +1,47 @@
 package com.westendcalling.fragments
 
+import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
+import androidx.navigation.fragment.navArgs
+import com.accountable.utils.Global
+import com.chirp.utils.InternetConnectivity
 import com.chirp.utils.extentions.setSafeOnClickListener
+import com.chirp.utils.extentions.show
+import com.chirp.utils.extentions.showNoInternetDialog
+import com.chirp.utils.extentions.showSimpleDialog
+import com.westendcalling.NavGraphDirections
 import com.westendcalling.R
+import com.westendcalling.activities.pref
 import com.westendcalling.adapters.ContestantAdapter
 import com.westendcalling.adapters.JudgesAdapter
+import com.westendcalling.dashboard.DashboardFragment
 import com.westendcalling.databinding.FragmentShowsDetailBinding
+import com.westendcalling.models.CommonResModel
+import com.westendcalling.models.ShowDetailResModel
+import com.westendcalling.models.ShowsResModel
+import com.westendcalling.viewmodels.ShowsViewModel
+import java.text.SimpleDateFormat
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
+import java.util.Calendar
+import java.util.Locale
 
 class ShowsDetailFragment : Fragment() {
     private lateinit var binding: FragmentShowsDetailBinding
     private var mJudgesAdapter: JudgesAdapter? = null
     private var mContestantAdapter: ContestantAdapter? = null
-
+    private val navArgs : ShowsDetailFragmentArgs by navArgs()
+    private val showsViewModel : ShowsViewModel by viewModels()
+    var currentTime : String?=""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,15 +62,102 @@ class ShowsDetailFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        binding.mcvShows.background =
-            ContextCompat.getDrawable(requireContext(), R.drawable.img_bg)
+        binding.mcvShows.background = ContextCompat.getDrawable(requireContext(), R.drawable.img_bg)
+        getCurrentTime()
+        getData()
+        setupObserver()
         setupAdapter()
         setupClickListener()
+    }
+    private fun getCurrentTime() {
+        val calendar = Calendar.getInstance()
+        val dateFormat = SimpleDateFormat("h:mm aa")
+        val currentDate = dateFormat.format(calendar.time)
+        currentTime = currentDate.toString()
+        Log.d("TAG", "getCurrentTime: $currentTime")
+    }
+    fun formatDate(source:String) : String {
+        return try {
+            val date =
+                SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).parse(source)
+
+            SimpleDateFormat("dd MMM yyyy", Locale.getDefault()).format(date)
+        } catch (e: Exception) {
+
+            ""
+        }
+    }
+
+    private fun setupObserver() {
+        showsViewModel.getShowsDetailObserver.observe(viewLifecycleOwner){
+            binding.progressBar.show(false)
+            handleShowDetailDataResponse(it)
+        }
+    }
+
+
+    private fun handleShowDetailDataResponse(it: CommonResModel<ShowDetailResModel>?) {
+        it?.response?.let {  response ->
+        if(response.success){
+            binding.tvHeader.text = response.show.showData.name
+            binding.tvDateTime.text = buildString {
+                append("Where? Hope Mill Theatre, Mancheste When? ")
+                append(formatDate(response.show.showData.date?:""))
+                append(" Show time? ")
+                append(response.show.showData.start_time)
+            }
+
+            mJudgesAdapter?.submitList(response.show.judges)
+            mContestantAdapter?.submitList(response.show.contestants)
+
+
+            if ((currentTime ?: "") >= response.show.showData.start_time.toString() && (currentTime ?: "") <= response.show.showData.end_time.toString()) {
+                binding.btVoteHere.text = getString(R.string.vote_here)
+             binding.btVoteHere.backgroundTintList = ContextCompat.getColorStateList(requireContext(),R.color.color_primary)
+            }/*else if((currentTime?:"" ) <= thresholdTime.toString()){
+                binding.btVoteHere.backgroundTintList = ContextCompat.getColorStateList(requireContext(),R.color.color_primary)
+            }else{
+                binding.btVoteHere.backgroundTintList = ContextCompat.getColorStateList(requireContext(),R.color.color_primary)
+            }*/
+
+        }else{
+            Global.showMessage(requireView(),response.message)
+        }
+
+        }?:run{
+            showSimpleDialog(
+                title = R.string.alert,
+                message = it?.message ?: "",
+                positiveText = R.string.dismiss,
+                onResponse = {
+
+                }
+            )
+        }
+    }
+
+
+
+
+    private fun getData() {
+        if (InternetConnectivity.isConnected(requireContext())){
+            binding.progressBar.show(true)
+            showsViewModel.getShowDetail("Bearer ${pref.token}",navArgs.id)
+        }else{
+            showNoInternetDialog()
+        }
     }
 
     private fun setupClickListener() {
         binding.ivBack.setSafeOnClickListener {
             findNavController().navigateUp()
+        }
+
+
+        binding.btVoteHere.setSafeOnClickListener {
+            pref.isFromShowDetailScreen = true
+            val direction = NavGraphDirections.actionGlobalDashboardFragment()
+            findNavController().navigate(direction)
         }
     }
 

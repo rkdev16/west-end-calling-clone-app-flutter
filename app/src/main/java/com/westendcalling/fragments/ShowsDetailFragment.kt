@@ -101,10 +101,10 @@ class ShowsDetailFragment : Fragment() {
         if(response.success){
             binding.tvHeader.text = response.show.showData.name
             binding.tvDateTime.text = buildString {
-                append("Where? Hope Mill Theatre, Mancheste When? ")
-                append(formatDate(response.show.showData.date?:""))
-                append(" Show time? ")
-                append(response.show.showData.start_time)
+                append("Where? ${response.show.showData.address}\n")
+                append("When? ${formatDate(response.show.showData.date?:"")}\n")
+                append("Show time? ${response.show.showData.start_time} ")
+
             }
 
             mJudgesAdapter?.submitList(response.show.judges)

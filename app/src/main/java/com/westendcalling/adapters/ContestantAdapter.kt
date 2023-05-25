@@ -22,7 +22,7 @@ class ContestantAdapter: ListAdapter<Contestants,ContestantAdapter.AdapterContes
             binding.tvName.text = contestants.name
             binding.tvAlbum.text = buildString {
                 append(contestants.song_name)
-                append("-")
+                append("\n")
                 append(contestants.play_name)
             }
 

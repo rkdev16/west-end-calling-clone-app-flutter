@@ -236,20 +236,20 @@
     <Button
         android:id="@+id/bt_vote_here"
         android:layout_width="0dp"
-        android:layout_height="60dp"
+        android:layout_height="50dp"
         android:layout_marginBottom="16dp"
         android:fontFamily="@font/poppins_semi_bold"
         android:layout_marginStart="32dp"
         android:layout_marginEnd="32dp"
         android:text="@string/vote_here"
+        app:backgroundTint="@null"
+        android:background="@drawable/button_gradient"
         android:textAppearance="@style/TextAppearance.MaterialComponents.Body2"
         android:textColor="@color/white"
         app:cornerRadius="8dp"
         app:layout_constraintBottom_toTopOf="@+id/iv_facebook"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-       android:backgroundTint="@color/color_primary"
-       />
+        app:layout_constraintStart_toStartOf="parent" />
 
 
             <ImageView

@@ -331,6 +331,8 @@
         android:text="@string/sign_out"
         android:textSize="16sp"
         android:textAllCaps="false"
+        android:backgroundTint="@null"
+        android:background="@drawable/button_gradient"
         android:textColor="@color/color_primary"
         android:layout_marginBottom="16dp"
         app:icon="@drawable/ic_logout"

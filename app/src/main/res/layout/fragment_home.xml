@@ -168,6 +168,7 @@
                         android:fontFamily="@font/poppins_semi_bold"
                         android:paddingStart="12dp"
                         android:paddingEnd="12dp"
+                        app:backgroundTint="@null"
                         android:background="@drawable/button_gradient"
                         android:text="@string/apply"
                         android:textAppearance="@style/TextAppearance.MaterialComponents.Body2"

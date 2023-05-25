@@ -140,6 +140,7 @@
         android:textAppearance="@style/TextAppearance.MaterialComponents.Body2"
         android:textColor="@color/white"
         app:cornerRadius="8dp"
+        app:backgroundTint="@null"
         android:background="@drawable/button_gradient"
         app:layout_constraintBottom_toBottomOf="@+id/rv_contestant"
         app:layout_constraintEnd_toStartOf="@+id/gl_end"

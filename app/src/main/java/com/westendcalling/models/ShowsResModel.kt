@@ -17,6 +17,7 @@ data class ShowsData(
     @SerializedName("start_time") val start_time : String?,
     @SerializedName("end_time") val end_time: String?,
     @SerializedName("image") val image: String?,
+    @SerializedName("address") val address: String?,
     @SerializedName("created_at") val created_at: String?,
     @SerializedName("updated_at") val updated_at: String?
 )

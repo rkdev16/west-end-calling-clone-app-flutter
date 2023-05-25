@@ -33,11 +33,14 @@ import okhttp3.internal.wait
 class ResultFragment : Fragment() ,ResultAdapter.IResult {
     private lateinit var binding: FragmentResultBinding
     private val showsViewModel: ShowsViewModel by viewModels()
+    private var mTodayResultAdapter: ResultAdapter? = null
     private var mResultAdapter: ResultAdapter? = null
     private val mainNavController: NavController? by lazy { activity?.findNavController(R.id.nav_host_fragment) }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        mTodayResultAdapter = ResultAdapter()
         mResultAdapter = ResultAdapter()
+        mTodayResultAdapter?.setonResultClickListener(this)
         mResultAdapter?.setonResultClickListener(this)
     }
 
@@ -76,10 +79,11 @@ class ResultFragment : Fragment() ,ResultAdapter.IResult {
             if (response.success) {
                 if (response.shows.todayShows.isEmpty()) {
                     binding.animationViewNoData.show(true)
-                    mResultAdapter?.submitList(arrayListOf())
+                   binding.rvTodayResult.show(false)
                 } else {
+                    binding.rvTodayResult.show(true)
                     binding.animationViewNoData.show(false)
-                    mResultAdapter?.submitList(response.shows.todayShows)
+                    mTodayResultAdapter?.submitList(response.shows.todayShows)
                 }
                   if (response.shows.pastShows.isEmpty()) {
                     binding.animationViewNoDataPast.show(true)
@@ -123,7 +127,7 @@ class ResultFragment : Fragment() ,ResultAdapter.IResult {
         }
 
         private fun setupAdapter() {
-            binding.rvTodayResult.adapter = mResultAdapter
+            binding.rvTodayResult.adapter = mTodayResultAdapter
             binding.rvPastShows.adapter = mResultAdapter
         }
 

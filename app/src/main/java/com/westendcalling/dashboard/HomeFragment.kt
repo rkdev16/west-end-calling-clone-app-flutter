@@ -16,6 +16,7 @@ import androidx.navigation.NavController
 import androidx.navigation.findNavController
 import com.accountable.utils.Global
 import com.chirp.utils.InternetConnectivity
+import com.chirp.utils.extentions.hideKeyboard
 import com.chirp.utils.extentions.loadFromUrl
 import com.chirp.utils.extentions.setSafeOnClickListener
 import com.chirp.utils.extentions.show
@@ -28,7 +29,9 @@ import com.westendcalling.activities.pref
 import com.westendcalling.adapters.HomeShowAdapter
 import com.westendcalling.databinding.FragmentHomeBinding
 import com.westendcalling.models.CommonResModel
+import com.westendcalling.models.GlobalResModel
 import com.westendcalling.models.ShowsResModel
+import com.westendcalling.models.UserResModel
 import com.westendcalling.viewmodels.ShowsViewModel
 import java.text.SimpleDateFormat
 import java.time.LocalTime
@@ -75,6 +78,11 @@ class HomeFragment : Fragment(),HomeShowAdapter.IShowInfo {
     private fun setUserData() {
         binding.ivUser.loadFromUrl(pref.user.profile?:"")
         binding.tvName.text = pref.user.name
+        binding.tvRemainingVote.text = buildString {
+            append(getString(R.string.vote_remaining))
+            append(" ")
+            append(pref.user.vote_count)
+        }
     }
 
     private fun setupObserver() {
@@ -83,8 +91,41 @@ class HomeFragment : Fragment(),HomeShowAdapter.IShowInfo {
             handleHomeShowsResponse(it)
 
         }
+        showsViewModel.getApplyTicketObserver.observe(viewLifecycleOwner){
+            binding.progressBar.show(false)
+            handleApplyTicketResponse(it)
+        }
 
 
+    }
+
+    private fun handleApplyTicketResponse(it: CommonResModel<UserResModel>?) {
+        it?.response?.let { response ->
+            if (response.success){
+                pref.user = response.userData
+
+                binding.tvRemainingVote.text = buildString {
+                    append(getString(R.string.vote_remaining))
+                    append(" ")
+                    append(pref.user.vote_count)
+                }
+                binding.etTicketCode.text.clear()
+                val builder = AlertDialog.Builder(requireContext(),R.style.CustomAlertDialog).create()
+                val view = layoutInflater.inflate(R.layout.custom_vote_dialog,null)
+                val  buttonOk = view.findViewById<Button>(R.id.bt_ok)
+                builder.setView(view)
+                builder.setCancelable(true)
+
+                buttonOk.setOnClickListener {
+                    builder.dismiss()
+                }
+                builder.setCanceledOnTouchOutside(false)
+                builder.show()
+            }else{
+                Global.showMessage(requireView(),response.message)
+            }
+
+        }
     }
 
     private fun handleHomeShowsResponse(it: CommonResModel<ShowsResModel>?) {
@@ -139,17 +180,22 @@ class HomeFragment : Fragment(),HomeShowAdapter.IShowInfo {
             mainNavController?.navigate(direction)
         }
    binding.btApply.setSafeOnClickListener {
-       val builder = AlertDialog.Builder(requireContext(),R.style.CustomAlertDialog).create()
-       val view = layoutInflater.inflate(R.layout.custom_vote_dialog,null)
-       val  buttonOk = view.findViewById<Button>(R.id.bt_ok)
-       builder.setView(view)
-       builder.setCancelable(true)
+          hideKeyboard(requireActivity().window,requireView())
+       val ticketCode  = binding.etTicketCode.text.toString().trim()
 
-       buttonOk.setOnClickListener {
-           builder.dismiss()
+       if (ticketCode.isEmpty()){
+           Global.showMessage(requireView(),getString(R.string.please_enter_ticket_code))
+           return@setSafeOnClickListener
        }
-       builder.setCanceledOnTouchOutside(false)
-       builder.show()
+
+
+        if (InternetConnectivity.isConnected(requireContext())){
+            binding.progressBar.show(true)
+            showsViewModel.applyTicket("Bearer ${pref.token}",ticketCode)
+         }else{
+            showNoInternetDialog()
+         }
+
 
 
    }

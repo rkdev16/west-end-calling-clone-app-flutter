@@ -1,39 +1,55 @@
 package com.westendcalling.adapters
 
+import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.chirp.utils.extentions.loadFromUrl
+import com.chirp.utils.extentions.show
+import com.westendcalling.R
 import com.westendcalling.databinding.AdapterContenstantListBinding
+import com.westendcalling.models.Contestants
 import com.westendcalling.models.TestingResModel
 
-class ContestantListAdapter : RecyclerView.Adapter<ContestantListAdapter.ContestantListViewHolder>() {
+class ContestantListAdapter(val context : Context) : ListAdapter<Contestants,ContestantListAdapter.ContestantListViewHolder>(DiffUtilCallback()) {
 private var mCallback : ContestantListAdapter.ISelectContestant?=null
 
 
 
-    val data = arrayListOf(
-        TestingResModel("Mike"),
-        TestingResModel("Julee"),
-        TestingResModel("Max"),
-        TestingResModel("Merry"),
-        TestingResModel("Minni"),
-        TestingResModel("Mike"),
-    )
+
 
 inner class ContestantListViewHolder(private val binding : AdapterContenstantListBinding) : RecyclerView.ViewHolder(binding.root){
-    fun bindView(testingResModel: TestingResModel){
-        binding.tvName.text = testingResModel.testing
+    fun bindView(contestants: Contestants){
+        binding.ivProfile.loadFromUrl(contestants.image?:"")
+        binding.tvName.text = contestants.name
+        binding.tvMusic.text = contestants.song_name
+        binding.tvMusicAlbum.text = contestants.play_name
 
+    if (contestants.is_vote == 0){
+        binding.root.isEnabled = true
+        binding.tvVoted.show(false)
+    }else{
+        binding.root.isEnabled = false
+        binding.tvVoted.show(true)
+    }
+         if (contestants.isSelected){
+             binding.ivCheck.visibility = View.VISIBLE
+         }else{
+             binding.ivCheck.visibility = View.GONE
+         }
 
         binding.root.setOnClickListener {
-            toggleSelectedPosition()
-            mCallback?.onSelectContestant(adapterPosition)
+          //  toggleSelectedPosition()
+            mCallback?.onSelectContestant(adapterPosition,contestants.id)
         }
 
     }
 
-    private fun toggleSelectedPosition() {
+  /*  private fun toggleSelectedPosition() {
         if (!binding.tvName.isSelected) {
             binding.ivCheck.visibility = View.VISIBLE
             binding.tvName.isSelected = true
@@ -44,8 +60,20 @@ inner class ContestantListViewHolder(private val binding : AdapterContenstantLis
         }
 
 
-    }
+    }*/
 }
+
+
+    class DiffUtilCallback : DiffUtil.ItemCallback<Contestants>(){
+        override fun areItemsTheSame(oldItem: Contestants, newItem: Contestants): Boolean {
+            return oldItem.id == newItem.id
+        }
+
+        override fun areContentsTheSame(oldItem: Contestants, newItem: Contestants): Boolean {
+            return oldItem == newItem
+        }
+
+    }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ContestantListViewHolder {
         val inflater = LayoutInflater.from(parent.context)
@@ -53,18 +81,16 @@ inner class ContestantListViewHolder(private val binding : AdapterContenstantLis
         return ContestantListViewHolder(binding)
     }
 
-    override fun getItemCount(): Int {
-        return  data.size
-    }
+
 
     override fun onBindViewHolder(holder: ContestantListViewHolder, position: Int) {
-        holder.bindView(data[position])
+        holder.bindView(getItem(position))
     }
 
     fun notifySelectedItem(position: Int, status : Boolean){
-        val  list = data.toMutableList()
-        //list[position].isSelected = status
-    //    submitList(list)
+        val  list = currentList.toMutableList()
+        list[position].isSelected = status
+        submitList(list)
         notifyDataSetChanged()
 
 
@@ -76,7 +102,7 @@ inner class ContestantListViewHolder(private val binding : AdapterContenstantLis
 
     }
     interface ISelectContestant{
-        fun onSelectContestant(position: Int)
+        fun onSelectContestant(position: Int,id : Int?)
 
     }
 }

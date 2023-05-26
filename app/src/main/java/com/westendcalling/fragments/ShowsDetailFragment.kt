@@ -110,11 +110,26 @@ class ShowsDetailFragment : Fragment() {
             mJudgesAdapter?.submitList(response.show.judges)
             mContestantAdapter?.submitList(response.show.contestants)
 
+               when(response.show.status){
+                   1 ->{
+                       binding.btVoteHere.isEnabled = false
+                       binding.btVoteHere.text = getString(R.string.voting_close)
+                       binding.btVoteHere.backgroundTintList = ContextCompat.getColorStateList(requireContext(),R.color.color_A8)
 
-            if ((currentTime ?: "") >= response.show.showData.start_time.toString() && (currentTime ?: "") <= response.show.showData.end_time.toString()) {
-                binding.btVoteHere.text = getString(R.string.vote_here)
-             binding.btVoteHere.backgroundTintList = ContextCompat.getColorStateList(requireContext(),R.color.color_primary)
-            }/*else if((currentTime?:"" ) <= thresholdTime.toString()){
+                   }
+                   2 ->{
+                       binding.btVoteHere.isEnabled = true
+                       binding.btVoteHere.text = getString(R.string.vote_here)
+                       binding.btVoteHere.background = ContextCompat.getDrawable(requireContext(),R.drawable.button_gradient)
+
+                   }
+                   else -> {
+                       binding.btVoteHere.isEnabled = false
+                       binding.btVoteHere.text = getString(R.string.voting_comming_soon)
+                       binding.btVoteHere.backgroundTintList = ContextCompat.getColorStateList(requireContext(),R.color.color_ff)
+                   }
+               }
+          /*else if((currentTime?:"" ) <= thresholdTime.toString()){
                 binding.btVoteHere.backgroundTintList = ContextCompat.getColorStateList(requireContext(),R.color.color_primary)
             }else{
                 binding.btVoteHere.backgroundTintList = ContextCompat.getColorStateList(requireContext(),R.color.color_primary)
@@ -156,7 +171,7 @@ class ShowsDetailFragment : Fragment() {
 
         binding.btVoteHere.setSafeOnClickListener {
             pref.isFromShowDetailScreen = true
-            val direction = NavGraphDirections.actionGlobalDashboardFragment()
+            val direction = NavGraphDirections.actionGlobalDashboardFragment(navArgs.id)
             findNavController().navigate(direction)
         }
     }

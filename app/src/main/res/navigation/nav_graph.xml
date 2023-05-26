@@ -119,6 +119,9 @@
         android:label="fragment_dashboard"
         tools:layout="@layout/fragment_dashboard" >
 
+        <argument
+            android:name="showId"
+            app:argType="string" />
     </fragment>
 
 
@@ -173,7 +176,11 @@
         android:id="@+id/winnerFragment"
         android:name="com.westendcalling.fragments.WinnerFragment"
         android:label="fragment_winner"
-        tools:layout="@layout/fragment_winner" />
+        tools:layout="@layout/fragment_winner" >
+        <argument
+            android:name="showId"
+            app:argType="string" />
+    </fragment>
     <action android:id="@+id/action_global_winnerFragment"
         app:destination="@id/winnerFragment"
         app:enterAnim="@anim/slide_in_right"

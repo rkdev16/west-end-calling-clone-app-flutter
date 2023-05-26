@@ -46,7 +46,7 @@ class SplashFragment : Fragment() {
                 findNavController().navigate(direction)
             }, 3000)
         }else if(pref.isUserLogin){
-            val direction = NavGraphDirections.actionGlobalDashboardFragment()
+            val direction = NavGraphDirections.actionGlobalDashboardFragment("1")
             findNavController().navigate(direction)
         }else{
             val direction = NavGraphDirections.actionGlobalLoginFragment()

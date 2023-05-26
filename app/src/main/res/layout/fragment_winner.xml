@@ -154,7 +154,7 @@
                 android:layout_width="110dp"
                 android:layout_height="110dp"
                 android:layout_marginTop="-8dp"
-                android:foreground="@drawable/bg_circle_gold"
+                android:foreground="@drawable/img_user_placeholder"
                 android:src="@drawable/img_demo_1"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -207,7 +207,7 @@
                 android:layout_height="80dp"
                 android:layout_marginTop="22dp"
                 android:foreground="@drawable/bg_circle_gold"
-                android:src="@drawable/img_demo_2"
+                android:src="@drawable/img_user_placeholder"
                 android:layout_marginStart="16dp"
                 app:layout_constraintEnd_toStartOf="@+id/iv_runner_up_2"
                 app:layout_constraintHorizontal_bias="0.5"
@@ -297,13 +297,36 @@
                 android:layout_width="80dp"
                 android:layout_height="80dp"
                 android:foreground="@drawable/bg_circle_gold"
-                android:src="@drawable/img_demo_1"
+                android:src="@drawable/img_user_placeholder"
                 android:layout_marginEnd="16dp"
                 app:layout_constraintBottom_toBottomOf="@+id/iv_runner_up_2"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHorizontal_bias="0.5"
                 app:layout_constraintStart_toEndOf="@+id/iv_runner_up_2"
                 app:layout_constraintTop_toTopOf="@+id/iv_runner_up_2" />
+
+
+            <ImageView
+                android:id="@+id/iv_second"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/ic_audiuence"
+               android:layout_marginBottom="4dp"
+                app:layout_constraintBottom_toBottomOf="@+id/iv_runner_up_3"
+                app:layout_constraintEnd_toEndOf="@+id/iv_runner_up_3"
+                tools:ignore="contentDescription" />
+
+
+
+            <!--   <ImageView
+                   android:id="@+id/iv_second"
+                   android:layout_width="wrap_content"
+                   android:layout_height="wrap_content"
+                   android:layout_marginBottom="4dp"
+                   android:src="@drawable/ic_first_winner"
+                   app:layout_constraintBottom_toBottomOf="@+id/iv_runner_up_3"
+                   app:layout_constraintEnd_toEndOf="@+id/iv_runner_up_3"
+                   tools:ignore="contentDescription" />-->
 
             <TextView
                 android:id="@+id/tv_runnerup_3"
@@ -349,5 +372,18 @@
                 tools:layout_editor_absoluteY="461dp" />
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <ProgressBar
+        android:id="@+id/progress_bar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:indeterminate="true"
+        android:elevation="8dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

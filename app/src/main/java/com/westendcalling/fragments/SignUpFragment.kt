@@ -72,7 +72,7 @@ private val authViewModel : AuthViewModel by viewModels()
                  message = response.message ?: "",
                  positiveText = R.string.ok,
                  onResponse = {
-                     val direction = NavGraphDirections.actionGlobalDashboardFragment()
+                     val direction = NavGraphDirections.actionGlobalDashboardFragment("1")
                      findNavController().navigate(direction)
                  }
              )

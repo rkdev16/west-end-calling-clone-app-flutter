@@ -89,6 +89,29 @@ interface RetrofitService {
 
 
 
+    @FormUrlEncoded
+    @POST("vote")
+    fun addVoteAsync(
+        @Header("Authorization") token: String,
+        @Field("show_id") showId: String,
+        @Field("contestant_id[]") contestantId: ArrayList<String>,
+    ): Deferred<Response<UserResModel>>
+
+  @FormUrlEncoded
+    @POST("apply-ticket")
+    fun applyTicketAsync(
+        @Header("Authorization") token: String,
+        @Field("code") code: String,
+    ): Deferred<Response<UserResModel>>
+
+    @GET("result/{show_id}")
+    fun resultShowsAsync(
+        @Header("Authorization") token: String,
+        @Path("show_id") showId: String,
+    ): Deferred<Response<WinnerScreenResModel>>
+
+
+
     /*
 
 

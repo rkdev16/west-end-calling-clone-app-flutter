@@ -1,9 +1,14 @@
 package com.westendcalling.repository
 
+import android.util.Log
+import com.westendcalling.models.AddVoteResModel
 import com.westendcalling.models.CommonResModel
+import com.westendcalling.models.GlobalResModel
 import com.westendcalling.models.ResultResModel
 import com.westendcalling.models.ShowDetailResModel
 import com.westendcalling.models.ShowsResModel
+import com.westendcalling.models.UserResModel
+import com.westendcalling.models.WinnerScreenResModel
 import com.westendcalling.network.RetrofitService
 import java.lang.Exception
 
@@ -34,6 +39,7 @@ class ShowsRepository(val apiService : RetrofitService) : BaseRepository() {
            )
 
        }catch (e :Exception){
+
            null
     }
     }
@@ -45,6 +51,49 @@ class ShowsRepository(val apiService : RetrofitService) : BaseRepository() {
         return try {
             safeApiCall(
                 call = { apiService.todayShowsAsync(token).await() }
+            )
+
+        }catch (e :Exception){
+            null
+        }
+    }
+
+ suspend fun addVote(
+        token : String,
+        showId : String,
+        contestantId : ArrayList<String>
+    ):CommonResModel<UserResModel>?{
+        return try {
+            safeApiCall(
+                call = { apiService.addVoteAsync(token,showId,contestantId).await() }
+            )
+
+        }catch (e :Exception){
+            null
+        }
+    }
+ suspend fun applyTicket(
+        token : String,
+        code : String,
+
+    ):CommonResModel<UserResModel>?{
+        return try {
+            safeApiCall(
+                call = { apiService.applyTicketAsync(token,code).await() }
+            )
+
+        }catch (e :Exception){
+            null
+        }
+    }
+ suspend fun showResult(
+        token : String,
+        showId : String,
+
+    ):CommonResModel<WinnerScreenResModel>?{
+        return try {
+            safeApiCall(
+                call = { apiService.resultShowsAsync(token,showId).await() }
             )
 
         }catch (e :Exception){

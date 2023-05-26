@@ -14,6 +14,7 @@ import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.fragment.navArgs
 import androidx.navigation.ui.NavigationUI
 import androidx.navigation.ui.setupWithNavController
+import com.westendcalling.NavBottomGraphDirections
 
 import com.westendcalling.R
 import com.westendcalling.activities.pref
@@ -22,7 +23,7 @@ import com.westendcalling.databinding.FragmentDashboardBinding
 
 class DashboardFragment : Fragment() {
 private lateinit var binding : FragmentDashboardBinding
-
+private val navArgs : DashboardFragmentArgs by navArgs()
     private val navController : NavController by lazy {
         val navHostFragment = childFragmentManager.findFragmentById(R.id.nav_host_fragment_dashboard) as NavHostFragment
         navHostFragment.navController
@@ -48,7 +49,8 @@ private lateinit var binding : FragmentDashboardBinding
         super.onViewCreated(view, savedInstanceState)
 
         if (pref.isFromShowDetailScreen) {
-            navController.navigate(R.id.nav_vote )
+            val direction = NavBottomGraphDirections.actionGlobalNavVote(navArgs.showId,true)
+            navController.navigate(direction)
             pref.isFromShowDetailScreen = false
         }
         setupBottomNavBar()
@@ -66,7 +68,8 @@ private lateinit var binding : FragmentDashboardBinding
                     return@setOnNavigationItemSelectedListener true
                 }
                 R.id.nav_vote -> {
-                    navController.navigate(R.id.nav_vote )
+                    val direction = NavBottomGraphDirections.actionGlobalNavVote(navArgs.showId,false)
+                    navController.navigate(direction)
                     return@setOnNavigationItemSelectedListener true
                 }
                 R.id.nav_result ->{

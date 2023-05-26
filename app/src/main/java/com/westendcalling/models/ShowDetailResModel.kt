@@ -15,6 +15,7 @@ data class Show(
     @SerializedName("show") val showData: ShowsData,
     @SerializedName("judges") val judges: List<Judges>,
     @SerializedName("contestants") val contestants: List<Contestants>,
+    @SerializedName("status") val status: Int,
 )
 
 
@@ -33,6 +34,9 @@ data class Contestants(
     @SerializedName("song_name") val song_name : String?,
     @SerializedName("play_name") val play_name : String?,
     @SerializedName("image") val image: String?,
+    @SerializedName("is_vote") val is_vote: Int?,
     @SerializedName("created_at") val created_at: String?,
     @SerializedName("updated_at") val updated_at: String?,
+    @SerializedName("audience_status") val audience_status: Int?,
+    var isSelected : Boolean=false
 )

@@ -15,7 +15,14 @@
         android:id="@+id/nav_vote"
         android:name="com.westendcalling.dashboard.VoteFragment"
         android:label="fragment_vote"
-        tools:layout="@layout/fragment_vote" />
+        tools:layout="@layout/fragment_vote" >
+        <argument android:name=" fromShowDetail"
+                   app:argType="boolean"
+                android:defaultValue="false"/>
+        <argument
+            android:name="showId"
+            app:argType="string" />
+    </fragment>
     <fragment
         android:id="@+id/nav_result"
         android:name="com.westendcalling.dashboard.ResultFragment"
@@ -26,6 +33,8 @@
         android:name="com.westendcalling.dashboard.ProfileFragment"
         android:label="fragment_profile"
         tools:layout="@layout/fragment_profile" />
+    <action android:id="@+id/action_global_nav_vote"
+        app:destination="@id/nav_vote" />
 
 
 </navigation>

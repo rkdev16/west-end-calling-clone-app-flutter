@@ -52,7 +52,7 @@
     <string name="password_changed">Password Changed!</string>
     <string name="changed_successfully">Your password has been changed successfully.</string>
     <string name="back_to_login">Back to Login</string>
-    <string name="vote_remaining">Vote Remaining: 2</string>
+    <string name="vote_remaining">Vote Remaining:</string>
     <string name="enter_your_ticket">Enter your ticket code to claim your votes</string>
     <string name="ticket_description">Enter your unique ticket code below to add votes to your account. Each ticket gives you 2 votes which must be used on different contestants in the same show.</string>
     <string name="enter_code">Enter Code</string>
@@ -108,4 +108,9 @@
     <string name="please_enter_old_password">Please enter your old Password</string>
     <string name="cancel">Cancel</string>
     <string name="vote_close">Vote Closed</string>
+    <string name="voting_comming_soon">Voting Opening Soon</string>
+    <string name="voting_close">Voting Closed</string>
+    <string name="please_enter_ticket_code">Please enter your ticket code.</string>
+    <string name="please_select_contestant">Please select contestant first</string>
+    <string name="voted">Voted</string>
 </resources>

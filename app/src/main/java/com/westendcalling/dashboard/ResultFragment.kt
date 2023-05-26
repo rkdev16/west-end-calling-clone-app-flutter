@@ -38,8 +38,8 @@ class ResultFragment : Fragment() ,ResultAdapter.IResult {
     private val mainNavController: NavController? by lazy { activity?.findNavController(R.id.nav_host_fragment) }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        mTodayResultAdapter = ResultAdapter()
-        mResultAdapter = ResultAdapter()
+        mTodayResultAdapter = ResultAdapter(requireContext())
+        mResultAdapter = ResultAdapter(requireContext())
         mTodayResultAdapter?.setonResultClickListener(this)
         mResultAdapter?.setonResultClickListener(this)
     }
@@ -124,6 +124,11 @@ class ResultFragment : Fragment() ,ResultAdapter.IResult {
         private fun setUserData() {
             binding.ivUser.loadFromUrl(pref.user.profile ?: "")
             binding.tvName.text = pref.user.name
+            binding.tvRemainingVote.text = buildString {
+                append(getString(R.string.vote_remaining))
+                append(" ")
+                append(pref.user.vote_count)
+            }
         }
 
         private fun setupAdapter() {
@@ -139,9 +144,12 @@ class ResultFragment : Fragment() ,ResultAdapter.IResult {
 
         }
 
-        override fun onResultClick(position: Int) {
-            val direction = NavGraphDirections.actionGlobalWinnerFragment()
-            mainNavController?.navigate(direction)
+        override fun onResultClick(position: Int,id: Int?) {
+            id?.let {
+                val direction = NavGraphDirections.actionGlobalWinnerFragment(it.toString())
+                mainNavController?.navigate(direction)
+            }
+
         }
     }
 

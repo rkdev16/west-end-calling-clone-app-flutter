@@ -9,4 +9,6 @@ data class GlobalResModel(
     val message: String,
     @SerializedName("data")
     val otp: Long,
+    @SerializedName("vote_left")
+    val vote_left: Int,
 )

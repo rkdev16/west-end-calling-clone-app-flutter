@@ -65,7 +65,7 @@ private val authViewModel : AuthViewModel by viewModels()
                     pref.isUserLogin = true
                      pref.token = response.userData.token
                     pref.user = response.userData
-                    val direction = NavGraphDirections.actionGlobalDashboardFragment()
+                    val direction = NavGraphDirections.actionGlobalDashboardFragment("1")
                     findNavController().navigate(direction)
 
             } else {

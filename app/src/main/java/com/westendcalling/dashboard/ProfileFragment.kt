@@ -140,6 +140,11 @@ class ProfileFragment : Fragment() {
         binding.tvName.text = pref.user.name
         binding.etLastName.setText(pref.user.last_name)
         binding.etEmail.setText(pref.user.email)
+        binding.tvRemainingVote.text = buildString {
+            append(getString(R.string.vote_remaining))
+            append(" ")
+            append(pref.user.vote_count)
+        }
 
     }
 

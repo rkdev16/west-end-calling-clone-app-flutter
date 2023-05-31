@@ -1,5 +1,7 @@
 package com.westendcalling.fragments
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
@@ -12,6 +14,7 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
+import com.accountable.utils.Constants
 import com.accountable.utils.Global
 import com.chirp.utils.InternetConnectivity
 import com.chirp.utils.extentions.setSafeOnClickListener
@@ -99,6 +102,7 @@ class ShowsDetailFragment : Fragment() {
     private fun handleShowDetailDataResponse(it: CommonResModel<ShowDetailResModel>?) {
         it?.response?.let {  response ->
         if(response.success){
+            binding.btVoteHere.show(true)
             binding.tvHeader.text = response.show.showData.name
             binding.tvDateTime.text = buildString {
                 append("Where? ${response.show.showData.address}\n")
@@ -112,16 +116,16 @@ class ShowsDetailFragment : Fragment() {
 
                when(response.show.status){
                    1 ->{
-                       binding.btVoteHere.isEnabled = false
-                       binding.btVoteHere.text = getString(R.string.voting_close)
-                       binding.btVoteHere.backgroundTintList = ContextCompat.getColorStateList(requireContext(),R.color.color_A8)
-
-                   }
-                   2 ->{
                        binding.btVoteHere.isEnabled = true
                        binding.btVoteHere.text = getString(R.string.vote_here)
                        binding.btVoteHere.background = ContextCompat.getDrawable(requireContext(),R.drawable.button_gradient)
 
+
+                   }
+                   2 ->{
+                       binding.btVoteHere.isEnabled = false
+                       binding.btVoteHere.text = getString(R.string.voting_close)
+                       binding.btVoteHere.backgroundTintList = ContextCompat.getColorStateList(requireContext(),R.color.color_A8)
                    }
                    else -> {
                        binding.btVoteHere.isEnabled = false
@@ -174,7 +178,40 @@ class ShowsDetailFragment : Fragment() {
             val direction = NavGraphDirections.actionGlobalDashboardFragment(navArgs.id)
             findNavController().navigate(direction)
         }
+
+
+        binding.ivFacebook.setSafeOnClickListener {
+            moveToBrowser(Constants.FACEBOOK_LINK)
+        }
+         binding.ivInstagram.setSafeOnClickListener {
+            moveToBrowser(Constants.INSTAGRAM_LINK)
+        }
+         binding.ivTwitter.setSafeOnClickListener {
+            moveToBrowser(Constants.TWITTER_LINK)
+        }
+         binding.ivTiktok.setSafeOnClickListener {
+            moveToBrowser(Constants.TIK_TOK_LINK)
+        }
+         binding.ivYoutube.setSafeOnClickListener {
+            moveToBrowser(Constants.YOU_TUBE_LINK)
+        }
+
+
+
+
+
+
     }
+    private fun moveToBrowser(link: String) {
+        val browserIntent = Intent(
+            Intent.ACTION_VIEW,
+            Uri.parse(link)
+        )
+        startActivity(browserIntent)
+
+    }
+
+
 
     private fun setupAdapter() {
         binding.rvJudges.adapter = mJudgesAdapter

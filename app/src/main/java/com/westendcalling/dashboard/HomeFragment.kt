@@ -14,6 +14,7 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
 import androidx.navigation.NavController
 import androidx.navigation.findNavController
+import androidx.navigation.fragment.findNavController
 import com.accountable.utils.Global
 import com.chirp.utils.InternetConnectivity
 import com.chirp.utils.extentions.hideKeyboard
@@ -23,6 +24,7 @@ import com.chirp.utils.extentions.show
 import com.chirp.utils.extentions.showConfirmationDialog
 import com.chirp.utils.extentions.showNoInternetDialog
 import com.chirp.utils.extentions.showSimpleDialog
+import com.westendcalling.NavBottomGraphDirections
 import com.westendcalling.NavGraphDirections
 import com.westendcalling.R
 import com.westendcalling.activities.pref
@@ -175,6 +177,14 @@ class HomeFragment : Fragment(),HomeShowAdapter.IShowInfo {
     }
 
     private fun setupClickListener() {
+
+        binding.ivUser.setSafeOnClickListener{
+            val direction = NavBottomGraphDirections.actionGlobalNavProfile()
+            findNavController().navigate(direction)
+        }
+
+
+
         binding.ivNotification.setSafeOnClickListener {
             val direction = NavGraphDirections.actionGlobalNotificationFragment()
             mainNavController?.navigate(direction)

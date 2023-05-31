@@ -34,7 +34,7 @@
         android:label="fragment_profile"
         tools:layout="@layout/fragment_profile" />
     <action android:id="@+id/action_global_nav_vote"
-        app:destination="@id/nav_vote" />
+        app:destination="@id/nav_vote" /><action android:id="@+id/action_global_nav_profile" app:destination="@id/nav_profile"/>
 
 
 </navigation>

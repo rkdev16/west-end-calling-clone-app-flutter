@@ -40,6 +40,7 @@
         app:layout_constraintTop_toTopOf="@+id/iv_logo" />
 
     <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrool_view"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -154,8 +155,8 @@
                 android:layout_width="110dp"
                 android:layout_height="110dp"
                 android:layout_marginTop="-8dp"
-                android:foreground="@drawable/img_user_placeholder"
-                android:src="@drawable/img_demo_1"
+                android:foreground="@drawable/bg_circle_gold"
+                tools:src="@drawable/img_demo_1"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/iv_crown" />
@@ -208,7 +209,7 @@
                 android:layout_marginTop="22dp"
                 android:foreground="@drawable/bg_circle_gold"
                 android:src="@drawable/img_user_placeholder"
-                android:layout_marginStart="16dp"
+                android:layout_marginStart="22dp"
                 app:layout_constraintEnd_toStartOf="@+id/iv_runner_up_2"
                 app:layout_constraintHorizontal_bias="0.5"
                 app:layout_constraintHorizontal_chainStyle="spread"
@@ -216,18 +217,32 @@
                 app:layout_constraintTop_toBottomOf="@+id/tv_winner_name" />
 
 
+
+            <ImageView
+                android:id="@+id/iv_two"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/ic_two"
+                app:layout_constraintBottom_toBottomOf="@+id/iv_runner_up_1"
+                app:layout_constraintEnd_toEndOf="@+id/iv_runner_up_1"
+                app:layout_constraintStart_toStartOf="@+id/iv_runner_up_1"
+                app:layout_constraintTop_toBottomOf="@+id/iv_runner_up_1"
+                tools:ignore="contentDescription" />
+
+
+
             <TextView
                 android:id="@+id/tv_runnerup_1"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="12dp"
                 android:fontFamily="@font/poppins_semi_bold"
                 android:gravity="center"
                 android:includeFontPadding="false"
                 android:text="@string/runner_up"
                 android:textAllCaps="true"
                 android:textColor="@color/white"
-                android:textSize="16sp"
+                android:textSize="14sp"
                 app:layout_constraintEnd_toEndOf="@+id/iv_runner_up_1"
                 app:layout_constraintStart_toStartOf="@+id/iv_runner_up_1"
                 app:layout_constraintTop_toBottomOf="@+id/iv_runner_up_1" />
@@ -241,7 +256,7 @@
                 android:includeFontPadding="false"
                 android:text="Mosu Collies"
                 android:textColor="@color/white"
-                android:textSize="16sp"
+                android:textSize="15sp"
                 app:layout_constraintEnd_toEndOf="@+id/tv_runnerup_1"
                 app:layout_constraintStart_toStartOf="@+id/tv_runnerup_1"
                 app:layout_constraintTop_toBottomOf="@+id/tv_runnerup_1" />
@@ -261,18 +276,34 @@
                 app:layout_constraintStart_toEndOf="@+id/iv_runner_up_1"
                 app:layout_constraintTop_toTopOf="@+id/iv_runner_up_1" />
 
+
+
+
+            <ImageView
+                android:id="@+id/iv_three"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/ic_three"
+                app:layout_constraintBottom_toBottomOf="@+id/iv_runner_up_2"
+                app:layout_constraintEnd_toEndOf="@+id/iv_runner_up_2"
+                app:layout_constraintStart_toStartOf="@+id/iv_runner_up_2"
+                app:layout_constraintTop_toBottomOf="@+id/iv_runner_up_2"
+                tools:ignore="contentDescription" />
+
+
+
             <TextView
                 android:id="@+id/tv_runnerup_2"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="12dp"
                 android:fontFamily="@font/poppins_semi_bold"
                 android:gravity="center"
                 android:includeFontPadding="false"
                 android:text="@string/runner_up"
                 android:textAllCaps="true"
                 android:textColor="@color/white"
-                android:textSize="16sp"
+                android:textSize="14sp"
                 app:layout_constraintEnd_toEndOf="@+id/iv_runner_up_2"
                 app:layout_constraintStart_toStartOf="@+id/iv_runner_up_2"
                 app:layout_constraintTop_toBottomOf="@+id/iv_runner_up_2" />
@@ -286,7 +317,7 @@
                 android:includeFontPadding="false"
                 android:text="Hollie Taylor"
                 android:textColor="@color/white"
-                android:textSize="16sp"
+                android:textSize="15sp"
                 app:layout_constraintEnd_toEndOf="@+id/tv_runnerup_2"
                 app:layout_constraintStart_toStartOf="@+id/tv_runnerup_2"
                 app:layout_constraintTop_toBottomOf="@+id/tv_runnerup_2" />
@@ -298,7 +329,7 @@
                 android:layout_height="80dp"
                 android:foreground="@drawable/bg_circle_gold"
                 android:src="@drawable/img_user_placeholder"
-                android:layout_marginEnd="16dp"
+                android:layout_marginEnd="22dp"
                 app:layout_constraintBottom_toBottomOf="@+id/iv_runner_up_2"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHorizontal_bias="0.5"
@@ -311,9 +342,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:src="@drawable/ic_audiuence"
-               android:layout_marginBottom="4dp"
                 app:layout_constraintBottom_toBottomOf="@+id/iv_runner_up_3"
                 app:layout_constraintEnd_toEndOf="@+id/iv_runner_up_3"
+                app:layout_constraintStart_toStartOf="@+id/iv_runner_up_3"
+                app:layout_constraintTop_toBottomOf="@+id/iv_runner_up_3"
                 tools:ignore="contentDescription" />
 
 
@@ -332,14 +364,14 @@
                 android:id="@+id/tv_runnerup_3"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="12dp"
                 android:fontFamily="@font/poppins_semi_bold"
                 android:gravity="center"
                 android:includeFontPadding="false"
-                android:text="@string/runner_up"
+                android:text="@string/audience_voted"
                 android:textAllCaps="true"
                 android:textColor="@color/white"
-                android:textSize="16sp"
+                android:textSize="14sp"
                 app:layout_constraintEnd_toEndOf="@+id/iv_runner_up_3"
                 app:layout_constraintStart_toStartOf="@+id/iv_runner_up_3"
                 app:layout_constraintTop_toBottomOf="@+id/iv_runner_up_3" />
@@ -353,7 +385,7 @@
                 android:includeFontPadding="false"
                 android:text="Charlotte Levy"
                 android:textColor="@color/white"
-                android:textSize="16sp"
+                android:textSize="15sp"
                 app:layout_constraintEnd_toEndOf="@+id/tv_runnerup_3"
                 app:layout_constraintStart_toStartOf="@+id/tv_runnerup_3"
                 app:layout_constraintTop_toBottomOf="@+id/tv_runnerup_3" />
@@ -365,6 +397,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:src="@drawable/ic_share"
+                android:visibility="gone"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHorizontal_bias="0.0"
                 app:layout_constraintStart_toStartOf="parent"

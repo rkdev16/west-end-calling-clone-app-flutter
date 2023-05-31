@@ -4,7 +4,12 @@ object Constants {
     const val KEY_BEARER = "Bearer"
     const val API_KEY = "AIzaSyAaVnz03Xmd1cZGKPcVcKFHg0rAX4o_BAs"
     const val IS_DEBUG = true
-    const val TERM_CONDITION = "https://accountable.appdeft.biz/api/terms-of-services"
+    const val WEB_SITE_LINK = "https://www.westendcalling.co.uk"
+    const val FACEBOOK_LINK = "https://www.facebook.com/westendcalling"
+    const val INSTAGRAM_LINK = "https://www.instagram.com/westendcalling"
+    const val TWITTER_LINK = "https://accountable.appdeft.biz/api/terms-of-services"
+    const val YOU_TUBE_LINK = "https://www.youtube.com/channel/UCAnixxw-DvkWu9ZcT2StjyA"
+    const val TIK_TOK_LINK = "https://www.tiktok.com/"
 
 
 

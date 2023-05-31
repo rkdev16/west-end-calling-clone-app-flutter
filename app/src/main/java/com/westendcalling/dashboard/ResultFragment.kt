@@ -19,6 +19,7 @@ import com.chirp.utils.extentions.setSafeOnClickListener
 import com.chirp.utils.extentions.show
 import com.chirp.utils.extentions.showNoInternetDialog
 import com.chirp.utils.extentions.showSimpleDialog
+import com.westendcalling.NavBottomGraphDirections
 import com.westendcalling.NavGraphDirections
 import com.westendcalling.R
 import com.westendcalling.activities.pref
@@ -137,6 +138,13 @@ class ResultFragment : Fragment() ,ResultAdapter.IResult {
         }
 
         private fun setupClickListener() {
+
+
+            binding.ivUser.setSafeOnClickListener{
+                val direction = NavBottomGraphDirections.actionGlobalNavProfile()
+                findNavController().navigate(direction)
+            }
+
             binding.ivNotification.setSafeOnClickListener {
                 val direction = NavGraphDirections.actionGlobalNotificationFragment()
                 mainNavController?.navigate(direction)

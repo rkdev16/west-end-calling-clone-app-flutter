@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
@@ -21,6 +22,7 @@ import com.chirp.utils.extentions.setSafeOnClickListener
 import com.chirp.utils.extentions.show
 import com.chirp.utils.extentions.showNoInternetDialog
 import com.chirp.utils.extentions.showSimpleDialog
+import com.westendcalling.NavBottomGraphDirections
 import com.westendcalling.NavGraphDirections
 import com.westendcalling.R
 import com.westendcalling.activities.pref
@@ -41,6 +43,7 @@ private lateinit var binding : FragmentVoteBinding
 private var mContestantListAdapter : ContestantListAdapter?=null
     private val navArgs : VoteFragmentArgs by navArgs()
     val contestantIds = ArrayList<String>()
+    val contestantName = ArrayList<String>()
     val contestantPosition = ArrayList<Int>()
     private val showsViewModel : ShowsViewModel by viewModels()
     private val mainNavController : NavController? by lazy { activity?.findNavController(R.id.nav_host_fragment) }
@@ -123,21 +126,22 @@ private var mContestantListAdapter : ContestantListAdapter?=null
     private fun handleShowDetailDataResponse(it: CommonResModel<ShowDetailResModel>?) {
         it?.response?.let {  response ->
             if(response.success){
+                binding.btVote.show(true)
 
                 mContestantListAdapter?.submitList(response.show.contestants)
 
                 when(response.show.status){
                     1 ->{
-                        binding.btVote.isEnabled = false
-                        binding.btVote.text = getString(R.string.voting_close)
-                        binding.btVote.backgroundTintList = ContextCompat.getColorStateList(requireContext(),R.color.color_A8)
-
-                    }
-                    2 ->{
                         binding.btVote.isEnabled = true
                         binding.btVote.text = getString(R.string.vote_here)
                         binding.btVote.background = ContextCompat.getDrawable(requireContext(),R.drawable.button_gradient)
 
+                    }
+                    2 ->{
+
+                        binding.btVote.isEnabled = false
+                        binding.btVote.text = getString(R.string.voting_close)
+                        binding.btVote.backgroundTintList = ContextCompat.getColorStateList(requireContext(),R.color.color_A8)
                     }
                     else -> {
                         binding.btVote.isEnabled = false
@@ -188,6 +192,12 @@ private var mContestantListAdapter : ContestantListAdapter?=null
     }
 
     private fun setupClickListener() {
+
+        binding.ivUser.setSafeOnClickListener{
+            val direction = NavBottomGraphDirections.actionGlobalNavProfile()
+            findNavController().navigate(direction)
+        }
+
         binding.ivNotification.setSafeOnClickListener {
             val direction = NavGraphDirections.actionGlobalNotificationFragment()
             mainNavController?.navigate(direction)
@@ -203,9 +213,28 @@ private var mContestantListAdapter : ContestantListAdapter?=null
                 val view = layoutInflater.inflate(R.layout.custom_alert_dialog,null)
                 val  buttonVote = view.findViewById<Button>(R.id.bt_vote)
                 val  buttonChange = view.findViewById<Button>(R.id.bt_change)
+                val  message = view.findViewById<TextView>(R.id.tv_message)
+
+                message.text = buildString {
+                    if (contestantName.size == 1){
+                        append(getString(R.string.are_you_sure_vote))
+                        append(" ")
+                        append(contestantName.get(0))
+                        append("?")
+                    }else{
+                        append(getString(R.string.are_you_sure_vote))
+                        append(" ")
+                        append(contestantName.get(0))
+                        append(" and ")
+                        append(contestantName.get(1))
+                        append("?")
+                    }
+
+                }
                 builder.setView(view)
                 builder.setCancelable(true)
-                buttonChange.setOnClickListener {
+
+                                buttonChange.setOnClickListener {
                     builder.dismiss()
                 }
                 buttonVote.setOnClickListener {
@@ -229,7 +258,7 @@ private var mContestantListAdapter : ContestantListAdapter?=null
 
     }
 
-    override fun onSelectContestant(position: Int,id: Int?) {
+    override fun onSelectContestant(position: Int,id: Int?,name : String?) {
 
 
 
@@ -238,10 +267,12 @@ private var mContestantListAdapter : ContestantListAdapter?=null
                     mContestantListAdapter?.notifySelectedItem(position,false)
                     contestantIds.remove(it.toString())
                     contestantPosition.remove(position)
+                    contestantName.remove(name)
                 }else{
                     mContestantListAdapter?.notifySelectedItem(position,true)
                     contestantIds.add(it.toString())
                     contestantPosition.add(position)
+                    contestantName.add(name.toString())
                 }
             }
 

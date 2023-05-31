@@ -44,7 +44,7 @@ inner class ContestantListViewHolder(private val binding : AdapterContenstantLis
 
         binding.root.setOnClickListener {
           //  toggleSelectedPosition()
-            mCallback?.onSelectContestant(adapterPosition,contestants.id)
+            mCallback?.onSelectContestant(adapterPosition,contestants.id,contestants.name)
         }
 
     }
@@ -102,7 +102,7 @@ inner class ContestantListViewHolder(private val binding : AdapterContenstantLis
 
     }
     interface ISelectContestant{
-        fun onSelectContestant(position: Int,id : Int?)
+        fun onSelectContestant(position: Int,id : Int?,name: String?)
 
     }
 }

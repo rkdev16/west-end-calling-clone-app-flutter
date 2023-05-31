@@ -83,17 +83,13 @@ object Global {
 
         val dateStart = sdfStart.parse(starSource)
         val dateEnd = sdfEnd.parse(endSource)
-
         val timeDifference = (dateEnd?.time ?: 0) - (dateStart?.time ?: 0)
         val numDays = (timeDifference / (1000 * 60 * 60 * 24)).toInt()
         val hours = (timeDifference / (1000 * 60 * 60)).toInt()
         val minute = (timeDifference / (1000 * 60)).toInt()
         val seconds = (timeDifference / 1000).toInt()
 
-        Log.d(
-            "TAG",
-            "getTimeDifference: timeDifference = $timeDifference , numDays  =$numDays ,hours = $hours ,minutes = $minute , seconds = $seconds"
-        )
+        Log.d("TAG", "getTimeDifference: timeDifference = $timeDifference , numDays  =$numDays ,hours = $hours ,minutes = $minute , seconds = $seconds")
 
         return when {
             hours > 73 -> "${formatItemListingDate(starSource)}"
@@ -124,7 +120,7 @@ object Global {
             val date =
                 SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).parse(source)
 
-            SimpleDateFormat("MMM dd, yyyy", Locale.getDefault()).format(date)
+            SimpleDateFormat("dd MMM yyyy", Locale.getDefault()).format(date)
         } catch (e: Exception) {
 
             ""

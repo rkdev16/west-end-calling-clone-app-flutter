@@ -67,7 +67,7 @@
     <string name="vote_for_contestant_description">Select two contestants and then tap ’Vote’ to submit your votes. If you have more than 2 votes, repeat this process.</string>
     <string name="today_show">Today\'s Shows</string>
     <string name="view_result">View Result</string>
-    <string name="previous_show">Past Shows</string>
+    <string name="previous_show">Previous Shows</string>
     <string name="star">************</string>
     <string name="change_password">Change password</string>
     <string name="logout">Logout</string>
@@ -113,4 +113,6 @@
     <string name="please_enter_ticket_code">Please enter your ticket code.</string>
     <string name="please_select_contestant">Please select contestant first</string>
     <string name="voted">Voted</string>
+    <string name="audience_voted">Audience Voted</string>
+    <string name="are_you_sure_vote">Are you sure you want to vote for</string>
 </resources>

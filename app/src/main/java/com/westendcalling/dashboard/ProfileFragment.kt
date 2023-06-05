@@ -19,6 +19,7 @@ import com.canhub.cropper.options
 import com.chirp.utils.InternetConnectivity
 import com.chirp.utils.extentions.hideKeyboard
 import com.chirp.utils.extentions.loadFromUrl
+import com.chirp.utils.extentions.loadProfileFromUrl
 import com.chirp.utils.extentions.setSafeOnClickListener
 import com.chirp.utils.extentions.show
 import com.chirp.utils.extentions.showConfirmationDialog
@@ -134,8 +135,8 @@ class ProfileFragment : Fragment() {
     private fun setUserData() {
 
 
-        binding.ivUserProfile.loadFromUrl(pref.user.profile ?: "")
-        binding.ivUser.loadFromUrl(pref.user.profile ?: "")
+        binding.ivUserProfile.loadProfileFromUrl(pref.user.profile ?: "")
+        binding.ivUser.loadProfileFromUrl(pref.user.profile ?: "")
         binding.etFirstName.setText(pref.user.first_name)
         binding.tvName.text = pref.user.name
         binding.etLastName.setText(pref.user.last_name)
@@ -143,7 +144,7 @@ class ProfileFragment : Fragment() {
         binding.tvRemainingVote.text = buildString {
             append(getString(R.string.vote_remaining))
             append(" ")
-            append(pref.user.vote_count)
+            append(if(pref.user.vote_count == null) 0 else pref.user.vote_count )
         }
 
     }
@@ -187,9 +188,12 @@ class ProfileFragment : Fragment() {
                 positiveText = R.string.logout,
                 negativeText = R.string.cancel,
                 onResponse = {
-                    pref.isUserLogin = false
-                    val direction = NavGraphDirections.actionGlobalLoginFragment()
-                    mainNavController?.navigate(direction)
+                    if(it){
+                        pref.isUserLogin = false
+                        val direction = NavGraphDirections.actionGlobalLoginFragment()
+                        mainNavController?.navigate(direction)
+                    }
+
                 }
             )
         }

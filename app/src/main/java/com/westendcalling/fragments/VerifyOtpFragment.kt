@@ -1,5 +1,6 @@
 package com.westendcalling.fragments
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Bundle
 import android.os.CountDownTimer
@@ -8,6 +9,7 @@ import android.text.TextWatcher
 import android.view.KeyEvent
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
@@ -36,7 +38,8 @@ private val navArgs : VerifyOtpFragmentArgs by navArgs()
     private var timeLeft: Long = 0
     private var resendOtp : String?=null
     private val authViewModel : AuthViewModel by viewModels()
-
+    private var initialX = 0f
+    private var initialY = 0f
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -119,7 +122,33 @@ private val navArgs : VerifyOtpFragmentArgs by navArgs()
             )
         }
     }
+    @SuppressLint("ClickableViewAccessibility")
     private fun setupClickListener() {
+        binding.root.setOnTouchListener { _, event ->
+            when (event.action) {
+                MotionEvent.ACTION_DOWN -> {
+                    initialX = event.x
+                    initialY = event.y
+                    true
+                }
+                MotionEvent.ACTION_MOVE -> {
+                    val diffX = event.x - initialX
+                    val diffY = event.y - initialY
+
+                    if (kotlin.math.abs(diffX) > kotlin.math.abs(diffY)) {
+                        if (diffX > 0) {
+                            findNavController().navigateUp()
+                        }
+                    }
+
+                    true
+                }
+                else -> false
+            }
+        }
+
+
+
         binding.root.setSafeOnClickListener {
             hideKeyboard(requireActivity().window,requireView())
         }

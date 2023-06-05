@@ -18,6 +18,7 @@ import androidx.navigation.fragment.navArgs
 import com.accountable.utils.Global
 import com.chirp.utils.InternetConnectivity
 import com.chirp.utils.extentions.loadFromUrl
+import com.chirp.utils.extentions.loadProfileFromUrl
 import com.chirp.utils.extentions.setSafeOnClickListener
 import com.chirp.utils.extentions.show
 import com.chirp.utils.extentions.showNoInternetDialog
@@ -126,6 +127,9 @@ private var mContestantListAdapter : ContestantListAdapter?=null
     private fun handleShowDetailDataResponse(it: CommonResModel<ShowDetailResModel>?) {
         it?.response?.let {  response ->
             if(response.success){
+                binding.llNoLiveShow.show(false)
+                binding.tvVoteHeader.show(true)
+                binding.tvVoteDescription.show(true)
                 binding.btVote.show(true)
 
                 mContestantListAdapter?.submitList(response.show.contestants)
@@ -158,7 +162,12 @@ private var mContestantListAdapter : ContestantListAdapter?=null
             }*/
 
             }else{
-                Global.showMessage(requireView(),response.message)
+                binding.llNoLiveShow.show(true)
+                binding.tvVoteHeader.show(false)
+                binding.tvVoteDescription.show(false)
+
+                mContestantListAdapter?.submitList(arrayListOf())
+               // Global.showMessage(requireView(),response.message)
             }
 
         }?:run{
@@ -179,12 +188,12 @@ private var mContestantListAdapter : ContestantListAdapter?=null
 
 
     private fun setUserData() {
-        binding.ivUser.loadFromUrl(pref.user.profile?:"")
+        binding.ivUser.loadProfileFromUrl(pref.user.profile?:"")
         binding.tvName.text = pref.user.name
         binding.tvRemainingVote.text = buildString {
             append(getString(R.string.vote_remaining))
             append(" ")
-            append(pref.user.vote_count)
+            append(if(pref.user.vote_count == null) 0 else pref.user.vote_count )
         }
     }
     private fun setupAdapter() {
@@ -260,8 +269,6 @@ private var mContestantListAdapter : ContestantListAdapter?=null
 
     override fun onSelectContestant(position: Int,id: Int?,name : String?) {
 
-
-
         id?.let {
                 if (contestantIds.contains(it.toString()) && contestantPosition.contains(position)){
                     mContestantListAdapter?.notifySelectedItem(position,false)
@@ -281,6 +288,8 @@ private var mContestantListAdapter : ContestantListAdapter?=null
             mContestantListAdapter?.notifySelectedItem(contestantPosition.get(0),false)
             contestantIds.removeAt(0)
             contestantPosition.removeAt(0)
+            contestantName.removeAt(0)
+
         }
 
         }

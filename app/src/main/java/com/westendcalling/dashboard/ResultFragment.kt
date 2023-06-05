@@ -15,6 +15,7 @@ import androidx.navigation.fragment.findNavController
 import com.accountable.utils.Global
 import com.chirp.utils.InternetConnectivity
 import com.chirp.utils.extentions.loadFromUrl
+import com.chirp.utils.extentions.loadProfileFromUrl
 import com.chirp.utils.extentions.setSafeOnClickListener
 import com.chirp.utils.extentions.show
 import com.chirp.utils.extentions.showNoInternetDialog
@@ -123,12 +124,12 @@ class ResultFragment : Fragment() ,ResultAdapter.IResult {
         }
 
         private fun setUserData() {
-            binding.ivUser.loadFromUrl(pref.user.profile ?: "")
+            binding.ivUser.loadProfileFromUrl(pref.user.profile ?: "")
             binding.tvName.text = pref.user.name
             binding.tvRemainingVote.text = buildString {
                 append(getString(R.string.vote_remaining))
                 append(" ")
-                append(pref.user.vote_count)
+                append(if(pref.user.vote_count == null) 0 else pref.user.vote_count )
             }
         }
 

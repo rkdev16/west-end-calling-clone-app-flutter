@@ -1,5 +1,6 @@
 package com.westendcalling.fragments
 
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -7,11 +8,14 @@ import android.os.Bundle
 import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
+import androidx.navigation.NavController
+import androidx.navigation.findNavController
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.accountable.utils.Constants
@@ -45,6 +49,9 @@ class ShowsDetailFragment : Fragment() {
     private val navArgs : ShowsDetailFragmentArgs by navArgs()
     private val showsViewModel : ShowsViewModel by viewModels()
     var currentTime : String?=""
+    private var initialX = 0f
+    private var initialY = 0f
+    private val mainNavController : NavController? by lazy { activity?.findNavController(R.id.nav_host_fragment) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -167,49 +174,48 @@ class ShowsDetailFragment : Fragment() {
         }
     }
 
+    @SuppressLint("ClickableViewAccessibility")
     private fun setupClickListener() {
-        binding.ivBack.setSafeOnClickListener {
-            findNavController().navigateUp()
+
+        binding.scrollView.setOnTouchListener { _, event ->
+            when (event.action) {
+                MotionEvent.ACTION_DOWN -> {
+                    initialX = event.x
+                    initialY = event.y
+                    true
+                }
+                MotionEvent.ACTION_MOVE -> {
+                    val diffX = event.x - initialX
+                    val diffY = event.y - initialY
+
+                    if (kotlin.math.abs(diffX) > kotlin.math.abs(diffY)) {
+                        if (diffX > 0) {
+                            findNavController().navigateUp()
+                        }
+                    }
+
+                    true
+                }
+                else -> false
+            }
+        }
+            binding.ivBack.setSafeOnClickListener {
+                findNavController().navigateUp()
+            }
+
+
+            binding.btVoteHere.setSafeOnClickListener {
+                pref.isFromShowDetailScreen = true
+                val direction = NavGraphDirections.actionGlobalDashboardFragment(navArgs.id)
+                mainNavController?.navigate(direction)
+            }
+
+
+
+
+
         }
 
-
-        binding.btVoteHere.setSafeOnClickListener {
-            pref.isFromShowDetailScreen = true
-            val direction = NavGraphDirections.actionGlobalDashboardFragment(navArgs.id)
-            findNavController().navigate(direction)
-        }
-
-
-        binding.ivFacebook.setSafeOnClickListener {
-            moveToBrowser(Constants.FACEBOOK_LINK)
-        }
-         binding.ivInstagram.setSafeOnClickListener {
-            moveToBrowser(Constants.INSTAGRAM_LINK)
-        }
-         binding.ivTwitter.setSafeOnClickListener {
-            moveToBrowser(Constants.TWITTER_LINK)
-        }
-         binding.ivTiktok.setSafeOnClickListener {
-            moveToBrowser(Constants.TIK_TOK_LINK)
-        }
-         binding.ivYoutube.setSafeOnClickListener {
-            moveToBrowser(Constants.YOU_TUBE_LINK)
-        }
-
-
-
-
-
-
-    }
-    private fun moveToBrowser(link: String) {
-        val browserIntent = Intent(
-            Intent.ACTION_VIEW,
-            Uri.parse(link)
-        )
-        startActivity(browserIntent)
-
-    }
 
 
 

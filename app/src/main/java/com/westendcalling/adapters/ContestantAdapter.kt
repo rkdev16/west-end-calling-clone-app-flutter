@@ -16,15 +16,18 @@ class ContestantAdapter: ListAdapter<Contestants,ContestantAdapter.AdapterContes
 
     inner class AdapterContestantViewHolder(private val binding : AdapterContestantBinding) : RecyclerView.ViewHolder(binding.root){
         fun bindView(contestants: Contestants){
+
+            binding.tvSong.isSelected = true
+            binding.tvSongName.isSelected = true
+
             val position = adapterPosition + 1
              binding.tvCount.text = position.toString()
             binding.ivProfile.loadFromUrl(contestants.image?:"")
             binding.tvName.text = contestants.name
-            binding.tvAlbum.text = buildString {
-                append(contestants.song_name)
-                append("\n")
-                append(contestants.play_name)
-            }
+            binding.tvSong.text = contestants.song_name
+            binding.tvSongName.text = contestants.play_name
+
+
 
         }
 

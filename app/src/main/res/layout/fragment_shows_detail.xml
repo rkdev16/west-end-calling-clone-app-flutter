@@ -56,6 +56,7 @@
     </com.google.android.material.card.MaterialCardView>
 
     <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollView"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         app:layout_constraintBottom_toTopOf="@+id/bt_vote_here"
@@ -238,23 +239,23 @@
         android:id="@+id/bt_vote_here"
         android:layout_width="0dp"
         android:layout_height="50dp"
-        android:layout_marginBottom="16dp"
-        android:fontFamily="@font/poppins_semi_bold"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
-        android:text="@string/vote_here"
-        android:visibility="gone"
-        app:backgroundTint="@null"
         android:background="@drawable/button_gradient"
+        android:fontFamily="@font/poppins_semi_bold"
+        android:text="@string/vote_here"
         android:textAppearance="@style/TextAppearance.MaterialComponents.Body2"
         android:textColor="@color/white"
+        android:visibility="visible"
+        android:layout_marginBottom="16dp"
+        app:backgroundTint="@null"
         app:cornerRadius="8dp"
-        app:layout_constraintBottom_toTopOf="@+id/iv_facebook"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
 
-            <ImageView
+       <!--     <ImageView
                 android:id="@+id/iv_facebook"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
@@ -318,7 +319,7 @@
                 app:layout_constraintHorizontal_bias="0.5"
                 app:layout_constraintStart_toEndOf="@+id/iv_tiktok"
                 app:layout_constraintTop_toTopOf="@+id/iv_tiktok"
-                tools:ignore="contentDescription" />
+                tools:ignore="contentDescription" />-->
     <ProgressBar
         android:id="@+id/progress_bar"
         android:layout_width="wrap_content"

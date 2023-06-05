@@ -152,6 +152,7 @@
                         android:textAllCaps="true"
                         android:inputType="textCapCharacters"
                         android:imeOptions="actionDone"
+                        android:maxLength="10"
                         android:padding="12dp"
                         android:textColor="@color/black"
                         android:textColorHint="@color/black_50"
@@ -212,7 +213,7 @@
                 app:layout_constraintTop_toBottomOf="@+id/tv_shows_header"
                 tools:listitem="@layout/adapter_home_shows" />
 
-            <com.airbnb.lottie.LottieAnimationView
+          <!--  <com.airbnb.lottie.LottieAnimationView
                 android:id="@+id/animationView_no_data"
                 android:layout_width="match_parent"
                 android:layout_height="350dp"
@@ -223,7 +224,21 @@
                 app:layout_constraintTop_toBottomOf="@+id/tv_shows_header"
                 app:lottie_autoPlay="true"
                 app:lottie_loop="true"
-                app:lottie_rawRes="@raw/no_data" />
+                app:lottie_rawRes="@raw/no_data" />-->
+
+
+            <ImageView
+                android:id="@+id/iv_no_data"
+                android:layout_width="0dp"
+                android:layout_height="250dp"
+                android:src="@drawable/img_no_show"
+                android:layout_marginTop="52dp"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_shows_header"
+                tools:ignore="contentDescription" />
+
 
 
             <androidx.constraintlayout.widget.Guideline

@@ -19,6 +19,7 @@ import com.accountable.utils.Global
 import com.chirp.utils.InternetConnectivity
 import com.chirp.utils.extentions.hideKeyboard
 import com.chirp.utils.extentions.loadFromUrl
+import com.chirp.utils.extentions.loadProfileFromUrl
 import com.chirp.utils.extentions.setSafeOnClickListener
 import com.chirp.utils.extentions.show
 import com.chirp.utils.extentions.showConfirmationDialog
@@ -70,6 +71,7 @@ class HomeFragment : Fragment(),HomeShowAdapter.IShowInfo {
 
         binding.mcvUserProfile.background = ContextCompat.getDrawable(requireContext(),R.drawable.card_gradient)
         setUserData()
+
         setupObserver()
          getHomeShows()
         setupAdapter()
@@ -78,12 +80,12 @@ class HomeFragment : Fragment(),HomeShowAdapter.IShowInfo {
     }
 
     private fun setUserData() {
-        binding.ivUser.loadFromUrl(pref.user.profile?:"")
+        binding.ivUser.loadProfileFromUrl(pref.user.profile?:"")
         binding.tvName.text = pref.user.name
         binding.tvRemainingVote.text = buildString {
             append(getString(R.string.vote_remaining))
             append(" ")
-            append(pref.user.vote_count)
+            append(if(pref.user.vote_count == null) 0 else pref.user.vote_count )
         }
     }
 
@@ -134,10 +136,10 @@ class HomeFragment : Fragment(),HomeShowAdapter.IShowInfo {
         it?.response?.let { response ->
         if (response.success){
          if (response.shows.isEmpty()){
-             binding.animationViewNoData.show(true)
+             binding.ivNoData.show(true)
              mHomeShowAdapter?.submitList(arrayListOf())
          }else{
-             binding.animationViewNoData.show(false)
+             binding.ivNoData.show(false)
              mHomeShowAdapter?.submitList(response.shows)
          }
         }else{
@@ -213,8 +215,11 @@ class HomeFragment : Fragment(),HomeShowAdapter.IShowInfo {
 
     override fun onShowInfo(position: Int,id : Int?) {
         id?.let {
-            val direction = NavGraphDirections.actionGlobalShowsDetailFragment(it.toString())
-            mainNavController?.navigate(direction)
+
+            val direction = NavBottomGraphDirections.actionGlobalShowsDetailFragment2(it.toString())
+            findNavController().navigate(direction)
+          /*  val direction = NavGraphDirections.actionGlobalShowsDetailFragment(it.toString())
+            mainNavController?.navigate(direction)*/
         }
 
     }

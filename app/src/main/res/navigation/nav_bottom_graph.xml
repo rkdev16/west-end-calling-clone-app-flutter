@@ -35,6 +35,16 @@
         tools:layout="@layout/fragment_profile" />
     <action android:id="@+id/action_global_nav_vote"
         app:destination="@id/nav_vote" /><action android:id="@+id/action_global_nav_profile" app:destination="@id/nav_profile"/>
+    <fragment
+        android:id="@+id/showsDetailFragment2"
+        android:name="com.westendcalling.fragments.ShowsDetailFragment"
+        android:label="fragment_shows_detail"
+        tools:layout="@layout/fragment_shows_detail" >
+        <argument
+            android:name="id"
+            app:argType="string" />
+    </fragment>
+    <action android:id="@+id/action_global_showsDetailFragment2" app:destination="@id/showsDetailFragment2" />
 
 
 </navigation>

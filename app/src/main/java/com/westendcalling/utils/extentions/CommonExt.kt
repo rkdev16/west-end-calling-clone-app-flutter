@@ -35,6 +35,14 @@ fun ImageView.loadFromUrl(url:String){
         .into(this)
 }
 
+fun ImageView.loadProfileFromUrl(url:String){
+  Glide.with(this)
+        .load(Global.getCompleteUrl(url))
+        .error(R.drawable.wec_logo)
+        .placeholder(R.drawable.wec_logo)
+        .into(this)
+}
+
  fun ImageView.loadFromImageUrl(url:String){
      Glide.with(this)
         .load(Global.getCompleteUrl(url))

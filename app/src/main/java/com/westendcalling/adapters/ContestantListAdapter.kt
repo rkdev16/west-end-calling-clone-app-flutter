@@ -29,13 +29,13 @@ inner class ContestantListViewHolder(private val binding : AdapterContenstantLis
         binding.tvMusic.text = contestants.song_name
         binding.tvMusicAlbum.text = contestants.play_name
 
-    if (contestants.is_vote == 0){
+   /* if (contestants.is_vote == 0){
         binding.root.isEnabled = true
         binding.tvVoted.show(false)
     }else{
         binding.root.isEnabled = false
         binding.tvVoted.show(true)
-    }
+    }*/
          if (contestants.isSelected){
              binding.ivCheck.visibility = View.VISIBLE
          }else{

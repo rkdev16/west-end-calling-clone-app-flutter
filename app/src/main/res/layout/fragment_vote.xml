@@ -117,6 +117,24 @@
         app:layout_constraintTop_toBottomOf="@+id/tv_vote_header" />
 
 
+
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_contestant"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="60dp"
+        android:visibility="visible"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/gl_end"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="@+id/gl_start"
+        app:layout_constraintTop_toBottomOf="@+id/tv_vote_description"
+        app:layout_constraintVertical_bias="0.0"
+        tools:itemCount="4"
+        tools:listitem="@layout/adapter_contenstant_list" />
     <LinearLayout
         android:id="@+id/ll_no_live_show"
         android:layout_width="wrap_content"
@@ -185,30 +203,12 @@
             app:layout_constraintTop_toBottomOf="@+id/tv_date" />
 
     </LinearLayout>
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rv_contestant"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:paddingTop="16dp"
-        android:paddingBottom="60dp"
-        android:visibility="visible"
-        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/gl_end"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="@+id/gl_start"
-        app:layout_constraintTop_toBottomOf="@+id/tv_vote_description"
-        app:layout_constraintVertical_bias="0.0"
-        tools:itemCount="4"
-        tools:listitem="@layout/adapter_contenstant_list" />
-
     <Button
         android:id="@+id/bt_vote"
         android:layout_width="0dp"
         android:layout_height="55dp"
         android:fontFamily="@font/poppins_semi_bold"
-        android:text="@string/vote"
+        android:text="@string/vote_here"
         android:textAppearance="@style/TextAppearance.MaterialComponents.Body2"
         android:textColor="@color/white"
         app:cornerRadius="8dp"

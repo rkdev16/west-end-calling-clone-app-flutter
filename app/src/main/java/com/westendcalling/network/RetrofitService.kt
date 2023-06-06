@@ -87,6 +87,11 @@ interface RetrofitService {
         @Header("Authorization") token: String,
     ): Deferred<Response<ResultResModel>>
 
+@GET("current-show-contestants")
+    fun currentShowsAsync(
+        @Header("Authorization") token: String,
+    ): Deferred<Response<ShowDetailResModel>>
+
 
 
     @FormUrlEncoded

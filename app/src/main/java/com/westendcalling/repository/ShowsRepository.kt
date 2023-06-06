@@ -1,6 +1,7 @@
 package com.westendcalling.repository
 
 import android.util.Log
+import com.westendcalling.activities.pref
 import com.westendcalling.models.AddVoteResModel
 import com.westendcalling.models.CommonResModel
 import com.westendcalling.models.GlobalResModel
@@ -51,6 +52,19 @@ class ShowsRepository(val apiService : RetrofitService) : BaseRepository() {
         return try {
             safeApiCall(
                 call = { apiService.todayShowsAsync(token).await() }
+            )
+
+        }catch (e :Exception){
+            null
+        }
+    }
+
+   suspend fun currentShows(
+
+    ):CommonResModel<ShowDetailResModel>?{
+        return try {
+            safeApiCall(
+                call = { apiService.currentShowsAsync("Bearer ${pref.token}").await() }
             )
 
         }catch (e :Exception){

@@ -44,7 +44,8 @@
             android:name="id"
             app:argType="string" />
     </fragment>
-    <action android:id="@+id/action_global_showsDetailFragment2" app:destination="@id/showsDetailFragment2" />
+    <action android:id="@+id/action_global_showsDetailFragment2"
+        app:destination="@id/showsDetailFragment2" />
 
 
 </navigation>

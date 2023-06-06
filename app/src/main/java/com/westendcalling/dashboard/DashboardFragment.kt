@@ -68,7 +68,7 @@ private val navArgs : DashboardFragmentArgs by navArgs()
                     return@setOnNavigationItemSelectedListener true
                 }
                 R.id.nav_vote -> {
-                    val direction = NavBottomGraphDirections.actionGlobalNavVote(navArgs.showId,false)
+                    val direction = NavBottomGraphDirections.actionGlobalNavVote("",false)
                     navController.navigate(direction)
                     return@setOnNavigationItemSelectedListener true
                 }

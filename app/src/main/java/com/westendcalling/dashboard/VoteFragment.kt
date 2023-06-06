@@ -1,6 +1,8 @@
 package com.westendcalling.dashboard
 
 import android.app.AlertDialog
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -15,6 +17,7 @@ import androidx.navigation.NavController
 import androidx.navigation.findNavController
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
+import com.accountable.utils.Constants
 import com.accountable.utils.Global
 import com.chirp.utils.InternetConnectivity
 import com.chirp.utils.extentions.loadFromUrl
@@ -77,7 +80,7 @@ private var mContestantListAdapter : ContestantListAdapter?=null
     private fun getData() {
         if (InternetConnectivity.isConnected(requireContext())){
             binding.progressBar.show(true)
-            showsViewModel.getShowDetail("Bearer ${pref.token}",navArgs.showId)
+            showsViewModel.fetchCurrentShow()
         }else{
             showNoInternetDialog()
         }
@@ -134,25 +137,8 @@ private var mContestantListAdapter : ContestantListAdapter?=null
 
                 mContestantListAdapter?.submitList(response.show.contestants)
 
-                when(response.show.status){
-                    1 ->{
-                        binding.btVote.isEnabled = true
-                        binding.btVote.text = getString(R.string.vote_here)
-                        binding.btVote.background = ContextCompat.getDrawable(requireContext(),R.drawable.button_gradient)
 
-                    }
-                    2 ->{
 
-                        binding.btVote.isEnabled = false
-                        binding.btVote.text = getString(R.string.voting_close)
-                        binding.btVote.backgroundTintList = ContextCompat.getColorStateList(requireContext(),R.color.color_A8)
-                    }
-                    else -> {
-                        binding.btVote.isEnabled = false
-                        binding.btVote.text = getString(R.string.voting_comming_soon)
-                        binding.btVote.backgroundTintList = ContextCompat.getColorStateList(requireContext(),R.color.color_ff)
-                    }
-                }
 
 
               /*else if((currentTime?:"" ) <= thresholdTime.toString()){
@@ -264,6 +250,9 @@ private var mContestantListAdapter : ContestantListAdapter?=null
 
         }
 
+        binding.btWestEnd.setSafeOnClickListener {
+            moveToBrowser(Constants.WEB_SITE_LINK)
+        }
 
     }
 
@@ -293,6 +282,13 @@ private var mContestantListAdapter : ContestantListAdapter?=null
         }
 
         }
+    private fun moveToBrowser(link: String) {
+        val browserIntent = Intent(
+            Intent.ACTION_VIEW,
+            Uri.parse(link)
+        )
+        startActivity(browserIntent)
 
+    }
 
 }

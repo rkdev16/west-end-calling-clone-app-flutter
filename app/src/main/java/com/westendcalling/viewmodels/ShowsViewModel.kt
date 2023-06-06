@@ -90,6 +90,19 @@ class ShowsViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+fun fetchCurrentShow(
+
+    ) {
+        if (InternetConnectivity.isConnected(mContext)) {
+            scope.launch {
+                val result = showsRepo.currentShows()
+                result?.let {
+                    liveDataShowDetail.postValue(it)
+                }
+            }
+        }
+    }
+
 
     fun addVote(
         token: String,

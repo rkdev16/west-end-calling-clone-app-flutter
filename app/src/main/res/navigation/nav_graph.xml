@@ -191,10 +191,12 @@
         android:id="@+id/showsDetailFragment"
         android:name="com.westendcalling.fragments.ShowsDetailFragment"
         android:label="fragment_shows_detail"
-        tools:layout="@layout/fragment_shows_detail" >
+        tools:layout="@layout/fragment_shows_detail">
+
         <argument
             android:name="id"
             app:argType="string" />
+
     </fragment>
 
 

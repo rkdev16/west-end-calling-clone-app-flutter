@@ -32,6 +32,7 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
     private val liveDataForgotPassword = SingleLiveEvent<CommonResModel<GlobalResModel>>()
     private val liveDataProfile = SingleLiveEvent<CommonResModel<UserResModel>>()
     private val liveDataChangePassword = SingleLiveEvent<CommonResModel<GlobalResModel>>()
+    private val liveDataUpdateDeviceToken = SingleLiveEvent<CommonResModel<GlobalResModel>>()
 
 
     val getRegisterUserObserver get() = liveDataRegisterUser
@@ -39,6 +40,7 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
     val getForgotPasswordObserver get() = liveDataForgotPassword
     val getUserProfileObserver get() = liveDataProfile
     val getChangePasswordObserver get() = liveDataChangePassword
+    val getUpdateDeviceTokenObserver get() = liveDataUpdateDeviceToken
 
 
 
@@ -70,6 +72,24 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
         if (InternetConnectivity.isConnected(mContext)) {
             scope.launch {
                 val result = authRepo.login(email, password)
+                result?.let {
+
+                    liveDataLoginUser.postValue(it)
+                }
+            }
+
+        }
+    }
+
+ fun socialLoginUser(
+        name: String,
+        email: String,
+        socialId: String,
+        socialProvider: String,
+    ) {
+        if (InternetConnectivity.isConnected(mContext)) {
+            scope.launch {
+                val result = authRepo.socialLogin(name, email, socialId, socialProvider)
                 result?.let {
 
                     liveDataLoginUser.postValue(it)
@@ -157,6 +177,22 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
                 }
             }
         }
+    }
+
+    fun updateFcmToken(token: String, fcmToken: String) {
+
+        if (InternetConnectivity.isConnected(mContext)) {
+            scope.launch {
+               val result = authRepo.updateFcmToken(token, fcmToken)
+                result?.let {
+                    liveDataUpdateDeviceToken.postValue(it)
+                }
+
+
+            }
+
+        }
+
     }
 
 

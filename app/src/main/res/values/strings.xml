@@ -117,4 +117,5 @@
     <string name="are_you_sure_vote">Are you sure you want to vote for</string>
     <string name="no_live_description">Voting opens at the end of the show where you will have 5 minutes to select your favourite performers. For more information on the competition, visit our website.</string>
     <string name="no_live_show">No show is live\nright now!</string>
+    <string name="facebook_app_id">1320923438822736</string>
 </resources>

@@ -15,6 +15,7 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.NavController
 import androidx.navigation.findNavController
 import androidx.navigation.fragment.findNavController
+import com.accountable.preference.PrefKeys
 import com.accountable.utils.Global
 import com.chirp.utils.InternetConnectivity
 import com.chirp.utils.extentions.hideKeyboard
@@ -35,6 +36,7 @@ import com.westendcalling.models.CommonResModel
 import com.westendcalling.models.GlobalResModel
 import com.westendcalling.models.ShowsResModel
 import com.westendcalling.models.UserResModel
+import com.westendcalling.viewmodels.AuthViewModel
 import com.westendcalling.viewmodels.ShowsViewModel
 import java.text.SimpleDateFormat
 import java.time.LocalTime
@@ -46,6 +48,7 @@ class HomeFragment : Fragment(),HomeShowAdapter.IShowInfo {
     private lateinit var binding : FragmentHomeBinding
     private var mHomeShowAdapter : HomeShowAdapter ?=null
     private val showsViewModel : ShowsViewModel by viewModels()
+    private val authViewModel : AuthViewModel by viewModels()
     private val mainNavController : NavController? by lazy { activity?.findNavController(R.id.nav_host_fragment) }
 
 
@@ -71,12 +74,16 @@ class HomeFragment : Fragment(),HomeShowAdapter.IShowInfo {
 
         binding.mcvUserProfile.background = ContextCompat.getDrawable(requireContext(),R.drawable.card_gradient)
         setUserData()
-
+        updateDeviceToken()
         setupObserver()
          getHomeShows()
         setupAdapter()
         setupClickListener()
 
+    }
+
+    private fun updateDeviceToken() {
+        authViewModel.updateFcmToken("Bearer ${pref.token}", pref.getStringValue(PrefKeys.KEY_PREF_DEVICE_FCM_TOKEN)?:"")
     }
 
     private fun setUserData() {

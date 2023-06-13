@@ -41,6 +41,20 @@ class AuthRepository(val apiService : RetrofitService) : BaseRepository() {
             null
         }
     }
+  suspend fun socialLogin(
+        name: String,
+        email: String,
+        socialId: String,
+        socialProvider : String,
+    ): CommonResModel<UserResModel>? {
+        return try {
+            safeApiCall(
+                call = { apiService.socialLoginAsync(name,email,socialId,socialProvider).await() },
+            )
+        } catch (e: Exception) {
+            null
+        }
+    }
 
     suspend fun forgotPassword(
         email: String,
@@ -117,6 +131,19 @@ suspend fun changePassword(
                 ).await() },
             )
         } catch (e: Exception) {
+            null
+        }
+    }
+
+
+    suspend fun updateFcmToken(
+        token:String,
+        fcmToken:String
+    ): CommonResModel<GlobalResModel>?{
+        return try {
+            safeApiCall(call = {apiService.fcmTokenAsync(token, fcmToken).await()},
+            )
+        }catch (e:Exception) {
             null
         }
     }

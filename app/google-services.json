@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "82053312497",
+    "project_id": "west-end-calling",
+    "storage_bucket": "west-end-calling.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:82053312497:android:4a0e578fb75b4d88809e50",
+        "android_client_info": {
+          "package_name": "com.westendcalling"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "82053312497-dnh9mcahhfsii5g8c0ep24atb77o2nbj.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.westendcalling",
+            "certificate_hash": "871747edc1f3616476d30ac87f516cb9b8f5ca9b"
+          }
+        },
+        {
+          "client_id": "82053312497-8un8rlkc5b5spajit8bm3se5o17qs13r.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBOpdStL3OLIOjFShbOjVsIq53wLMCRnr0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "82053312497-8un8rlkc5b5spajit8bm3se5o17qs13r.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

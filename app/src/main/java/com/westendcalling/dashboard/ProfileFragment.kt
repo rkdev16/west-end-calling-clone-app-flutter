@@ -12,6 +12,7 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.NavController
 import androidx.navigation.findNavController
 import androidx.navigation.fragment.findNavController
+import com.accountable.preference.PrefKeys
 import com.accountable.utils.Global
 import com.canhub.cropper.CropImageContract
 import com.canhub.cropper.CropImageView
@@ -84,6 +85,7 @@ class ProfileFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         binding.mcvUserProfile.background = ContextCompat.getDrawable(requireContext(), R.drawable.card_gradient)
         setUserData()
+
         setupObserver()
         setupListener()
     }
@@ -93,6 +95,9 @@ class ProfileFragment : Fragment() {
             binding.progressBar.show(false)
             handleUserProfileData(it)
         }
+    }
+    private fun updateDeviceToken() {
+        authViewModel.updateFcmToken("Bearer ${pref.token}", "")
     }
 
     private fun handleUserProfileData(it: CommonResModel<UserResModel>?) {
@@ -137,9 +142,19 @@ class ProfileFragment : Fragment() {
 
         binding.ivUserProfile.loadProfileFromUrl(pref.user.profile ?: "")
         binding.ivUser.loadProfileFromUrl(pref.user.profile ?: "")
-        binding.etFirstName.setText(pref.user.first_name)
+
+        val separated: List<String> = pref.user.name?.split(" ") ?: arrayListOf()
+        val firstName = separated[0]
+        var lastName = ""
+        if (separated.size > 1 ){
+            val lastNameUser = separated.drop(1)
+            lastName = lastNameUser.toString().replace("[","",).replace("]","").replace(",","")
+
+        }
+        binding.etFirstName.setText(firstName)
+        binding.etLastName.setText(lastName)
         binding.tvName.text = pref.user.name
-        binding.etLastName.setText(pref.user.last_name)
+
         binding.etEmail.setText(pref.user.email)
         binding.tvRemainingVote.text = buildString {
             append(getString(R.string.vote_remaining))
@@ -190,6 +205,7 @@ class ProfileFragment : Fragment() {
                 onResponse = {
                     if(it){
                         pref.isUserLogin = false
+                        updateDeviceToken()
                         val direction = NavGraphDirections.actionGlobalLoginFragment()
                         mainNavController?.navigate(direction)
                     }

@@ -4,6 +4,7 @@ plugins {
     id 'kotlin-kapt'
     id 'androidx.navigation.safeargs.kotlin'
 }
+apply plugin: 'com.google.gms.google-services'
 
 android {
     namespace 'com.westendcalling'
@@ -107,5 +108,17 @@ dependencies {
     // lottie animation
     def lottieVersion = "3.4.4"
     implementation "com.airbnb.android:lottie:$lottieVersion"
+
+
+
+    implementation 'com.google.android.gms:play-services-auth:20.4.1'  //for google sign in 19.2.0
+    implementation 'com.facebook.android:facebook-android-sdk:5.15.3'  // for facebook sign in
+
+
+
+    //firebase
+    implementation platform('com.google.firebase:firebase-bom:28.4.0')
+    implementation 'com.google.firebase:firebase-analytics-ktx'
+    implementation 'com.google.firebase:firebase-messaging:23.0.6'
 
 }

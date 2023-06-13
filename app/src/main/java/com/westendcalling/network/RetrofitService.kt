@@ -27,6 +27,15 @@ interface RetrofitService {
         @Field("password") password: String,
     ): Deferred<Response<UserResModel>>
 
+    @FormUrlEncoded
+    @POST("social-login")
+    fun socialLoginAsync(
+        @Field("name") name: String,
+        @Field("email") email: String,
+        @Field("social_id") social_id : String,
+        @Field("social_provider") social_provider : String,
+    ): Deferred<Response<UserResModel>>
+
 
     @FormUrlEncoded
     @POST("forgot-password")
@@ -69,6 +78,15 @@ interface RetrofitService {
         @Field("old_password") old_password: String,
         @Field("new_password") new_password: String,
     ): Deferred<Response<GlobalResModel>>
+
+
+
+    @FormUrlEncoded
+    @POST("update-device-token")
+    fun fcmTokenAsync(
+        @Header("Authorization") token: String,
+        @Field("device_token")deviceToken:String,
+        ):Deferred<Response<GlobalResModel>>
 
 
     @GET("shows")

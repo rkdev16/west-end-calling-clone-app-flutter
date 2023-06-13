@@ -40,11 +40,12 @@ class SplashFragment : Fragment() {
     }
 
     private fun moveToWelcomeScreen() {
+        Handler(Looper.getMainLooper()).postDelayed({
         if (pref.isFirstVisit){
-            Handler(Looper.getMainLooper()).postDelayed({
+
                 val direction = SplashFragmentDirections.actionSplashFragmentToWelcomeScreenFragment()
                 findNavController().navigate(direction)
-            }, 3000)
+
         }else if(pref.isUserLogin){
             val direction = NavGraphDirections.actionGlobalDashboardFragment("1")
             findNavController().navigate(direction)
@@ -52,6 +53,7 @@ class SplashFragment : Fragment() {
             val direction = NavGraphDirections.actionGlobalLoginFragment()
             findNavController().navigate(direction)
         }
+        }, 3000)
 
     }
 

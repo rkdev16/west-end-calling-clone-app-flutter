@@ -83,7 +83,7 @@ class WelcomeScreenFragment : Fragment() {
 
 
 
-        val onPageChangeCallback = object  : ViewPager2.OnPageChangeCallback(){
+        val onPageChangeCallback =  object  : ViewPager2.OnPageChangeCallback(){
             override fun onPageSelected(position: Int) {
                 super.onPageSelected(position)
                 when(position){

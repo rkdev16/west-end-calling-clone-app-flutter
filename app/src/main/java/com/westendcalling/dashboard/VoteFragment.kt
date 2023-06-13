@@ -229,7 +229,7 @@ private var mContestantListAdapter : ContestantListAdapter?=null
                 builder.setView(view)
                 builder.setCancelable(true)
 
-                                buttonChange.setOnClickListener {
+                buttonChange.setOnClickListener {
                     builder.dismiss()
                 }
                 buttonVote.setOnClickListener {

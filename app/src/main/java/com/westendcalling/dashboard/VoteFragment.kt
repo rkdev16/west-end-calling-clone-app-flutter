@@ -102,7 +102,7 @@ private var mContestantListAdapter : ContestantListAdapter?=null
     private fun handleAddVoteResponse(it: CommonResModel<UserResModel>?) {
         it?.response?.let {  response ->
             if(response.success){
-
+                contestantIds.removeAll(contestantIds.toSet())
                pref.user = response.userData
                 binding.tvRemainingVote.text = buildString {
                     append(getString(R.string.vote_remaining))

@@ -124,7 +124,9 @@ class MainActivity : AppCompatActivity() {
 
 
         } catch (e: java.lang.Exception) {
+         Timber.d("Exception ${e.localizedMessage}")
         }
+
     }
 
 

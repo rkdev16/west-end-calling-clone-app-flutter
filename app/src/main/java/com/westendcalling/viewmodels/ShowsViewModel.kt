@@ -8,6 +8,7 @@ import com.chirp.utils.SingleLiveEvent
 import com.westendcalling.models.AddVoteResModel
 import com.westendcalling.models.CommonResModel
 import com.westendcalling.models.GlobalResModel
+import com.westendcalling.models.NotificationResModel
 import com.westendcalling.models.ResultResModel
 import com.westendcalling.models.ShowDetailResModel
 import com.westendcalling.models.ShowsData
@@ -40,6 +41,7 @@ class ShowsViewModel(application: Application) : AndroidViewModel(application) {
     private val liveDataAddVote = SingleLiveEvent<CommonResModel<UserResModel>>()
     private val liveDataApplyTicket = SingleLiveEvent<CommonResModel<UserResModel>>()
     private val liveDataShowResult = SingleLiveEvent<CommonResModel<WinnerScreenResModel>>()
+    private val liveDataNotification = SingleLiveEvent<CommonResModel<NotificationResModel>>()
 
     val getShowsObserver get() = liveDataShows
     val getShowsDetailObserver get() = liveDataShowDetail
@@ -47,6 +49,7 @@ class ShowsViewModel(application: Application) : AndroidViewModel(application) {
     val getAddVoteObserver get() = liveDataAddVote
     val getApplyTicketObserver get() = liveDataApplyTicket
     val getShowResultObserver get() = liveDataShowResult
+    val getNotificationObserver get() = liveDataNotification
 
 
     fun homeShows(
@@ -147,4 +150,19 @@ fun fetchCurrentShow(
             }
         }
     }
+    fun getNotification(
+
+
+    ) {
+        if (InternetConnectivity.isConnected(mContext)) {
+            scope.launch {
+                val result = showsRepo.notification()
+                result?.let {
+                    liveDataNotification.postValue(it)
+                }
+            }
+        }
+    }
+
+
 }

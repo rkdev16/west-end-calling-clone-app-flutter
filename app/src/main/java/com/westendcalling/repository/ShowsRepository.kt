@@ -5,6 +5,7 @@ import com.westendcalling.activities.pref
 import com.westendcalling.models.AddVoteResModel
 import com.westendcalling.models.CommonResModel
 import com.westendcalling.models.GlobalResModel
+import com.westendcalling.models.NotificationResModel
 import com.westendcalling.models.ResultResModel
 import com.westendcalling.models.ShowDetailResModel
 import com.westendcalling.models.ShowsResModel
@@ -108,6 +109,21 @@ class ShowsRepository(val apiService : RetrofitService) : BaseRepository() {
         return try {
             safeApiCall(
                 call = { apiService.resultShowsAsync(token,showId).await() }
+            )
+
+        }catch (e :Exception){
+            null
+        }
+    }
+
+
+
+    suspend fun notification(
+
+    ):CommonResModel<NotificationResModel>?{
+        return try {
+            safeApiCall(
+                call = { apiService.notificationAsync("Bearer ${pref.token}").await() }
             )
 
         }catch (e :Exception){

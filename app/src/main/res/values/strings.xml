@@ -118,4 +118,5 @@
     <string name="no_live_description">Voting opens at the end of the show where you will have 5 minutes to select your favourite performers. For more information on the competition, visit our website.</string>
     <string name="no_live_show">No show is live\nright now!</string>
     <string name="facebook_app_id">1320923438822736</string>
+    <string name="allowNotification">Please allow notification permission from settings to receive App Notification</string>
 </resources>

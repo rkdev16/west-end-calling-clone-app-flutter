@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    tools:context=".fragments.WebViewFragment">
+    tools:context=".fragments.TermServiceFragment">
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/mcv"
@@ -40,7 +40,7 @@
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center"
                 android:includeFontPadding="false"
-                android:text="@string/west_end_calling"
+                tools:text="@string/west_end_calling"
                 android:textColor="@color/white"
                 android:textSize="18sp"
                 app:layout_constraintBottom_toBottomOf="@+id/iv_back"

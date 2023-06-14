@@ -95,7 +95,7 @@ object Global {
             hours > 73 -> "${formatItemListingDate(starSource)}"
             hours > 23 -> "Yesterday"
             minute > 59 -> "$hours hours ago"
-            seconds > 59 -> "$minute minutes ago"
+            seconds > 59 -> "$minute m ago"
             else -> {
                 "just now"
             }

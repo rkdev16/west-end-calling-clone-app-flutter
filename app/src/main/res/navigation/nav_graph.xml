@@ -209,15 +209,18 @@
         app:popExitAnim="@anim/slide_out_right"/>
     <fragment
         android:id="@+id/webViewFragment"
-        android:name="com.westendcalling.fragments.WebViewFragment"
+        android:name="com.westendcalling.fragments.TermServiceFragment"
         android:label="fragment_web_view"
-        tools:layout="@layout/fragment_web_view" >
+        tools:layout="@layout/fragment_term_service" >
         <argument
             android:name="url"
             app:argType="string" />
+        <argument
+            android:name="pageName"
+            app:argType="string" />
     </fragment>
 
-    <action android:id="@+id/action_global_webViewFragment"
+    <action android:id="@+id/action_global_termServiceFragment"
         app:destination="@id/webViewFragment"
         app:enterAnim="@anim/slide_in_right"
         app:exitAnim="@anim/slide_out_left"

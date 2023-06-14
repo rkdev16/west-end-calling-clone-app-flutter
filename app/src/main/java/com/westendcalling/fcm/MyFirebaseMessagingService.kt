@@ -26,14 +26,44 @@ import timber.log.Timber
 import java.util.Random
 
 private const val CHANNEL_ID = "com.westendcalling.fcm.channel_id"
+private const val NOTIFICATION_ID = 111
+
+private const val TAG ="MyFirebaseMessagingService"
 class MyFirebaseMessagingService : FirebaseMessagingService() {
 
+    override fun onCreate() {
+        super.onCreate()
+
+
+        createChannel()
+
+    }
+
+
+    private fun createChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channelName = "com.westendcallinmg.fcm.channel_name"
+            val channelDescription = "This is notification channel for WestEndCalling"
+            val importance = NotificationManager.IMPORTANCE_HIGH
+            val channel = NotificationChannel(CHANNEL_ID, channelName, importance).apply {
+                description = channelDescription
+            }
+
+            val notificationManager =
+                getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            notificationManager.createNotificationChannel(channel)
+
+        }
+
+    }
 
     override fun onMessageReceived(remoteMessage: RemoteMessage) {
         val title = remoteMessage.notification?.title
         val body = remoteMessage.notification?.body
         val data = remoteMessage.data
-        val notificationData: String? = if (data.containsKey("show_id")) data["show_id"] else null
+
+        Log.d(TAG, "onMessageReceived: notificaion_data = $data")
+        val notificationData: String? = if (data.containsKey("show_id")) data["show_id"].toString() else null
         val notificationType: String? = if (data.containsKey("type")) data["type"] else null
         Timber.d("device_fcm_token -> $title")
         Timber.d("device_fcm_token -> $body")
@@ -49,10 +79,8 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
 
     override fun onNewToken(token: String) {
-
         Timber.d("device_fcm_token -> $token")
         pref.saveStringValue(PrefKeys.KEY_PREF_DEVICE_FCM_TOKEN,token)
-        // Handle token refresh here
     }
 
 
@@ -70,37 +98,22 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         val notificationIntent = Intent(this, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
         }
-
-
-        if (notificationData != null) {
-            notificationIntent.putExtra("id", notificationData)
+        if (notificationType != null) {
+            notificationIntent.putExtra("show_id", notificationData)
             notificationIntent.putExtra("type", notificationType)
-
-
         }
-
-
-        /* contentIntent  = NavDeepLinkBuilder(this)
-             .setComponentName(MainActivity::class.java)
-             .setGraph(R.navigation.nav_graph)
-             .setDestination(R.id.nav_picture)
-             .createTaskStackBuilder().getPendingIntent(
-                 0,
-                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-             )*/
-
 
         var contentIntent: PendingIntent? = null
         contentIntent = PendingIntent.getActivity(
-            this, getNotificationId(), notificationIntent,
+                this, 0, notificationIntent,
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_ONE_SHOT
         )
         builder.setContentIntent(contentIntent)
 
 
 
-            with(NotificationManagerCompat.from(context)) {
-                notify(getNotificationId(), builder.build())
+            with(NotificationManagerCompat.from(this)) {
+                notify(NOTIFICATION_ID , builder.build())
 
             }
 
@@ -108,8 +121,4 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
     }
 
-    private fun getNotificationId(): Int {
-        val rnd = Random()
-        return 100 + rnd.nextInt(9000)
-    }
 }

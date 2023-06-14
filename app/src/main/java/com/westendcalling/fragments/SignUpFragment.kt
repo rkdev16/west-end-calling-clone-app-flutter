@@ -1,15 +1,33 @@
 package com.westendcalling.fragments
 
 import android.annotation.SuppressLint
+import android.graphics.Color
+import android.graphics.Typeface
+import android.os.Build
 import android.os.Bundle
+import android.text.Spannable
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.TextPaint
+import android.text.method.LinkMovementMethod
+import android.text.style.ClickableSpan
+import android.text.style.ForegroundColorSpan
+import android.text.style.StyleSpan
+import android.text.style.TextAppearanceSpan
+import android.text.style.UnderlineSpan
 import android.util.Patterns
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
+import android.widget.Toast
+import androidx.annotation.RequiresApi
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
+import com.accountable.utils.Constants
 import com.accountable.utils.Global
 import com.chirp.utils.InternetConnectivity
 import com.chirp.utils.extentions.hideKeyboard
@@ -29,13 +47,47 @@ import com.westendcalling.models.UserResModel
 import com.westendcalling.viewmodels.AuthViewModel
 import java.util.regex.Pattern
 
-
+private const val  TERMOFSERVICE = "Term of Service"
+private const val  PRIVACYPOLICY = "Privacy Policy"
 class SignUpFragment : Fragment() {
 private lateinit var binding  : FragmentSignUpBinding
 private val authViewModel : AuthViewModel by viewModels()
     private var initialX = 0f
     private var initialY = 0f
 
+
+    val termOfService: ClickableSpan = object : ClickableSpan() {
+        override fun onClick(view: View) {
+          openTermServicePage()
+        }
+
+        override fun updateDrawState(ds: TextPaint) {
+            super.updateDrawState(ds)
+            ds.isUnderlineText = false
+        }
+    }
+
+    private fun openTermServicePage() {
+        val direction = NavGraphDirections.actionGlobalTermServiceFragment(Constants.TERMS_OF_SERVICE,"Terms of Service")
+        findNavController().navigate(direction)
+    }
+
+    val privacyPolicy: ClickableSpan = object : ClickableSpan() {
+        override fun onClick(view: View) {
+           openPrivacyPolicyPage()
+        }
+        override fun updateDrawState(ds: TextPaint) {
+            super.updateDrawState(ds)
+            ds.isUnderlineText = false
+        }
+
+
+    }
+
+    private fun openPrivacyPolicyPage() {
+        val direction = NavGraphDirections.actionGlobalTermServiceFragment(Constants.PRIVACY_POLICY,"Privacy Policy")
+        findNavController().navigate(direction)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -55,6 +107,21 @@ private val authViewModel : AuthViewModel by viewModels()
         super.onViewCreated(view, savedInstanceState)
         setupObserver()
         setupClickListener()
+
+
+        val spannableString: Spannable = SpannableString(getString(R.string.term_of_service))
+        spannableString.setSpan(termOfService, 15,30,  Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        spannableString.setSpan(privacyPolicy, 35, 49, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        spannableString.setSpan(ForegroundColorSpan(Color.WHITE), 15, 30, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        spannableString.setSpan(StyleSpan(Typeface.BOLD), 15, 30, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        spannableString.setSpan(UnderlineSpan(), 0, 0, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        spannableString.setSpan(ForegroundColorSpan(Color.WHITE), 35, 49, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+         spannableString.setSpan(StyleSpan(Typeface.BOLD), 35, 49, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+
+
+
+        binding.tvTermCondition.setMovementMethod(LinkMovementMethod.getInstance())
+        binding.tvTermCondition.text = spannableString
     }
 
     private fun setupObserver() {

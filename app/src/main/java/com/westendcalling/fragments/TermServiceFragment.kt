@@ -1,7 +1,6 @@
 package com.westendcalling.fragments
 
 import android.graphics.Bitmap
-import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -13,15 +12,13 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
-import com.accountable.utils.Constants
 import com.chirp.utils.extentions.show
-import com.westendcalling.R
-import com.westendcalling.databinding.FragmentWebViewBinding
+import com.westendcalling.databinding.FragmentTermServiceBinding
 
 
-class WebViewFragment : Fragment() {
-private lateinit var binding : FragmentWebViewBinding
-private val  navArgs : WebViewFragmentArgs by navArgs()
+class TermServiceFragment : Fragment() {
+private lateinit var binding : FragmentTermServiceBinding
+private val  navArgs : TermServiceFragmentArgs by navArgs()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,7 +29,7 @@ private val  navArgs : WebViewFragmentArgs by navArgs()
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        binding = FragmentWebViewBinding.inflate(inflater,container,false)
+        binding = FragmentTermServiceBinding.inflate(inflater,container,false)
         // Inflate the layout for this fragment
         return binding.root
     }
@@ -40,6 +37,7 @@ private val  navArgs : WebViewFragmentArgs by navArgs()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        binding.tvHeader.text = navArgs.pageName
         setupClickListener()
         setupWebView()
     }

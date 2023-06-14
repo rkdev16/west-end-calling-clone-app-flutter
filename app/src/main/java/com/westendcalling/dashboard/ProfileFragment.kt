@@ -138,7 +138,11 @@ class ProfileFragment : Fragment() {
     }
 
     private fun setUserData() {
-
+    if (pref.user.social_provider.isNullOrEmpty()){
+        binding.tvChangePassword.show(true)
+    }else{
+        binding.tvChangePassword.show(false)
+    }
 
         binding.ivUserProfile.loadProfileFromUrl(pref.user.profile ?: "")
         binding.ivUser.loadProfileFromUrl(pref.user.profile ?: "")
@@ -204,8 +208,8 @@ class ProfileFragment : Fragment() {
                 negativeText = R.string.cancel,
                 onResponse = {
                     if(it){
-                        pref.isUserLogin = false
                         updateDeviceToken()
+                        pref.isUserLogin = false
                         val direction = NavGraphDirections.actionGlobalLoginFragment()
                         mainNavController?.navigate(direction)
                     }

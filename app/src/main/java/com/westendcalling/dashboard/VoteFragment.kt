@@ -50,6 +50,7 @@ private var mContestantListAdapter : ContestantListAdapter?=null
     val contestantName = ArrayList<String>()
     val contestantPosition = ArrayList<Int>()
     private val showsViewModel : ShowsViewModel by viewModels()
+    var showId : String = ""
     private val mainNavController : NavController? by lazy { activity?.findNavController(R.id.nav_host_fragment) }
 
       override fun onCreate(savedInstanceState: Bundle?) {
@@ -134,7 +135,7 @@ private var mContestantListAdapter : ContestantListAdapter?=null
                 binding.tvVoteHeader.show(true)
                 binding.tvVoteDescription.show(true)
                 binding.btVote.show(true)
-
+                  showId = response.show.showData.id.toString()
                 mContestantListAdapter?.submitList(response.show.contestants)
 
 
@@ -236,7 +237,7 @@ private var mContestantListAdapter : ContestantListAdapter?=null
                     builder.dismiss()
                     if (InternetConnectivity.isConnected(requireContext())){
                         binding.progressBar.show(true)
-                        showsViewModel.addVote("Bearer ${pref.token}",navArgs.showId,contestantIds)
+                        showsViewModel.addVote("Bearer ${pref.token}",showId,contestantIds)
                     }else{
                         showNoInternetDialog()
                     }

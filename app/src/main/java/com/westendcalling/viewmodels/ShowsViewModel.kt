@@ -42,6 +42,7 @@ class ShowsViewModel(application: Application) : AndroidViewModel(application) {
     private val liveDataApplyTicket = SingleLiveEvent<CommonResModel<UserResModel>>()
     private val liveDataShowResult = SingleLiveEvent<CommonResModel<WinnerScreenResModel>>()
     private val liveDataNotification = SingleLiveEvent<CommonResModel<NotificationResModel>>()
+    private val liveDataSendNotification = SingleLiveEvent<CommonResModel<GlobalResModel>>()
 
     val getShowsObserver get() = liveDataShows
     val getShowsDetailObserver get() = liveDataShowDetail
@@ -50,6 +51,7 @@ class ShowsViewModel(application: Application) : AndroidViewModel(application) {
     val getApplyTicketObserver get() = liveDataApplyTicket
     val getShowResultObserver get() = liveDataShowResult
     val getNotificationObserver get() = liveDataNotification
+    val getSendNotificationObserver get() = liveDataSendNotification
 
 
     fun homeShows(
@@ -159,6 +161,19 @@ fun fetchCurrentShow(
                 val result = showsRepo.notification()
                 result?.let {
                     liveDataNotification.postValue(it)
+                }
+            }
+        }
+    }
+fun sendPushNotification(
+showId: String
+
+    ) {
+        if (InternetConnectivity.isConnected(mContext)) {
+            scope.launch {
+                val result = showsRepo.showNotification(showId)
+                result?.let {
+                    liveDataSendNotification.postValue(it)
                 }
             }
         }

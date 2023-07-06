@@ -118,7 +118,18 @@
                 tools:itemCount="2"
                 tools:listitem="@layout/adapter_result" />
 
-            <com.airbnb.lottie.LottieAnimationView
+            <ImageView
+                android:id="@+id/iv_no_data"
+                android:layout_width="0dp"
+                android:layout_height="170dp"
+                android:src="@drawable/img_no_data_found"
+                android:visibility="gone"
+                app:layout_constraintEnd_toStartOf="@+id/gl_end"
+                app:layout_constraintStart_toStartOf="@+id/gl_start"
+                app:layout_constraintTop_toBottomOf="@+id/tv_shows_header"
+                tools:ignore="contentDescription" />
+
+            <!--<com.airbnb.lottie.LottieAnimationView
                 android:id="@+id/animationView_no_data"
                 android:layout_width="match_parent"
                 android:layout_height="250dp"
@@ -129,7 +140,7 @@
                 app:lottie_autoPlay="true"
                 app:lottie_loop="true"
                 app:lottie_rawRes="@raw/no_data" />
-
+-->
             <TextView
                 android:id="@+id/tv_previous_show"
                 android:layout_width="wrap_content"
@@ -156,7 +167,16 @@
                 tools:itemCount="2"
                 tools:listitem="@layout/adapter_result" />
 
-            <com.airbnb.lottie.LottieAnimationView
+            <ImageView
+                android:id="@+id/iv_no_data_past"
+                android:layout_width="0dp"
+                android:layout_height="170dp"
+                android:src="@drawable/img_no_data_found"
+                android:visibility="gone"
+                app:layout_constraintEnd_toStartOf="@+id/gl_end"
+                app:layout_constraintStart_toStartOf="@+id/gl_start"
+                app:layout_constraintTop_toBottomOf="@+id/tv_previous_show" />
+     <!--       <com.airbnb.lottie.LottieAnimationView
                 android:id="@+id/animationView_no_data_past"
                 android:layout_width="match_parent"
                 android:layout_height="250dp"
@@ -167,7 +187,7 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:lottie_autoPlay="true"
                 app:lottie_loop="true"
-                app:lottie_rawRes="@raw/no_data" />
+                app:lottie_rawRes="@raw/no_data" />-->
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/gl_start"
                 android:layout_width="wrap_content"

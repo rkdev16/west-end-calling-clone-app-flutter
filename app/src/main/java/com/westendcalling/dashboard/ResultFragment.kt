@@ -80,18 +80,18 @@ class ResultFragment : Fragment() ,ResultAdapter.IResult {
         it?.response?.let { response ->
             if (response.success) {
                 if (response.shows.todayShows.isEmpty()) {
-                    binding.animationViewNoData.show(true)
+                    binding.ivNoData.show(true)
                    binding.rvTodayResult.show(false)
                 } else {
                     binding.rvTodayResult.show(true)
-                    binding.animationViewNoData.show(false)
+                    binding.ivNoData.show(false)
                     mTodayResultAdapter?.submitList(response.shows.todayShows)
                 }
                   if (response.shows.pastShows.isEmpty()) {
-                    binding.animationViewNoDataPast.show(true)
+                    binding.ivNoDataPast.show(true)
                     mResultAdapter?.submitList(arrayListOf())
                 } else {
-                    binding.animationViewNoDataPast.show(false)
+                    binding.ivNoDataPast.show(false)
                     mResultAdapter?.submitList(response.shows.pastShows)
                 }
 
@@ -125,7 +125,19 @@ class ResultFragment : Fragment() ,ResultAdapter.IResult {
 
         private fun setUserData() {
             binding.ivUser.loadProfileFromUrl(pref.user.profile ?: "")
-            binding.tvName.text = pref.user.name
+            val separated: List<String> = pref.user.name?.split(" ") ?: arrayListOf()
+            val firstName = separated[0]
+            var lastName = ""
+            if (separated.size > 1 ){
+                val lastNameUser = separated.drop(1)
+                lastName = lastNameUser.last()
+
+            }
+            binding.tvName.text = buildString {
+                append(firstName)
+                append(" ")
+                append(lastName)
+            }
             binding.tvRemainingVote.text = buildString {
                 append(getString(R.string.vote_remaining))
                 append(" ")

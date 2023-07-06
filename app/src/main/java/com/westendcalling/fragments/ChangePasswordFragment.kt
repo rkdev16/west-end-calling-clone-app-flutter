@@ -153,6 +153,7 @@ private val authViewModel : AuthViewModel by viewModels()
 
 
     if (InternetConnectivity.isConnected(requireContext())){
+        pref.user
          binding.progressBar.show(true)
         authViewModel.changePassword("Bearer ${pref.token}",oldPassword, newPassword)
     }else{

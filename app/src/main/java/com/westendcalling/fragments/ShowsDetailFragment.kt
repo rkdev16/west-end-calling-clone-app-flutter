@@ -5,6 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.text.Html
 import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -13,6 +14,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
+import androidx.core.text.HtmlCompat
 import androidx.fragment.app.viewModels
 import androidx.navigation.NavController
 import androidx.navigation.findNavController
@@ -33,6 +35,7 @@ import com.westendcalling.adapters.JudgesAdapter
 import com.westendcalling.dashboard.DashboardFragment
 import com.westendcalling.databinding.FragmentShowsDetailBinding
 import com.westendcalling.models.CommonResModel
+import com.westendcalling.models.GlobalResModel
 import com.westendcalling.models.ShowDetailResModel
 import com.westendcalling.models.ShowsResModel
 import com.westendcalling.viewmodels.ShowsViewModel
@@ -103,6 +106,30 @@ class ShowsDetailFragment : Fragment() {
             binding.progressBar.show(false)
             handleShowDetailDataResponse(it)
         }
+        showsViewModel.getSendNotificationObserver.observe(viewLifecycleOwner){
+            binding.progressBar.show(false)
+            handleSendNotificationDataResponse(it)
+        }
+    }
+
+    private fun handleSendNotificationDataResponse(it: CommonResModel<GlobalResModel>?) {
+        it?.response?.let {  response ->
+            if(response.success){
+                Global.showMessage(requireView(),response.message)
+            }else{
+                Global.showMessage(requireView(),response.message)
+            }
+
+        }?:run{
+            showSimpleDialog(
+                title = R.string.alert,
+                message = it?.message ?: "",
+                positiveText = R.string.dismiss,
+                onResponse = {
+
+                }
+            )
+        }
     }
 
 
@@ -110,13 +137,12 @@ class ShowsDetailFragment : Fragment() {
         it?.response?.let {  response ->
         if(response.success){
             binding.btVoteHere.show(true)
+            binding.switchCompat.show(true)
+            binding.tvNotification.show(true)
             binding.tvHeader.text = response.show.showData.name
-            binding.tvDateTime.text = buildString {
-                append("Where? ${response.show.showData.address}\n")
-                append("When? ${formatDate(response.show.showData.date?:"")}\n")
-                append("Show time? ${response.show.showData.start_time} ")
+            binding.switchCompat.isChecked = response.show.notify_status == 1
 
-            }
+            binding.tvDateTime.text = HtmlCompat.fromHtml(response.show.showData.address?:"",HtmlCompat.FROM_HTML_MODE_LEGACY)
 
             mJudgesAdapter?.submitList(response.show.judges)
             mContestantAdapter?.submitList(response.show.contestants)
@@ -203,6 +229,15 @@ class ShowsDetailFragment : Fragment() {
                 findNavController().navigateUp()
             }
 
+
+        binding.switchCompat.setSafeOnClickListener {
+            if (InternetConnectivity.isConnected(requireContext())){
+                binding.progressBar.show(true)
+                showsViewModel.sendPushNotification(navArgs.id)
+            }else{
+                showNoInternetDialog()
+            }
+        }
 
             binding.btVoteHere.setSafeOnClickListener {
                 pref.isFromShowDetailScreen = true

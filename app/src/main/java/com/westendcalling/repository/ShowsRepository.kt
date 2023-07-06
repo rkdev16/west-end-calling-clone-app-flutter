@@ -130,5 +130,18 @@ class ShowsRepository(val apiService : RetrofitService) : BaseRepository() {
             null
         }
     }
+ suspend fun showNotification(
+     showId: String
+
+    ):CommonResModel<GlobalResModel>?{
+        return try {
+            safeApiCall(
+                call = { apiService.sendNotificationAsync("Bearer ${pref.token}",showId).await() }
+            )
+
+        }catch (e :Exception){
+            null
+        }
+    }
 
 }

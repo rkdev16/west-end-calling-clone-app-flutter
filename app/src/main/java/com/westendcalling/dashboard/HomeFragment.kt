@@ -88,7 +88,19 @@ class HomeFragment : Fragment(),HomeShowAdapter.IShowInfo {
 
     private fun setUserData() {
         binding.ivUser.loadProfileFromUrl(pref.user.profile?:"")
-        binding.tvName.text = pref.user.name
+        val separated: List<String> = pref.user.name?.split(" ") ?: arrayListOf()
+        val firstName = separated[0]
+        var lastName = ""
+        if (separated.size > 1 ){
+            val lastNameUser = separated.drop(1)
+            lastName = lastNameUser.last()
+
+        }
+        binding.tvName.text = buildString {
+            append(firstName)
+            append(" ")
+            append(lastName)
+        }
         binding.tvRemainingVote.text = buildString {
             append(getString(R.string.vote_remaining))
             append(" ")

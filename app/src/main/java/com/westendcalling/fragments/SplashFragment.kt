@@ -44,7 +44,7 @@ class SplashFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         moveToWelcomeScreen()
-        Timber.d("islogin -> ${pref.isUserLogin}")
+
     }
 
     private fun moveToWelcomeScreen() {

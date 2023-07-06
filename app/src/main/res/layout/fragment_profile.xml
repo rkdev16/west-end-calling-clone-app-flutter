@@ -295,7 +295,6 @@
         android:visibility="gone"
         android:padding="9dp"
         android:textSize="9sp"
-        android:enabled="false"
         android:layout_marginEnd="12dp"
         app:layout_constraintBottom_toBottomOf="@+id/tv_password"
         app:layout_constraintEnd_toStartOf="@+id/gl_end"

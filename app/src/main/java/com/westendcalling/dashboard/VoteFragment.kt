@@ -176,7 +176,19 @@ private var mContestantListAdapter : ContestantListAdapter?=null
 
     private fun setUserData() {
         binding.ivUser.loadProfileFromUrl(pref.user.profile?:"")
-        binding.tvName.text = pref.user.name
+        val separated: List<String> = pref.user.name?.split(" ") ?: arrayListOf()
+        val firstName = separated[0]
+        var lastName = ""
+        if (separated.size > 1 ){
+            val lastNameUser = separated.drop(1)
+            lastName = lastNameUser.last()
+
+        }
+        binding.tvName.text = buildString {
+            append(firstName)
+            append(" ")
+            append(lastName)
+        }
         binding.tvRemainingVote.text = buildString {
             append(getString(R.string.vote_remaining))
             append(" ")
@@ -202,7 +214,7 @@ private var mContestantListAdapter : ContestantListAdapter?=null
 
         binding.btVote.setSafeOnClickListener {
 
-            if (contestantIds.isEmpty()){
+            if (contestantIds.isEmpty() || contestantIds.size == 1){
                 Global.showMessage(requireView(),getString(R.string.please_select_contestant))
             }else{
                 val builder = AlertDialog.Builder(requireContext(),R.style.CustomAlertDialog).create()

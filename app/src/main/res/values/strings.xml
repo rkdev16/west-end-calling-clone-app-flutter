@@ -75,7 +75,8 @@
     <string name="save">Save</string>
     <string name="old_password">Old Password</string>
     <string name="edit_profile">Edit Profile</string>
-    <string name="notification">Notification</string>
+    <string name="notification">Notifications</string>
+    <string name="notificationn">Notification</string>
     <string name="change">Change</string>
     <string name="thanks_for_voting">THANKS FOR VOTING!</string>
     <string name="voting_description">Follow us on our socials to\nstay up to date with the competition</string>
@@ -111,12 +112,12 @@
     <string name="voting_comming_soon">Voting Opening Soon</string>
     <string name="voting_close">Voting Closed</string>
     <string name="please_enter_ticket_code">Please enter your ticket code.</string>
-    <string name="please_select_contestant">Please select contestant first</string>
+    <string name="please_select_contestant">Please select two contestant!</string>
     <string name="voted">Voted</string>
     <string name="audience_voted">Audience Voted</string>
     <string name="are_you_sure_vote">Are you sure you want to vote for</string>
     <string name="no_live_description">Voting opens at the end of the show where you will have 5 minutes to select your favourite performers. For more information on the competition, visit our website.</string>
     <string name="no_live_show">No show is live\nright now!</string>
     <string name="facebook_app_id">1320923438822736</string>
-    <string name="allowNotification">Please allow notification permission from settings to receive App Notification</string>
+        <string name="allowNotification">Please allow notification permission from settings to receive App Notification</string>
 </resources>

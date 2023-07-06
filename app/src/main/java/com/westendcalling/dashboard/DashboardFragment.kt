@@ -62,8 +62,6 @@ private val navArgs : DashboardFragmentArgs by navArgs()
         binding.bottomNavBar.setOnNavigationItemSelectedListener { menuItem ->
             when (menuItem.itemId) {
                 R.id.nav_home -> {
-                    // Handle first item selection
-                    // ...
                     navController.navigate(R.id.nav_home )
                     return@setOnNavigationItemSelectedListener true
                 }

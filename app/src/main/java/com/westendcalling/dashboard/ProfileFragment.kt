@@ -152,12 +152,16 @@ class ProfileFragment : Fragment() {
         var lastName = ""
         if (separated.size > 1 ){
             val lastNameUser = separated.drop(1)
-            lastName = lastNameUser.toString().replace("[","",).replace("]","").replace(",","")
+            lastName = lastNameUser.last()
 
         }
         binding.etFirstName.setText(firstName)
         binding.etLastName.setText(lastName)
-        binding.tvName.text = pref.user.name
+        binding.tvName.text = buildString {
+            append(firstName)
+            append(" ")
+            append(lastName)
+        }
 
         binding.etEmail.setText(pref.user.email)
         binding.tvRemainingVote.text = buildString {
@@ -248,7 +252,6 @@ class ProfileFragment : Fragment() {
     private fun setEnableStatus(status: Boolean) {
         binding.etFirstName.isEnabled = status
         binding.etLastName.isEnabled = status
-        binding.tvChangePassword.isEnabled = status
         binding.btSave.show(status)
         binding.ivCamera.show(status)
     }

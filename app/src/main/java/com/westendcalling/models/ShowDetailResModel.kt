@@ -16,6 +16,8 @@ data class Show(
     @SerializedName("judges") val judges: List<Judges>,
     @SerializedName("contestants") val contestants: List<Contestants>,
     @SerializedName("status") val status: Int,
+    @SerializedName("notify_status") val notify_status: Int,
+
 )
 
 

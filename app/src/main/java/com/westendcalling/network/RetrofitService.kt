@@ -139,6 +139,12 @@ interface RetrofitService {
         @Header("Authorization") token: String,
     ): Deferred<Response<NotificationResModel>>
 
+ @GET("send-notification-toggle/{show_id}")
+    fun sendNotificationAsync(
+        @Header("Authorization") token: String,
+        @Path("show_id") show_id: String,
+    ): Deferred<Response<GlobalResModel>>
+
 
 
 

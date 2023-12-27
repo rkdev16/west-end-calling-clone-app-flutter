@@ -146,6 +146,10 @@ interface RetrofitService {
     ): Deferred<Response<GlobalResModel>>
 
 
+    @GET("delete-account")
+    fun deleteAccountAsync(
+        @Header("Authorization") token: String,
+    ): Deferred<Response<GlobalResModel>>
 
 
 }

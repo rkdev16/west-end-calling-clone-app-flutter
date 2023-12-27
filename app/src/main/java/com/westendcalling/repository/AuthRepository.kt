@@ -1,5 +1,6 @@
 package com.westendcalling.repository
 
+import com.westendcalling.activities.pref
 import com.westendcalling.models.CommonResModel
 import com.westendcalling.models.GlobalResModel
 import com.westendcalling.models.UserResModel
@@ -147,6 +148,19 @@ suspend fun changePassword(
             null
         }
     }
+
+
+ suspend fun deleteAccount(
+    ): CommonResModel<GlobalResModel>?{
+        return try {
+            safeApiCall(call = {apiService.deleteAccountAsync("Bearer ${pref.token}").await()},
+            )
+        }catch (e:Exception) {
+            null
+        }
+    }
+
+
 
 
 

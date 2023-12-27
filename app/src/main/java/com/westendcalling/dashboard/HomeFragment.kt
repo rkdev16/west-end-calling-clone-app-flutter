@@ -63,7 +63,6 @@ class HomeFragment : Fragment(),HomeShowAdapter.IShowInfo {
         savedInstanceState: Bundle?
     ): View {
         binding  = FragmentHomeBinding.inflate(inflater,container,false)
-        // Inflate the layout for this fragment
         return binding.root
     }
 

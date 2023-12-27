@@ -31,6 +31,7 @@ import com.westendcalling.R
 import com.westendcalling.activities.pref
 import com.westendcalling.databinding.FragmentProfileBinding
 import com.westendcalling.models.CommonResModel
+import com.westendcalling.models.GlobalResModel
 import com.westendcalling.models.UserData
 import com.westendcalling.models.UserResModel
 import com.westendcalling.viewmodels.AuthViewModel
@@ -95,7 +96,39 @@ class ProfileFragment : Fragment() {
             binding.progressBar.show(false)
             handleUserProfileData(it)
         }
+        authViewModel.getDeleteAccountObserver.observe(viewLifecycleOwner) {
+            binding.progressBar.show(false)
+            handleDeleteAccount(it)
+        }
     }
+
+    private fun handleDeleteAccount(it: CommonResModel<GlobalResModel>?) {
+        it?.response?.let { response ->
+            if (response.success) {
+                pref.isUserLogin =false
+                val direction = NavGraphDirections.actionGlobalLoginFragment()
+                mainNavController?.navigate(direction)
+            } else {
+                Global.showMessage(requireView(), response.message)
+            }
+
+        } ?: run {
+            showSimpleDialog(
+                title = R.string.alert,
+                message =   if (it?.statusCode == 401) "Unauthenticated" else it?.message?:"",
+                positiveText =  if (it?.statusCode == 401) R.string.login else R.string.dismiss,
+                isCancelable = false,
+                onResponse = {
+                    if (it?.statusCode == 401){
+                        pref.isUserLogin =false
+                        val direction = NavGraphDirections.actionGlobalLoginFragment()
+                        mainNavController?.navigate(direction)
+                    }
+                }
+            )
+        }
+    }
+
     private fun updateDeviceToken() {
         authViewModel.updateFcmToken("Bearer ${pref.token}", "")
     }
@@ -220,6 +253,29 @@ class ProfileFragment : Fragment() {
 
                 }
             )
+        }
+
+        binding.btDeleteAccount.setSafeOnClickListener {
+            showConfirmationDialog(
+                title = R.string.alert,
+                message =  "Are you sure you want to delete account",
+                positiveText = R.string.delete,
+                negativeText = R.string.cancel,
+                onResponse = {
+                    if(it){
+                        if (InternetConnectivity.isConnected(requireContext())) {
+                            binding.progressBar.show(true)
+                            authViewModel.deleteAccount()
+
+                        } else {
+                            showNoInternetDialog()
+                        }
+                    }
+
+                }
+            )
+
+
         }
     }
 

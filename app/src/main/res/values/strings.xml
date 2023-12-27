@@ -120,4 +120,7 @@
     <string name="no_live_show">No show is live\nright now!</string>
     <string name="facebook_app_id">1320923438822736</string>
         <string name="allowNotification">Please allow notification permission from settings to receive App Notification</string>
+    <string name="google_client_id">82053312497-8un8rlkc5b5spajit8bm3se5o17qs13r.apps.googleusercontent.com</string>
+    <string name="delete_account">Delete Account</string>
+    <string name="delete">Delete</string>
 </resources>

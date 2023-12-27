@@ -33,6 +33,7 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
     private val liveDataProfile = SingleLiveEvent<CommonResModel<UserResModel>>()
     private val liveDataChangePassword = SingleLiveEvent<CommonResModel<GlobalResModel>>()
     private val liveDataUpdateDeviceToken = SingleLiveEvent<CommonResModel<GlobalResModel>>()
+    private val liveDataDeleteAccount = SingleLiveEvent<CommonResModel<GlobalResModel>>()
 
 
     val getRegisterUserObserver get() = liveDataRegisterUser
@@ -41,6 +42,7 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
     val getUserProfileObserver get() = liveDataProfile
     val getChangePasswordObserver get() = liveDataChangePassword
     val getUpdateDeviceTokenObserver get() = liveDataUpdateDeviceToken
+    val getDeleteAccountObserver get() = liveDataDeleteAccount
 
 
 
@@ -186,6 +188,23 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
                val result = authRepo.updateFcmToken(token, fcmToken)
                 result?.let {
                     liveDataUpdateDeviceToken.postValue(it)
+                }
+
+
+            }
+
+        }
+
+    }
+
+
+ fun deleteAccount() {
+
+        if (InternetConnectivity.isConnected(mContext)) {
+            scope.launch {
+               val result = authRepo.deleteAccount()
+                result?.let {
+                    liveDataDeleteAccount.postValue(it)
                 }
 
 

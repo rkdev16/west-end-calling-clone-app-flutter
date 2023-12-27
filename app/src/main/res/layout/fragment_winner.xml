@@ -43,6 +43,7 @@
         android:id="@+id/scrool_view"
         android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         android:paddingBottom="16dp"
         android:clipToPadding="false"
@@ -60,7 +61,7 @@
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center"
                 android:includeFontPadding="false"
-                android:text="Manchester Heat 1"
+                tools:text="Manchester Heat 1"
                 android:textColor="@color/white"
                 android:textSize="16sp"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -74,7 +75,7 @@
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center"
                 android:includeFontPadding="false"
-                android:text="23 June 2023"
+                tools:text="23 June 2023"
                 android:textColor="@color/white"
                 android:textSize="12sp"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -95,7 +96,9 @@
                 android:textSize="22sp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tv_runnerup_1_name" />
+                app:layout_constraintTop_toBottomOf="@+id/rv_runner_up" />
+
+
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rv_judges"
@@ -201,12 +204,24 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/tv_winner" />
 
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_runner_up"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="22dp"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_winner_name"
+                tools:itemCount="3"
+                tools:listitem="@layout/adapter_runner_up" />
 
-            <de.hdodenhof.circleimageview.CircleImageView
+         <!--   <de.hdodenhof.circleimageview.CircleImageView
                 android:id="@+id/iv_runner_up_1"
                 android:layout_width="80dp"
                 android:layout_height="80dp"
-                android:layout_marginTop="22dp"
+                android:layout_marginTop="182dp"
                 android:foreground="@drawable/bg_circle_gold"
                 android:src="@drawable/img_user_placeholder"
                 android:layout_marginStart="22dp"
@@ -215,9 +230,6 @@
                 app:layout_constraintHorizontal_chainStyle="spread"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/tv_winner_name" />
-
-
-
             <ImageView
                 android:id="@+id/iv_two"
                 android:layout_width="wrap_content"
@@ -229,9 +241,6 @@
                 app:layout_constraintStart_toStartOf="@+id/iv_runner_up_1"
                 app:layout_constraintTop_toBottomOf="@+id/iv_runner_up_1"
                 tools:ignore="contentDescription" />
-
-
-
             <TextView
                 android:id="@+id/tv_runnerup_1"
                 android:layout_width="wrap_content"
@@ -247,7 +256,6 @@
                 app:layout_constraintEnd_toEndOf="@+id/iv_runner_up_1"
                 app:layout_constraintStart_toStartOf="@+id/iv_runner_up_1"
                 app:layout_constraintTop_toBottomOf="@+id/iv_runner_up_1" />
-
             <TextView
                 android:id="@+id/tv_runnerup_1_name"
                 android:layout_width="0dp"
@@ -261,8 +269,6 @@
                 app:layout_constraintEnd_toEndOf="@+id/tv_runnerup_1"
                 app:layout_constraintStart_toStartOf="@+id/tv_runnerup_1"
                 app:layout_constraintTop_toBottomOf="@+id/tv_runnerup_1" />
-
-
             <de.hdodenhof.circleimageview.CircleImageView
                 android:id="@+id/iv_runner_up_2"
                 android:layout_width="80dp"
@@ -276,10 +282,6 @@
                 app:layout_constraintHorizontal_bias="0.5"
                 app:layout_constraintStart_toEndOf="@+id/iv_runner_up_1"
                 app:layout_constraintTop_toTopOf="@+id/iv_runner_up_1" />
-
-
-
-
             <ImageView
                 android:id="@+id/iv_three"
                 android:layout_width="wrap_content"
@@ -291,9 +293,6 @@
                 app:layout_constraintStart_toStartOf="@+id/iv_runner_up_2"
                 app:layout_constraintTop_toBottomOf="@+id/iv_runner_up_2"
                 tools:ignore="contentDescription" />
-
-
-
             <TextView
                 android:id="@+id/tv_runnerup_2"
                 android:layout_width="wrap_content"
@@ -309,7 +308,6 @@
                 app:layout_constraintEnd_toEndOf="@+id/iv_runner_up_2"
                 app:layout_constraintStart_toStartOf="@+id/iv_runner_up_2"
                 app:layout_constraintTop_toBottomOf="@+id/iv_runner_up_2" />
-
             <TextView
                 android:id="@+id/tv_runnerup_2_name"
                 android:layout_width="0dp"
@@ -323,8 +321,6 @@
                 app:layout_constraintEnd_toEndOf="@+id/tv_runnerup_2"
                 app:layout_constraintStart_toStartOf="@+id/tv_runnerup_2"
                 app:layout_constraintTop_toBottomOf="@+id/tv_runnerup_2" />
-
-
             <de.hdodenhof.circleimageview.CircleImageView
                 android:id="@+id/iv_runner_up_3"
                 android:layout_width="80dp"
@@ -337,8 +333,6 @@
                 app:layout_constraintHorizontal_bias="0.5"
                 app:layout_constraintStart_toEndOf="@+id/iv_runner_up_2"
                 app:layout_constraintTop_toTopOf="@+id/iv_runner_up_2" />
-
-
             <ImageView
                 android:id="@+id/iv_second"
                 android:layout_width="wrap_content"
@@ -349,19 +343,6 @@
                 app:layout_constraintStart_toStartOf="@+id/iv_runner_up_3"
                 app:layout_constraintTop_toBottomOf="@+id/iv_runner_up_3"
                 tools:ignore="contentDescription" />
-
-
-
-            <!--   <ImageView
-                   android:id="@+id/iv_second"
-                   android:layout_width="wrap_content"
-                   android:layout_height="wrap_content"
-                   android:layout_marginBottom="4dp"
-                   android:src="@drawable/ic_first_winner"
-                   app:layout_constraintBottom_toBottomOf="@+id/iv_runner_up_3"
-                   app:layout_constraintEnd_toEndOf="@+id/iv_runner_up_3"
-                   tools:ignore="contentDescription" />-->
-
             <TextView
                 android:id="@+id/tv_runnerup_3"
                 android:layout_width="wrap_content"
@@ -377,7 +358,6 @@
                 app:layout_constraintEnd_toEndOf="@+id/iv_runner_up_3"
                 app:layout_constraintStart_toStartOf="@+id/iv_runner_up_3"
                 app:layout_constraintTop_toBottomOf="@+id/iv_runner_up_3" />
-
             <TextView
                 android:id="@+id/tv_runnerup_3_name"
                 android:layout_width="0dp"
@@ -390,7 +370,7 @@
                 android:textSize="15sp"
                 app:layout_constraintEnd_toEndOf="@+id/tv_runnerup_3"
                 app:layout_constraintStart_toStartOf="@+id/tv_runnerup_3"
-                app:layout_constraintTop_toBottomOf="@+id/tv_runnerup_3" />
+                app:layout_constraintTop_toBottomOf="@+id/tv_runnerup_3" />-->
 
 
             <ImageView

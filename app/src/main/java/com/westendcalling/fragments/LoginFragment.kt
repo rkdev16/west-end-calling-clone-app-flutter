@@ -2,6 +2,7 @@ package com.westendcalling.fragments
 
 import android.app.Activity
 import android.content.Intent
+import android.content.IntentSender
 import android.os.Bundle
 import android.util.Log
 import android.util.Patterns
@@ -28,6 +29,9 @@ import com.facebook.GraphRequest
 import com.facebook.login.LoginBehavior
 import com.facebook.login.LoginManager
 import com.facebook.login.LoginResult
+import com.google.android.gms.auth.api.identity.GetSignInIntentRequest
+import com.google.android.gms.auth.api.identity.Identity
+import com.google.android.gms.auth.api.identity.SignInCredential
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
 import com.google.android.gms.auth.api.signin.GoogleSignInClient
@@ -49,7 +53,6 @@ class LoginFragment : Fragment() {
     private lateinit var binding: FragmentLoginBinding
     private val authViewModel: AuthViewModel by viewModels()
     private var mGoogleSignInClient: GoogleSignInClient? = null
-    private var mGoogleSignInAccount: GoogleSignInAccount? = null
     private var mCallbackManager: CallbackManager? = null
 
 
@@ -134,11 +137,13 @@ class LoginFragment : Fragment() {
         }
 
         binding.ivGoogle.setSafeOnClickListener {
-            signInGoogle()
+               signInGoogle()
+
+
         }
 
         binding.ivFacebook.setSafeOnClickListener {
-                signInFacebook()
+            signInFacebook()
         }
     }
 
@@ -287,10 +292,10 @@ class LoginFragment : Fragment() {
 
 
     private fun googleSignIn(task: Task<GoogleSignInAccount>) {
-        if (InternetConnectivity.isConnected(requireContext())){
+        if (InternetConnectivity.isConnected(requireContext())) {
             try {
                 val account = task.getResult(ApiException::class.java)
-               binding.progressBar.show(true)
+                binding.progressBar.show(true)
                 authViewModel.socialLoginUser(
                     account.displayName ?: "",
                     account.email ?: "",
@@ -306,4 +311,7 @@ class LoginFragment : Fragment() {
             showNoInternetDialog()
         }
     }
+
+
+
 }

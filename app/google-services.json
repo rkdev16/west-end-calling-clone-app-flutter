@@ -37,6 +37,13 @@
             {
               "client_id": "82053312497-8un8rlkc5b5spajit8bm3se5o17qs13r.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "82053312497-qof1cuii69vq2fcnvq9elqd015m67fr9.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.appdeft.WestendCalling"
+              }
             }
           ]
         }

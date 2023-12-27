@@ -167,10 +167,10 @@ private val navArgs : VerifyOtpFragmentArgs by navArgs()
                 Global.showMessage(requireView(),getString(R.string.please_enter_otp))
                 return@setSafeOnClickListener
             }
-            val direction = VerifyOtpFragmentDirections.actionVerifyOtpFragmentToCreatePasswordFragment(navArgs.email)
-            findNavController().navigate(direction)
+           /* val direction = VerifyOtpFragmentDirections.actionVerifyOtpFragmentToCreatePasswordFragment(navArgs.email)
+            findNavController().navigate(direction)*/
 
-          /*  if (inputOtp == navArgs.serverOtp || inputOtp == resendOtp){
+            if (inputOtp == navArgs.serverOtp || inputOtp == resendOtp){
                 timer?.cancel()
                 val direction = VerifyOtpFragmentDirections.actionVerifyOtpFragmentToCreatePasswordFragment(navArgs.email)
                     findNavController().navigate(direction)
@@ -178,7 +178,7 @@ private val navArgs : VerifyOtpFragmentArgs by navArgs()
             }else{
                 Global.showMessage(requireView(),getString(R.string.please_enter_correct_otp))
             }
-*/
+
         }
         binding.tvResend.setOnClickListener {
             if (InternetConnectivity.isConnected(requireContext())) {

@@ -79,6 +79,7 @@ class ResultFragment : Fragment() ,ResultAdapter.IResult {
     private fun handleTodayShowsResponse(it: CommonResModel<ResultResModel>?) {
         it?.response?.let { response ->
             if (response.success) {
+                binding.scrollView.show(true)
                 if (response.shows.todayShows.isEmpty()) {
                     binding.ivNoData.show(true)
                    binding.rvTodayResult.show(false)

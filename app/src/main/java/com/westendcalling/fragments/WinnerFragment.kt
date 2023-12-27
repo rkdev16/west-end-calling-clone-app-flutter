@@ -30,6 +30,7 @@ import com.westendcalling.BuildConfig
 import com.westendcalling.NavGraphDirections
 import com.westendcalling.R
 import com.westendcalling.activities.pref
+import com.westendcalling.adapters.RunnerUpAdapter
 import com.westendcalling.adapters.WinnerScreenJudgesAdapter
 import com.westendcalling.databinding.FragmentWinnerBinding
 import com.westendcalling.models.CommonResModel
@@ -44,12 +45,14 @@ class WinnerFragment : Fragment() {
     private val showsViewModel: ShowsViewModel by viewModels()
     private val navArgs : WinnerFragmentArgs by  navArgs()
     private var mWinnerScreenJudgesAdapter: WinnerScreenJudgesAdapter? = null
+    private var mRunnerUpAdapter: RunnerUpAdapter? = null
     private var initialX = 0f
     private var initialY = 0f
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         mWinnerScreenJudgesAdapter = WinnerScreenJudgesAdapter()
+        mRunnerUpAdapter = RunnerUpAdapter(requireContext())
     }
 
     override fun onCreateView(
@@ -81,18 +84,20 @@ class WinnerFragment : Fragment() {
         it?.response?.let { response ->
 
         if (response.success){
-
-
+               binding.scroolView.show(true)
+               binding.tvTitle.text = response.winnerData.showData.name
+               binding.tvDate.text = Global.formatDate(response.winnerData.showData.date?:"")
              mWinnerScreenJudgesAdapter?.submitList(response.winnerData.judges)
+             mRunnerUpAdapter?.submitList(response.winnerData.winners.drop(1))
             binding.circleImageView2.loadFromUrl(response.winnerData.winners[0].image?:"")
             binding.tvWinnerName.text = response.winnerData.winners[0].name
-            binding.ivRunnerUp1.loadFromUrl(response.winnerData.winners[1].image?:"")
+          /*  binding.ivRunnerUp1.loadFromUrl(response.winnerData.winners[1].image?:"")
             binding.tvRunnerup1Name.text = response.winnerData.winners[1].name
             binding.ivRunnerUp2.loadFromUrl(response.winnerData.winners[2].image?:"")
             binding.tvRunnerup2Name.text = response.winnerData.winners[2].name
             binding.ivRunnerUp3.loadFromUrl(response.winnerData.winners[3].image?:"")
             binding.tvRunnerup3Name.text = response.winnerData.winners[3].name
-
+*/
 
 
 
@@ -124,6 +129,7 @@ class WinnerFragment : Fragment() {
 
     private fun setupAdapter() {
         binding.rvJudges.adapter = mWinnerScreenJudgesAdapter
+        binding.rvRunnerUp.adapter = mRunnerUpAdapter
     }
 
     @SuppressLint("ClickableViewAccessibility")

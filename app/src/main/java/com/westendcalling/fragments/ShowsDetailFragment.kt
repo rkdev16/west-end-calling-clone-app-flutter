@@ -104,6 +104,8 @@ class ShowsDetailFragment : Fragment() {
     private fun setupObserver() {
         showsViewModel.getShowsDetailObserver.observe(viewLifecycleOwner){
             binding.progressBar.show(false)
+            binding.scrollView.show(true)
+            binding.btVoteHere.show(true)
             handleShowDetailDataResponse(it)
         }
         showsViewModel.getSendNotificationObserver.observe(viewLifecycleOwner){

@@ -7,6 +7,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.os.Build
 import android.util.Log
@@ -86,12 +87,15 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
 
     private fun showNotification(context : Context, title: String?, body: String?, notificationData : String?,notificationType: String?) {
+
+        val bitmap = BitmapFactory.decodeResource(resources,R.mipmap.ic_launcher)
         val builder = NotificationCompat.Builder(this, CHANNEL_ID)
             .setContentTitle(title)
             .setContentText(body)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setWhen(System.currentTimeMillis())
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_westend_logo)
+            .setLargeIcon(bitmap)
         builder.setAutoCancel(true)
 
 
@@ -105,7 +109,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
         var contentIntent: PendingIntent? = null
         contentIntent = PendingIntent.getActivity(
-                this, 0, notificationIntent,
+                this, getNotificationId(), notificationIntent,
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_ONE_SHOT
         )
         builder.setContentIntent(contentIntent)
@@ -113,12 +117,15 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
 
             with(NotificationManagerCompat.from(this)) {
-                notify(NOTIFICATION_ID , builder.build())
+                notify(getNotificationId() , builder.build())
 
             }
 
 
 
     }
-
+    private fun getNotificationId(): Int {
+        val rnd = Random()
+        return 100 + rnd.nextInt(9000)
+    }
 }

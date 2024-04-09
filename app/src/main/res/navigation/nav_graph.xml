@@ -9,18 +9,7 @@
         android:id="@+id/splashFragment"
         android:name="com.westendcalling.fragments.SplashFragment"
         android:label="fragment_splash"
-        tools:layout="@layout/fragment_splash" >
-        <action
-            android:id="@+id/action_splashFragment_to_welcomeScreenFragment"
-            app:destination="@id/welcomeScreenFragment"
-            app:enterAnim="@anim/slide_in_right"
-            app:exitAnim="@anim/slide_out_left"
-            app:popEnterAnim="@anim/slide_in_left"
-            app:popExitAnim="@anim/slide_out_right"
-            app:popUpTo="@id/nav_graph"
-            app:popUpToInclusive="true"
-            app:launchSingleTop="true"/>
-    </fragment>
+        tools:layout="@layout/fragment_splash" />
     <fragment
         android:id="@+id/welcomeScreenFragment"
         android:name="com.westendcalling.welcomescreens.WelcomeScreenFragment"
@@ -226,4 +215,14 @@
         app:exitAnim="@anim/slide_out_left"
         app:popEnterAnim="@anim/slide_in_left"
         app:popExitAnim="@anim/slide_out_right"/>
+
+    <action android:id="@+id/action_global_welcomeScreenFragment"
+        app:destination="@id/welcomeScreenFragment"
+        app:enterAnim="@anim/slide_in_right"
+        app:exitAnim="@anim/slide_out_left"
+        app:popEnterAnim="@anim/slide_in_left"
+        app:popExitAnim="@anim/slide_out_right"
+        app:popUpTo="@id/nav_graph"
+        app:popUpToInclusive="true"
+        app:launchSingleTop="true"/>
 </navigation>

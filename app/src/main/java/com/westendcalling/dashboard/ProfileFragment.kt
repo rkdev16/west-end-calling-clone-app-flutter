@@ -240,7 +240,7 @@ class ProfileFragment : Fragment() {
         binding.btSignOut.setSafeOnClickListener {
             showConfirmationDialog(
                 title = R.string.alert,
-                message =  "Are you sure you want to logout",
+                message =  "Are you sure you want to logout?",
                 positiveText = R.string.logout,
                 negativeText = R.string.cancel,
                 onResponse = {
@@ -258,7 +258,7 @@ class ProfileFragment : Fragment() {
         binding.btDeleteAccount.setSafeOnClickListener {
             showConfirmationDialog(
                 title = R.string.alert,
-                message =  "Are you sure you want to delete account",
+                message =  "Are you sure you want to delete account?",
                 positiveText = R.string.delete,
                 negativeText = R.string.cancel,
                 onResponse = {

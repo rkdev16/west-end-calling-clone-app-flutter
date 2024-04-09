@@ -114,20 +114,20 @@ class MainActivity : AppCompatActivity() {
     }
 
 
-    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-    fun getNotificationPermission() {
-        try {
-            ActivityCompat.requestPermissions(
-                this, arrayOf(android.Manifest.permission.POST_NOTIFICATIONS),
-                PERMISSION_REQUEST_CODE
-            )
+        @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+        fun getNotificationPermission() {
+            try {
+                ActivityCompat.requestPermissions(
+                    this, arrayOf(android.Manifest.permission.POST_NOTIFICATIONS),
+                    PERMISSION_REQUEST_CODE
+                )
 
 
-        } catch (e: java.lang.Exception) {
-         Timber.d("Exception ${e.localizedMessage}")
+            } catch (e: java.lang.Exception) {
+             Timber.d("Exception ${e.localizedMessage}")
+            }
+
         }
-
-    }
 
 
     private fun getFcmToken() {

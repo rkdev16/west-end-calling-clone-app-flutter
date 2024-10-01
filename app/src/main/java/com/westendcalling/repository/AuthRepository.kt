@@ -9,24 +9,23 @@ import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.toRequestBody
 
-class AuthRepository(val apiService : RetrofitService) : BaseRepository() {
-
+class AuthRepository(private val apiService: RetrofitService) : BaseRepository() {
 
     suspend fun registerUser(
-        firstName : String,
-        lastName : String,
-        email : String,
-        password :String
-    ) : CommonResModel<UserResModel>?{
-      return try{
-          safeApiCall(
-     call = {
-         apiService.registerUserAsync(firstName,lastName,email, password).await()
-     }
-          )
-      }catch (e :Exception){
-     null
-      }
+        firstName: String,
+        lastName: String,
+        email: String,
+        password: String
+    ): CommonResModel<UserResModel>? {
+        return try {
+            safeApiCall(
+                call = {
+                    apiService.registerUserAsync(firstName, lastName, email, password).await()
+                }
+            )
+        } catch (e: Exception) {
+            null
+        }
     }
 
 
@@ -42,15 +41,29 @@ class AuthRepository(val apiService : RetrofitService) : BaseRepository() {
             null
         }
     }
-  suspend fun socialLogin(
+
+    suspend fun deviceLogin(deviceId: String): CommonResModel<UserResModel>? {
+        return try {
+            safeApiCall(
+                call = { apiService.deviceLoginAsync(deviceId).await() },
+            )
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+
+    suspend fun socialLogin(
         name: String,
         email: String,
         socialId: String,
-        socialProvider : String,
+        socialProvider: String,
     ): CommonResModel<UserResModel>? {
         return try {
             safeApiCall(
-                call = { apiService.socialLoginAsync(name,email,socialId,socialProvider).await() },
+                call = {
+                    apiService.socialLoginAsync(name, email, socialId, socialProvider).await()
+                },
             )
         } catch (e: Exception) {
             null
@@ -59,7 +72,6 @@ class AuthRepository(val apiService : RetrofitService) : BaseRepository() {
 
     suspend fun forgotPassword(
         email: String,
-
         ): CommonResModel<GlobalResModel>? {
         return try {
             safeApiCall(
@@ -84,9 +96,9 @@ class AuthRepository(val apiService : RetrofitService) : BaseRepository() {
             null
         }
     }
+
     suspend fun userProfile(
       token : String
-
         ): CommonResModel<UserResModel>? {
         return try {
             safeApiCall(

@@ -125,20 +125,19 @@ class ResultFragment : Fragment() ,ResultAdapter.IResult {
         }
 
         private fun setUserData() {
-            binding.ivUser.loadProfileFromUrl(pref.user.profile ?: "")
-            val separated: List<String> = pref.user.name?.split(" ") ?: arrayListOf()
-            val firstName = separated[0]
-            var lastName = ""
-            if (separated.size > 1 ){
-                val lastNameUser = separated.drop(1)
-                lastName = lastNameUser.last()
-
-            }
-            binding.tvName.text = buildString {
-                append(firstName)
-                append(" ")
-                append(lastName)
-            }
+//            binding.ivUser.loadProfileFromUrl(pref.user.profile ?: "")
+//            val separated: List<String> = pref.user.name?.split(" ") ?: arrayListOf()
+//            val firstName = separated[0]
+//            var lastName = ""
+//            if (separated.size > 1 ){
+//                val lastNameUser = separated.drop(1)
+//                lastName = lastNameUser.last()
+//            }
+//            binding.tvName.text = buildString {
+//                append(firstName)
+//                append(" ")
+//                append(lastName)
+//            }
             binding.tvRemainingVote.text = buildString {
                 append(getString(R.string.vote_remaining))
                 append(" ")
@@ -152,13 +151,10 @@ class ResultFragment : Fragment() ,ResultAdapter.IResult {
         }
 
         private fun setupClickListener() {
-
-
-            binding.ivUser.setSafeOnClickListener{
-                val direction = NavBottomGraphDirections.actionGlobalNavProfile()
-                findNavController().navigate(direction)
-            }
-
+//            binding.ivUser.setSafeOnClickListener{
+//                val direction = NavBottomGraphDirections.actionGlobalNavProfile()
+//                findNavController().navigate(direction)
+//            }
             binding.ivNotification.setSafeOnClickListener {
                 val direction = NavGraphDirections.actionGlobalNotificationFragment()
                 mainNavController?.navigate(direction)

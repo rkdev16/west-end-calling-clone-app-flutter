@@ -148,7 +148,6 @@ class LoginFragment : Fragment() {
     }
 
     private fun signInFacebook() {
-
         val loginManager: LoginManager = LoginManager.getInstance()
         // disconnectFromFacebook()
         loginManager.setLoginBehavior(LoginBehavior.WEB_ONLY)

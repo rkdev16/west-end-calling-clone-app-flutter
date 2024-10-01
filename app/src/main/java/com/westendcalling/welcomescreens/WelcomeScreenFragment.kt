@@ -52,14 +52,6 @@ class WelcomeScreenFragment : Fragment() {
             )
     }
 
-
-
-
-      override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-
-    }
-
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -118,11 +110,13 @@ class WelcomeScreenFragment : Fragment() {
     }
 
     private fun setupClickListener() {
-
         binding.tvSkip.setSafeOnClickListener {
             pref.isFirstVisit = false
-            val directions = NavGraphDirections.actionGlobalLoginFragment()
-            findNavController().navigate(directions)
+            val direction = NavGraphDirections.actionGlobalDashboardFragment("1")
+            findNavController().navigate(direction)
+            pref.isUserLogin = true
+//            val directions = NavGraphDirections.actionGlobalLoginFragment()
+//            findNavController().navigate(directions)
         }
         binding.btNext.setSafeOnClickListener {
             var currentPage = binding.viewPagerWelcomeScreen.currentItem
@@ -135,8 +129,12 @@ class WelcomeScreenFragment : Fragment() {
                 }
                 3 ->{
                     pref.isFirstVisit = false
-                  val direction  = NavGraphDirections.actionGlobalLoginFragment()
+                    pref.isUserLogin = true
+                    val direction = NavGraphDirections.actionGlobalDashboardFragment("1")
                     findNavController().navigate(direction)
+
+//                  val direction  = NavGraphDirections.actionGlobalLoginFragment()
+//                    findNavController().navigate(direction)
                 }
                 else ->{
                     binding.viewPagerWelcomeScreen.setCurrentItem(++currentPage, true)

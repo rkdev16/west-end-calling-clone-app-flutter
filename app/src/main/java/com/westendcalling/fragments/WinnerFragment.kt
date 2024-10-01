@@ -5,17 +5,12 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Bundle
-import android.view.GestureDetector
-import android.view.GestureDetector.SimpleOnGestureListener
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
-import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
-import androidx.core.view.GestureDetectorCompat
+import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
@@ -34,7 +29,6 @@ import com.westendcalling.adapters.RunnerUpAdapter
 import com.westendcalling.adapters.WinnerScreenJudgesAdapter
 import com.westendcalling.databinding.FragmentWinnerBinding
 import com.westendcalling.models.CommonResModel
-import com.westendcalling.models.GlobalResModel
 import com.westendcalling.models.WinnerScreenResModel
 import com.westendcalling.viewmodels.ShowsViewModel
 import java.io.File
@@ -50,7 +44,6 @@ class WinnerFragment : Fragment() {
     private var initialY = 0f
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
         mWinnerScreenJudgesAdapter = WinnerScreenJudgesAdapter()
         mRunnerUpAdapter = RunnerUpAdapter(requireContext())
     }
@@ -82,11 +75,10 @@ class WinnerFragment : Fragment() {
 
     private fun handleResultData(it: CommonResModel<WinnerScreenResModel>?) {
         it?.response?.let { response ->
-
         if (response.success){
                binding.scroolView.show(true)
                binding.tvTitle.text = response.winnerData.showData.name
-               binding.tvDate.text = Global.formatDate(response.winnerData.showData.date?:"")
+               binding.tvDate.text = Global.formatDateWinner(response.winnerData.showData.date?:"")
              mWinnerScreenJudgesAdapter?.submitList(response.winnerData.judges)
              mRunnerUpAdapter?.submitList(response.winnerData.winners.drop(1))
             binding.circleImageView2.loadFromUrl(response.winnerData.winners[0].image?:"")

@@ -13,7 +13,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <ImageView
+        <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/circleImageView"
             android:layout_width="80dp"
             android:layout_height="80dp"
@@ -45,7 +45,7 @@
             android:layout_height="45dp"
             android:layout_marginBottom="24dp"
             android:fontFamily="@font/poppins_semi_bold"
-            android:text="@string/okk"
+            android:text="@string/ok"
             android:layout_marginTop="22dp"
             android:background="@drawable/button_gradient"
             app:shapeAppearance="@drawable/button_gradient"

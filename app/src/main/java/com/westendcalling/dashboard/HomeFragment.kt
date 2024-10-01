@@ -3,14 +3,13 @@ package com.westendcalling.dashboard
 import android.app.AlertDialog
 import android.os.Build
 import android.os.Bundle
-import android.util.Log
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
+import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.NavController
 import androidx.navigation.findNavController
@@ -19,11 +18,9 @@ import com.accountable.preference.PrefKeys
 import com.accountable.utils.Global
 import com.chirp.utils.InternetConnectivity
 import com.chirp.utils.extentions.hideKeyboard
-import com.chirp.utils.extentions.loadFromUrl
 import com.chirp.utils.extentions.loadProfileFromUrl
 import com.chirp.utils.extentions.setSafeOnClickListener
 import com.chirp.utils.extentions.show
-import com.chirp.utils.extentions.showConfirmationDialog
 import com.chirp.utils.extentions.showNoInternetDialog
 import com.chirp.utils.extentions.showSimpleDialog
 import com.westendcalling.NavBottomGraphDirections
@@ -33,15 +30,10 @@ import com.westendcalling.activities.pref
 import com.westendcalling.adapters.HomeShowAdapter
 import com.westendcalling.databinding.FragmentHomeBinding
 import com.westendcalling.models.CommonResModel
-import com.westendcalling.models.GlobalResModel
 import com.westendcalling.models.ShowsResModel
 import com.westendcalling.models.UserResModel
 import com.westendcalling.viewmodels.AuthViewModel
 import com.westendcalling.viewmodels.ShowsViewModel
-import java.text.SimpleDateFormat
-import java.time.LocalTime
-import java.time.format.DateTimeFormatter
-import java.util.Calendar
 
 
 class HomeFragment : Fragment(),HomeShowAdapter.IShowInfo {
@@ -86,20 +78,21 @@ class HomeFragment : Fragment(),HomeShowAdapter.IShowInfo {
     }
 
     private fun setUserData() {
-        binding.ivUser.loadProfileFromUrl(pref.user.profile?:"")
-        val separated: List<String> = pref.user.name?.split(" ") ?: arrayListOf()
-        val firstName = separated[0]
-        var lastName = ""
-        if (separated.size > 1 ){
-            val lastNameUser = separated.drop(1)
-            lastName = lastNameUser.last()
+//        binding.ivUser.loadProfileFromUrl(pref.user.profile?:"")
+//        val separated: List<String> = pref.user.name?.split(" ") ?: arrayListOf()
+//        val firstName = separated[0]
+//        var lastName = ""
+//        if (separated.size > 1 ){
+//            val lastNameUser = separated.drop(1)
+//            lastName = lastNameUser.last()
+//
+//        }
+//        binding.tvName.text = buildString {
+//            append(firstName)
+//            append(" ")
+//            append(lastName)
+//        }
 
-        }
-        binding.tvName.text = buildString {
-            append(firstName)
-            append(" ")
-            append(lastName)
-        }
         binding.tvRemainingVote.text = buildString {
             append(getString(R.string.vote_remaining))
             append(" ")
@@ -197,43 +190,37 @@ class HomeFragment : Fragment(),HomeShowAdapter.IShowInfo {
     }
 
     private fun setupClickListener() {
-
-        binding.ivUser.setSafeOnClickListener{
-            val direction = NavBottomGraphDirections.actionGlobalNavProfile()
-            findNavController().navigate(direction)
-        }
-
+//        binding.ivUser.setSafeOnClickListener{
+//            val direction = NavBottomGraphDirections.actionGlobalNavProfile()
+//            findNavController().navigate(direction)
+//        }
 
 
         binding.ivNotification.setSafeOnClickListener {
             val direction = NavGraphDirections.actionGlobalNotificationFragment()
             mainNavController?.navigate(direction)
         }
-   binding.btApply.setSafeOnClickListener {
-          hideKeyboard(requireActivity().window,requireView())
-       val ticketCode  = binding.etTicketCode.text.toString().trim()
+        binding.btApply.setSafeOnClickListener {
+            hideKeyboard(requireActivity().window, requireView())
+            val ticketCode = binding.etTicketCode.text.toString().trim()
 
-       if (ticketCode.isEmpty()){
-           Global.showMessage(requireView(),getString(R.string.please_enter_ticket_code))
-           return@setSafeOnClickListener
-       }
+            if (ticketCode.isEmpty()) {
+                Global.showMessage(requireView(), getString(R.string.please_enter_ticket_code))
+                return@setSafeOnClickListener
+            }
 
 
-        if (InternetConnectivity.isConnected(requireContext())){
-            binding.progressBar.show(true)
-            showsViewModel.applyTicket("Bearer ${pref.token}",ticketCode)
+            if (InternetConnectivity.isConnected(requireContext())) {
+                binding.progressBar.show(true)
+                showsViewModel.applyTicket("Bearer ${pref.token}", ticketCode)
          }else{
             showNoInternetDialog()
          }
-
-
-
    }
     }
 
     override fun onShowInfo(position: Int,id : Int?) {
         id?.let {
-
             val direction = NavBottomGraphDirections.actionGlobalShowsDetailFragment2(it.toString())
             findNavController().navigate(direction)
           /*  val direction = NavGraphDirections.actionGlobalShowsDetailFragment(it.toString())

@@ -11,7 +11,6 @@
         android:id="@+id/mcv_view"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:backgroundTint="@color/color_F9"
         app:layout_constraintEnd_toEndOf="parent"
         app:cardElevation="0dp"
         app:layout_constraintStart_toStartOf="parent"

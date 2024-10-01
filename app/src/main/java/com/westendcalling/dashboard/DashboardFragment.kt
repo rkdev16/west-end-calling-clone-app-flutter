@@ -74,10 +74,11 @@ private val navArgs : DashboardFragmentArgs by navArgs()
                     navController.navigate(R.id.nav_result )
                     return@setOnNavigationItemSelectedListener true
                 }
-                R.id.nav_profile ->{
-                    navController.navigate(R.id.nav_profile )
-                    return@setOnNavigationItemSelectedListener true
-                }
+
+//                R.id.nav_profile ->{
+//                    navController.navigate(R.id.nav_profile )
+//                    return@setOnNavigationItemSelectedListener true
+//                }
 
                 // Handle other menu items if needed
                 else -> return@setOnNavigationItemSelectedListener false

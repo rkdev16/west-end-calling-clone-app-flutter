@@ -1,6 +1,5 @@
 <resources>
     <string name="app_name">WestEnd Calling</string>
-    <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="skip">Skip</string>
     <string name="previous">Previous</string>
@@ -88,7 +87,6 @@
     <string name="winner">Winner</string>
     <string name="runner_up">Runner up</string>
     <string name="vote_added">Votes Added</string>
-    <string name="okk">Ok</string>
     <string name="contestant">Contestants</string>
     <string name="thanks_for_watching">Thanks For Watching!</string>
     <string name="vote_here">Vote Here</string>
@@ -124,4 +122,5 @@
     <string name="google_client_id">82053312497-8un8rlkc5b5spajit8bm3se5o17qs13r.apps.googleusercontent.com</string>
     <string name="delete_account">Delete Account</string>
     <string name="delete">Delete</string>
+    <string name="show_information">Show Information</string>
 </resources>

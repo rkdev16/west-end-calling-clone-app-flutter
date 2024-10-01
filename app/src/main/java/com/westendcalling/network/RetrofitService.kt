@@ -28,6 +28,13 @@ interface RetrofitService {
     ): Deferred<Response<UserResModel>>
 
     @FormUrlEncoded
+    @POST("device-id-login")
+    fun deviceLoginAsync(
+        @Field("device_id") deviceId: String,
+    ): Deferred<Response<UserResModel>>
+
+
+    @FormUrlEncoded
     @POST("social-login")
     fun socialLoginAsync(
         @Field("name") name: String,

@@ -58,7 +58,6 @@ class ShowsDetailFragment : Fragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
         mContestantAdapter = ContestantAdapter()
         mJudgesAdapter = JudgesAdapter()
     }
@@ -141,10 +140,14 @@ class ShowsDetailFragment : Fragment() {
             binding.btVoteHere.show(true)
             binding.switchCompat.show(true)
             binding.tvNotification.show(true)
+            binding.tvNotification.show(true)
             binding.tvHeader.text = response.show.showData.name
             binding.switchCompat.isChecked = response.show.notify_status == 1
 
-            binding.tvDateTime.text = HtmlCompat.fromHtml(response.show.showData.address?:"",HtmlCompat.FROM_HTML_MODE_LEGACY)
+            val htmlContent = response.show.showData.address?.replace("<p>", "")?.replace("</p>", "") ?: ""
+            binding.tvDateTime.text = HtmlCompat.fromHtml(htmlContent, HtmlCompat.FROM_HTML_MODE_LEGACY)
+
+            binding.tvShowInfo.text = requireContext().getString(R.string.show_information)
 
             mJudgesAdapter?.submitList(response.show.judges)
             mContestantAdapter?.submitList(response.show.contestants)

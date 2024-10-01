@@ -11,11 +11,11 @@ import java.util.concurrent.TimeUnit
 
 object ApiFactory {
     private const val API_TIMEOUT: Long = 120
-  //  const val BASE_URL = "https://westendcalling.appdeft.biz/api/"  // dev
-    const val BASE_URL = "https://westendcalling.westendcalling.co.uk/api/"  // live
-
-   //const val IMAGE_BASE_URL = "https://westendcalling.appdeft.biz"  // dev
-   const val IMAGE_BASE_URL = "https://westendcalling.westendcalling.co.uk"  // live
+    const val BASE_URL = "https://westendcalling.appdeft.biz/api/"  // dev
+//    const val BASE_URL = "https://westendcalling.westendcalling.co.uk/api/"  // live
+//
+   const val IMAGE_BASE_URL = "https://westendcalling.appdeft.biz"  // dev
+//   const val IMAGE_BASE_URL = "https://westendcalling.westendcalling.co.uk"  // live
 
 
     fun makeServiceApi(): RetrofitService {
@@ -34,7 +34,6 @@ object ApiFactory {
             e.printStackTrace()
         }
         return OkHttpClient()
-
     }
 
     private fun makeRetrofit(okHttpClient: OkHttpClient, gson: Gson): Retrofit {
@@ -51,7 +50,6 @@ object ApiFactory {
             .setLenient()
             .setFieldNamingPolicy(FieldNamingPolicy.IDENTITY)
             .create()
-
     }
 
     private fun makeOkHttpLoggingInterceptor(): HttpLoggingInterceptor {

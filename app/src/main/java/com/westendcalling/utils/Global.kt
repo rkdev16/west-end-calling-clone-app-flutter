@@ -122,10 +122,40 @@ object Global {
 
             SimpleDateFormat("dd MMM yyyy", Locale.getDefault()).format(date)
         } catch (e: Exception) {
-
             ""
         }
     }
+
+
+    fun formatDateWinner(source: String): String {
+        return try {
+            val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+            val date = dateFormat.parse(source)
+
+            if (date != null) {
+                val day = SimpleDateFormat("d", Locale.getDefault()).format(date).toInt()
+                val dayWithSuffix = getDayWithSuffix(day)
+                val monthAndYear = SimpleDateFormat("MMMM yyyy", Locale.getDefault()).format(date)
+
+                "$dayWithSuffix $monthAndYear"
+            } else {
+                ""
+            }
+        } catch (e: Exception) {
+            ""
+        }
+    }
+
+    fun getDayWithSuffix(day: Int): String {
+        return when {
+            day in 11..13 -> "${day}th" // Special case for 11th, 12th, 13th
+            day % 10 == 1 -> "${day}st"
+            day % 10 == 2 -> "${day}nd"
+            day % 10 == 3 -> "${day}rd"
+            else -> "${day}th"
+        }
+    }
+
 
 
     fun loadImageFile(

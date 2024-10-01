@@ -83,6 +83,22 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+
+    fun deviceLogin(
+        deviceId: String,
+    ) {
+        if (InternetConnectivity.isConnected(mContext)) {
+            scope.launch {
+                val result = authRepo.deviceLogin(deviceId)
+                result?.let {
+                    liveDataLoginUser.postValue(it)
+                }
+            }
+
+        }
+    }
+
+
  fun socialLoginUser(
         name: String,
         email: String,

@@ -4,41 +4,35 @@ import android.app.AlertDialog
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
-import android.widget.Toast
 import androidx.core.content.ContextCompat
+import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.NavController
 import androidx.navigation.findNavController
-import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.accountable.utils.Constants
 import com.accountable.utils.Global
 import com.chirp.utils.InternetConnectivity
-import com.chirp.utils.extentions.loadFromUrl
+import com.chirp.utils.extentions.hideKeyboard
 import com.chirp.utils.extentions.loadProfileFromUrl
 import com.chirp.utils.extentions.setSafeOnClickListener
 import com.chirp.utils.extentions.show
 import com.chirp.utils.extentions.showNoInternetDialog
 import com.chirp.utils.extentions.showSimpleDialog
-import com.westendcalling.NavBottomGraphDirections
 import com.westendcalling.NavGraphDirections
 import com.westendcalling.R
 import com.westendcalling.activities.pref
 import com.westendcalling.adapters.ContestantListAdapter
 import com.westendcalling.databinding.FragmentVoteBinding
-import com.westendcalling.models.AddVoteResModel
 import com.westendcalling.models.CommonResModel
-import com.westendcalling.models.GlobalResModel
 import com.westendcalling.models.ShowDetailResModel
 import com.westendcalling.models.UserResModel
 import com.westendcalling.viewmodels.ShowsViewModel
-import timber.log.Timber
 
 
 class VoteFragment : Fragment(),ContestantListAdapter.ISelectContestant {
@@ -89,21 +83,56 @@ private var mContestantListAdapter : ContestantListAdapter?=null
 
 
     private fun setupObserver() {
-        showsViewModel.getShowsDetailObserver.observe(viewLifecycleOwner){
+        showsViewModel.getShowsDetailObserver.observe(viewLifecycleOwner) {
             binding.progressBar.show(false)
             handleShowDetailDataResponse(it)
         }
-        showsViewModel.getAddVoteObserver.observe(viewLifecycleOwner){
+        showsViewModel.getAddVoteObserver.observe(viewLifecycleOwner) {
             binding.progressBar.show(false)
             handleAddVoteResponse(it)
+        }
+        showsViewModel.getApplyTicketObserver.observe(viewLifecycleOwner) {
+            binding.progressBar.show(false)
+            handleApplyTicketResponse(it)
+        }
+    }
+
+
+    private fun handleApplyTicketResponse(it: CommonResModel<UserResModel>?) {
+        it?.response?.let { response ->
+            if (response.success) {
+                pref.user = response.userData
+
+                binding.tvRemainingVote.text = buildString {
+                    append(getString(R.string.vote_remaining))
+                    append(" ")
+                    append(pref.user.vote_count)
+                }
+                binding.etTicketCode.text.clear()
+                val builder =
+                    AlertDialog.Builder(requireContext(), R.style.CustomAlertDialog).create()
+                val view = layoutInflater.inflate(R.layout.custom_vote_dialog, null)
+                val buttonOk = view.findViewById<Button>(R.id.bt_ok)
+                builder.setView(view)
+                builder.setCancelable(true)
+
+                buttonOk.setOnClickListener {
+                    builder.dismiss()
+                }
+                builder.setCanceledOnTouchOutside(false)
+                builder.show()
+            } else {
+                Global.showMessage(requireView(), response.message)
+            }
+
         }
     }
 
     private fun handleAddVoteResponse(it: CommonResModel<UserResModel>?) {
-        it?.response?.let {  response ->
-            if(response.success){
+        it?.response?.let { response ->
+            if (response.success) {
                 contestantIds.removeAll(contestantIds.toSet())
-               pref.user = response.userData
+                pref.user = response.userData
                 binding.tvRemainingVote.text = buildString {
                     append(getString(R.string.vote_remaining))
                     append(" ")
@@ -175,20 +204,20 @@ private var mContestantListAdapter : ContestantListAdapter?=null
 
 
     private fun setUserData() {
-        binding.ivUser.loadProfileFromUrl(pref.user.profile?:"")
-        val separated: List<String> = pref.user.name?.split(" ") ?: arrayListOf()
-        val firstName = separated[0]
-        var lastName = ""
-        if (separated.size > 1 ){
-            val lastNameUser = separated.drop(1)
-            lastName = lastNameUser.last()
-
-        }
-        binding.tvName.text = buildString {
-            append(firstName)
-            append(" ")
-            append(lastName)
-        }
+//        binding.ivUser.loadProfileFromUrl(pref.user.profile?:"")
+//        val separated: List<String> = pref.user.name?.split(" ") ?: arrayListOf()
+//        val firstName = separated[0]
+//        var lastName = ""
+//        if (separated.size > 1 ){
+//            val lastNameUser = separated.drop(1)
+//            lastName = lastNameUser.last()
+//
+//        }
+//        binding.tvName.text = buildString {
+//            append(firstName)
+//            append(" ")
+//            append(lastName)
+//        }
         binding.tvRemainingVote.text = buildString {
             append(getString(R.string.vote_remaining))
             append(" ")
@@ -201,10 +230,10 @@ private var mContestantListAdapter : ContestantListAdapter?=null
 
     private fun setupClickListener() {
 
-        binding.ivUser.setSafeOnClickListener{
-            val direction = NavBottomGraphDirections.actionGlobalNavProfile()
-            findNavController().navigate(direction)
-        }
+//        binding.ivUser.setSafeOnClickListener{
+//            val direction = NavBottomGraphDirections.actionGlobalNavProfile()
+//            findNavController().navigate(direction)
+//        }
 
         binding.ivNotification.setSafeOnClickListener {
             val direction = NavGraphDirections.actionGlobalNotificationFragment()
@@ -214,7 +243,7 @@ private var mContestantListAdapter : ContestantListAdapter?=null
 
         binding.btVote.setSafeOnClickListener {
 
-            if (contestantIds.isEmpty() || contestantIds.size == 1){
+            if (contestantIds.isEmpty() || contestantIds.size == 1) {
                 Global.showMessage(requireView(),getString(R.string.please_select_contestant))
             }else{
                 val builder = AlertDialog.Builder(requireContext(),R.style.CustomAlertDialog).create()
@@ -265,6 +294,24 @@ private var mContestantListAdapter : ContestantListAdapter?=null
 
         binding.btWestEnd.setSafeOnClickListener {
             moveToBrowser(Constants.WEB_SITE_LINK)
+        }
+
+        binding.btApply.setSafeOnClickListener {
+            hideKeyboard(requireActivity().window, requireView())
+            val ticketCode = binding.etTicketCode.text.toString().trim()
+
+            if (ticketCode.isEmpty()) {
+                Global.showMessage(requireView(), getString(R.string.please_enter_ticket_code))
+                return@setSafeOnClickListener
+            }
+
+
+            if (InternetConnectivity.isConnected(requireContext())) {
+                binding.progressBar.show(true)
+                showsViewModel.applyTicket("Bearer ${pref.token}", ticketCode)
+            } else {
+                showNoInternetDialog()
+            }
         }
 
     }

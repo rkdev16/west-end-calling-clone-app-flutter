@@ -43,7 +43,6 @@
         android:id="@+id/scrool_view"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         android:paddingBottom="16dp"
         android:clipToPadding="false"
@@ -82,6 +81,507 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/tv_title" />
 
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/const_winner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_date">
+
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/const_judges_winner"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintEnd_toStartOf="@+id/const_audience_winner"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+
+                    <ImageView
+                        android:id="@+id/iv_crown_judges_winner"
+                        android:layout_width="0dp"
+                        android:layout_height="30dp"
+                        android:layout_marginStart="14dp"
+                        android:layout_marginTop="16dp"
+                        android:src="@drawable/ic_crown"
+                        app:layout_constraintEnd_toEndOf="@+id/iv_judges_winner"
+                        app:layout_constraintStart_toStartOf="@+id/iv_judges_winner"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="contentDescription" />
+
+                    <de.hdodenhof.circleimageview.CircleImageView
+                        android:id="@+id/iv_judges_winner"
+                        android:layout_width="80dp"
+                        android:layout_height="80dp"
+                        android:layout_marginTop="-8dp"
+                        android:foreground="@drawable/bg_circle_gold"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/iv_crown_judges_winner"
+                        tools:src="@drawable/img_demo_1" />
+
+                    <ImageView
+                        android:id="@+id/iv_first_judges_winner"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:src="@drawable/ic_first_winner"
+                        app:layout_constraintBottom_toBottomOf="@+id/iv_judges_winner"
+                        app:layout_constraintEnd_toEndOf="@+id/iv_judges_winner"
+                        app:layout_constraintStart_toStartOf="@+id/iv_judges_winner"
+                        app:layout_constraintTop_toBottomOf="@+id/iv_judges_winner"
+                        tools:ignore="contentDescription" />
+
+                    <TextView
+                        android:id="@+id/tv_winner_judges_winner"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:fontFamily="@font/poppins_semi_bold"
+                        android:gravity="center"
+                        android:text="@string/judges_winner"
+                        android:textAllCaps="true"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/iv_judges_winner" />
+
+                    <TextView
+                        android:id="@+id/tv_winner_name_judges_winner"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins_medium"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:text="Robert Fox"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/tv_winner_judges_winner" />
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/const_audience_winner"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/const_judges_winner"
+                    app:layout_constraintTop_toTopOf="parent">
+
+
+                    <ImageView
+                        android:id="@+id/iv_crown_audience"
+                        android:layout_width="0dp"
+                        android:layout_height="30dp"
+                        android:layout_marginStart="14dp"
+                        android:layout_marginTop="16dp"
+                        android:src="@drawable/ic_crown"
+                        app:layout_constraintEnd_toEndOf="@+id/iv_audience"
+                        app:layout_constraintStart_toStartOf="@+id/iv_audience"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="contentDescription" />
+
+                    <de.hdodenhof.circleimageview.CircleImageView
+                        android:id="@+id/iv_audience"
+                        android:layout_width="80dp"
+                        android:layout_height="80dp"
+                        android:layout_marginTop="-8dp"
+                        android:foreground="@drawable/bg_circle_red"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/iv_crown_audience"
+                        tools:src="@drawable/img_demo_1" />
+
+                    <ImageView
+                        android:id="@+id/iv_first_audience"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:src="@drawable/ic_audiuence"
+                        app:layout_constraintBottom_toBottomOf="@+id/iv_audience"
+                        app:layout_constraintEnd_toEndOf="@+id/iv_audience"
+                        app:layout_constraintStart_toStartOf="@+id/iv_audience"
+                        app:layout_constraintTop_toBottomOf="@+id/iv_audience"
+                        tools:ignore="contentDescription" />
+
+                    <TextView
+                        android:id="@+id/tv_winner_audience"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:fontFamily="@font/poppins_semi_bold"
+                        android:gravity="center"
+                        android:text="@string/audience_winner"
+                        android:textAllCaps="true"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/iv_audience" />
+
+                    <TextView
+                        android:id="@+id/tv_winner_name_audience"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins_medium"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:text="Robert Fox"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/tv_winner_audience" />
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/const_runner"
+                android:layout_marginTop="10dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/const_winner">
+
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/const_runner_first"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintEnd_toStartOf="@+id/const_runner_second"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <de.hdodenhof.circleimageview.CircleImageView
+                        android:id="@+id/iv_runner_up_first"
+                        android:layout_width="80dp"
+                        android:layout_height="80dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        android:foreground="@drawable/bg_circle_gold"
+                        android:src="@drawable/img_user_placeholder"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tv_runner_up_first"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:fontFamily="@font/poppins_semi_bold"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:text="@string/runner_up"
+                        android:textAllCaps="true"
+                        android:textColor="@color/white"
+                        android:textSize="14sp"
+                        app:layout_constraintEnd_toEndOf="@+id/iv_runner_up_first"
+                        app:layout_constraintStart_toStartOf="@+id/iv_runner_up_first"
+                        app:layout_constraintTop_toBottomOf="@+id/iv_runner_up_first" />
+
+                    <TextView
+                        android:id="@+id/tv_runner_up_name_first"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins_medium"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:text="Charlotte Levy"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        app:layout_constraintEnd_toEndOf="@+id/tv_runner_up_first"
+                        app:layout_constraintStart_toStartOf="@+id/tv_runner_up_first"
+                        app:layout_constraintTop_toBottomOf="@+id/tv_runner_up_first" />
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/const_runner_second"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/const_runner_first"
+                    app:layout_constraintTop_toTopOf="parent">
+
+
+                    <de.hdodenhof.circleimageview.CircleImageView
+                        android:id="@+id/iv_runner_up_second"
+                        android:layout_width="80dp"
+                        android:layout_height="80dp"
+                        android:layout_marginStart="32dp"
+
+                        android:foreground="@drawable/bg_circle_gold"
+                        android:src="@drawable/img_user_placeholder"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tv_runner_up_second"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:fontFamily="@font/poppins_semi_bold"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:text="@string/runner_up"
+                        android:textAllCaps="true"
+                        android:textColor="@color/white"
+                        android:textSize="14sp"
+                        app:layout_constraintEnd_toEndOf="@+id/iv_runner_up_second"
+                        app:layout_constraintStart_toStartOf="@+id/iv_runner_up_second"
+                        app:layout_constraintTop_toBottomOf="@+id/iv_runner_up_second" />
+
+                    <TextView
+                        android:id="@+id/tv_runner_up_name_second"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins_medium"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:text="Charlotte Levy"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        app:layout_constraintEnd_toEndOf="@+id/tv_runner_up_second"
+                        app:layout_constraintStart_toStartOf="@+id/tv_runner_up_second"
+                        app:layout_constraintTop_toBottomOf="@+id/tv_runner_up_second" />
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/const_runner_third"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    app:layout_constraintEnd_toStartOf="@+id/const_runner_four"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/const_runner_first">
+
+                    <de.hdodenhof.circleimageview.CircleImageView
+                        android:id="@+id/iv_runner_up_third"
+                        android:layout_width="80dp"
+                        android:layout_height="80dp"
+                        android:foreground="@drawable/bg_circle_gold"
+
+                        android:src="@drawable/img_user_placeholder"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+
+                    <TextView
+                        android:id="@+id/tv_runner_up_third"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:fontFamily="@font/poppins_semi_bold"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:text="@string/runner_up"
+                        android:textAllCaps="true"
+                        android:textColor="@color/white"
+                        android:textSize="14sp"
+                        app:layout_constraintEnd_toEndOf="@+id/iv_runner_up_third"
+                        app:layout_constraintStart_toStartOf="@+id/iv_runner_up_third"
+                        app:layout_constraintTop_toBottomOf="@+id/iv_runner_up_third" />
+
+
+                    <TextView
+                        android:id="@+id/tv_runner_up_name_third"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins_medium"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:text="Charlotte Levy"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        app:layout_constraintEnd_toEndOf="@+id/tv_runner_up_third"
+                        app:layout_constraintStart_toStartOf="@+id/tv_runner_up_third"
+                        app:layout_constraintTop_toBottomOf="@+id/tv_runner_up_third" />
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/const_runner_four"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/const_runner_third"
+                    app:layout_constraintTop_toBottomOf="@+id/const_runner_second">
+
+
+                    <de.hdodenhof.circleimageview.CircleImageView
+                        android:id="@+id/iv_runner_up_four"
+                        android:layout_width="80dp"
+                        android:layout_height="80dp"
+                        android:foreground="@drawable/bg_circle_gold"
+
+                        android:src="@drawable/img_user_placeholder"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+
+                    <TextView
+                        android:id="@+id/tv_runner_up_four"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:fontFamily="@font/poppins_semi_bold"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:text="@string/runner_up"
+                        android:textAllCaps="true"
+                        android:textColor="@color/white"
+                        android:textSize="14sp"
+                        app:layout_constraintEnd_toEndOf="@+id/iv_runner_up_four"
+                        app:layout_constraintStart_toStartOf="@+id/iv_runner_up_four"
+                        app:layout_constraintTop_toBottomOf="@+id/iv_runner_up_four" />
+
+                    <TextView
+                        android:id="@+id/tv_runner_up_name_four"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins_medium"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:text="Charlotte Levy"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        app:layout_constraintEnd_toEndOf="@+id/tv_runner_up_four"
+                        app:layout_constraintStart_toStartOf="@+id/tv_runner_up_four"
+                        app:layout_constraintTop_toBottomOf="@+id/tv_runner_up_four" />
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/const_runner_five"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    app:layout_constraintEnd_toStartOf="@+id/const_runner_six"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/const_runner_four">
+
+                    <de.hdodenhof.circleimageview.CircleImageView
+                        android:id="@+id/iv_runner_up_five"
+                        android:layout_width="80dp"
+                        android:layout_height="80dp"
+                        android:foreground="@drawable/bg_circle_gold"
+
+                        android:src="@drawable/img_user_placeholder"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+
+                    <TextView
+                        android:id="@+id/tv_runner_up_five"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:fontFamily="@font/poppins_semi_bold"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:text="@string/runner_up"
+                        android:textAllCaps="true"
+                        android:textColor="@color/white"
+                        android:textSize="14sp"
+                        app:layout_constraintEnd_toEndOf="@+id/iv_runner_up_five"
+                        app:layout_constraintStart_toStartOf="@+id/iv_runner_up_five"
+                        app:layout_constraintTop_toBottomOf="@+id/iv_runner_up_five" />
+
+                    <TextView
+                        android:id="@+id/tv_runner_up_name_five"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins_medium"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:text="Charlotte Levy"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        app:layout_constraintEnd_toEndOf="@+id/tv_runner_up_five"
+                        app:layout_constraintStart_toStartOf="@+id/tv_runner_up_five"
+                        app:layout_constraintTop_toBottomOf="@+id/tv_runner_up_five" />
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/const_runner_six"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/const_runner_five"
+                    app:layout_constraintTop_toBottomOf="@+id/const_runner_four">
+
+
+                    <de.hdodenhof.circleimageview.CircleImageView
+                        android:id="@+id/iv_runner_up_six"
+                        android:layout_width="80dp"
+                        android:layout_height="80dp"
+                        android:foreground="@drawable/bg_circle_gold"
+                        android:src="@drawable/img_user_placeholder"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+
+                    <TextView
+                        android:id="@+id/tv_runner_up_six"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:fontFamily="@font/poppins_semi_bold"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:text="@string/runner_up"
+                        android:textAllCaps="true"
+                        android:textColor="@color/white"
+                        android:textSize="14sp"
+                        app:layout_constraintEnd_toEndOf="@+id/iv_runner_up_six"
+                        app:layout_constraintStart_toStartOf="@+id/iv_runner_up_six"
+                        app:layout_constraintTop_toBottomOf="@+id/iv_runner_up_six" />
+
+                    <TextView
+                        android:id="@+id/tv_runner_up_name_six"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins_medium"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:text="Charlotte Levy"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        app:layout_constraintEnd_toEndOf="@+id/tv_runner_up_six"
+                        app:layout_constraintStart_toStartOf="@+id/tv_runner_up_six"
+                        app:layout_constraintTop_toBottomOf="@+id/tv_runner_up_six" />
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
             <TextView
                 android:id="@+id/tv_Judges_header"
                 android:layout_width="0dp"
@@ -96,8 +596,7 @@
                 android:textSize="22sp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/rv_runner_up" />
-
+                app:layout_constraintTop_toBottomOf="@+id/const_runner" />
 
 
             <androidx.recyclerview.widget.RecyclerView
@@ -112,279 +611,8 @@
                 app:layout_constraintTop_toBottomOf="@+id/tv_Judges_header"
                 tools:itemCount="3"
                 tools:listitem="@layout/adapter_judges_winnner_screen" />
-            <!--
-
-            <TextView
-                android:id="@+id/tv_congratulation"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:fontFamily="@font/poppins_medium"
-                android:gravity="center"
-                android:text="@string/congratulation"
-                android:textColor="@color/white"
-                android:textSize="22sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/rv_judges" />
--->
-
-            <!--
-            <ImageView
-                android:id="@+id/iv_winner_bg"
-                android:layout_width="0dp"
-                android:layout_height="200dp"
-                android:layout_marginTop="16dp"
-                android:src="@drawable/img_westend_winner_bg"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tv_congratulation"
-                tools:ignore="contentDescription" />-->
-
-            <ImageView
-                android:id="@+id/iv_crown"
-                android:layout_width="0dp"
-                android:layout_height="40dp"
-                android:layout_marginStart="14dp"
-                android:layout_marginTop="16dp"
-                android:src="@drawable/ic_crown"
-                app:layout_constraintEnd_toEndOf="@+id/circleImageView2"
-                app:layout_constraintStart_toStartOf="@+id/circleImageView2"
-                app:layout_constraintTop_toBottomOf="@+id/tv_date"
-                tools:ignore="contentDescription" />
-
-            <de.hdodenhof.circleimageview.CircleImageView
-                android:id="@+id/circleImageView2"
-                android:layout_width="110dp"
-                android:layout_height="110dp"
-                android:layout_marginTop="-8dp"
-                android:foreground="@drawable/bg_circle_gold"
-                tools:src="@drawable/img_demo_1"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/iv_crown" />
-
-            <ImageView
-                android:id="@+id/iv_first"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:src="@drawable/ic_first_winner"
-                app:layout_constraintBottom_toBottomOf="@+id/circleImageView2"
-                app:layout_constraintEnd_toEndOf="@+id/circleImageView2"
-                app:layout_constraintStart_toStartOf="@+id/circleImageView2"
-                app:layout_constraintTop_toBottomOf="@+id/circleImageView2"
-                tools:ignore="contentDescription" />
-
-            <TextView
-                android:id="@+id/tv_winner"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:fontFamily="@font/poppins_semi_bold"
-                android:gravity="center"
-                android:text="@string/winner"
-                android:textAllCaps="true"
-                android:textColor="@color/white"
-                android:textSize="16sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/circleImageView2" />
-
-            <TextView
-                android:id="@+id/tv_winner_name"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_medium"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:text="Robert Fox"
-                android:textColor="@color/white"
-                android:textSize="16sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tv_winner" />
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rv_runner_up"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="22dp"
-                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tv_winner_name"
-                tools:itemCount="3"
-                tools:listitem="@layout/adapter_runner_up" />
-
-         <!--   <de.hdodenhof.circleimageview.CircleImageView
-                android:id="@+id/iv_runner_up_1"
-                android:layout_width="80dp"
-                android:layout_height="80dp"
-                android:layout_marginTop="182dp"
-                android:foreground="@drawable/bg_circle_gold"
-                android:src="@drawable/img_user_placeholder"
-                android:layout_marginStart="22dp"
-                app:layout_constraintEnd_toStartOf="@+id/iv_runner_up_2"
-                app:layout_constraintHorizontal_bias="0.5"
-                app:layout_constraintHorizontal_chainStyle="spread"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tv_winner_name" />
-            <ImageView
-                android:id="@+id/iv_two"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:src="@drawable/ic_two"
-                android:visibility="gone"
-                app:layout_constraintBottom_toBottomOf="@+id/iv_runner_up_1"
-                app:layout_constraintEnd_toEndOf="@+id/iv_runner_up_1"
-                app:layout_constraintStart_toStartOf="@+id/iv_runner_up_1"
-                app:layout_constraintTop_toBottomOf="@+id/iv_runner_up_1"
-                tools:ignore="contentDescription" />
-            <TextView
-                android:id="@+id/tv_runnerup_1"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:fontFamily="@font/poppins_semi_bold"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:text="@string/runner_up"
-                android:textAllCaps="true"
-                android:textColor="@color/white"
-                android:textSize="14sp"
-                app:layout_constraintEnd_toEndOf="@+id/iv_runner_up_1"
-                app:layout_constraintStart_toStartOf="@+id/iv_runner_up_1"
-                app:layout_constraintTop_toBottomOf="@+id/iv_runner_up_1" />
-            <TextView
-                android:id="@+id/tv_runnerup_1_name"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_medium"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:text="Mosu Collies"
-                android:textColor="@color/white"
-                android:textSize="15sp"
-                app:layout_constraintEnd_toEndOf="@+id/tv_runnerup_1"
-                app:layout_constraintStart_toStartOf="@+id/tv_runnerup_1"
-                app:layout_constraintTop_toBottomOf="@+id/tv_runnerup_1" />
-            <de.hdodenhof.circleimageview.CircleImageView
-                android:id="@+id/iv_runner_up_2"
-                android:layout_width="80dp"
-                android:layout_height="80dp"
-                android:layout_marginStart="42dp"
-                android:layout_marginEnd="42dp"
-                android:foreground="@drawable/bg_circle_gold"
-                android:src="@drawable/img_user_placeholder"
-                app:layout_constraintBottom_toBottomOf="@+id/iv_runner_up_1"
-                app:layout_constraintEnd_toStartOf="@+id/iv_runner_up_3"
-                app:layout_constraintHorizontal_bias="0.5"
-                app:layout_constraintStart_toEndOf="@+id/iv_runner_up_1"
-                app:layout_constraintTop_toTopOf="@+id/iv_runner_up_1" />
-            <ImageView
-                android:id="@+id/iv_three"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:src="@drawable/ic_three"
-                android:visibility="gone"
-                app:layout_constraintBottom_toBottomOf="@+id/iv_runner_up_2"
-                app:layout_constraintEnd_toEndOf="@+id/iv_runner_up_2"
-                app:layout_constraintStart_toStartOf="@+id/iv_runner_up_2"
-                app:layout_constraintTop_toBottomOf="@+id/iv_runner_up_2"
-                tools:ignore="contentDescription" />
-            <TextView
-                android:id="@+id/tv_runnerup_2"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:fontFamily="@font/poppins_semi_bold"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:text="@string/runner_up"
-                android:textAllCaps="true"
-                android:textColor="@color/white"
-                android:textSize="14sp"
-                app:layout_constraintEnd_toEndOf="@+id/iv_runner_up_2"
-                app:layout_constraintStart_toStartOf="@+id/iv_runner_up_2"
-                app:layout_constraintTop_toBottomOf="@+id/iv_runner_up_2" />
-            <TextView
-                android:id="@+id/tv_runnerup_2_name"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_medium"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:text="Hollie Taylor"
-                android:textColor="@color/white"
-                android:textSize="15sp"
-                app:layout_constraintEnd_toEndOf="@+id/tv_runnerup_2"
-                app:layout_constraintStart_toStartOf="@+id/tv_runnerup_2"
-                app:layout_constraintTop_toBottomOf="@+id/tv_runnerup_2" />
-            <de.hdodenhof.circleimageview.CircleImageView
-                android:id="@+id/iv_runner_up_3"
-                android:layout_width="80dp"
-                android:layout_height="80dp"
-                android:foreground="@drawable/bg_circle_red"
-                android:src="@drawable/img_user_placeholder"
-                android:layout_marginEnd="22dp"
-                app:layout_constraintBottom_toBottomOf="@+id/iv_runner_up_2"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.5"
-                app:layout_constraintStart_toEndOf="@+id/iv_runner_up_2"
-                app:layout_constraintTop_toTopOf="@+id/iv_runner_up_2" />
-            <ImageView
-                android:id="@+id/iv_second"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:src="@drawable/ic_audiuence"
-                app:layout_constraintBottom_toBottomOf="@+id/iv_runner_up_3"
-                app:layout_constraintEnd_toEndOf="@+id/iv_runner_up_3"
-                app:layout_constraintStart_toStartOf="@+id/iv_runner_up_3"
-                app:layout_constraintTop_toBottomOf="@+id/iv_runner_up_3"
-                tools:ignore="contentDescription" />
-            <TextView
-                android:id="@+id/tv_runnerup_3"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:fontFamily="@font/poppins_semi_bold"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:text="@string/runner_up"
-                android:textAllCaps="true"
-                android:textColor="@color/white"
-                android:textSize="14sp"
-                app:layout_constraintEnd_toEndOf="@+id/iv_runner_up_3"
-                app:layout_constraintStart_toStartOf="@+id/iv_runner_up_3"
-                app:layout_constraintTop_toBottomOf="@+id/iv_runner_up_3" />
-            <TextView
-                android:id="@+id/tv_runnerup_3_name"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_medium"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:text="Charlotte Levy"
-                android:textColor="@color/white"
-                android:textSize="15sp"
-                app:layout_constraintEnd_toEndOf="@+id/tv_runnerup_3"
-                app:layout_constraintStart_toStartOf="@+id/tv_runnerup_3"
-                app:layout_constraintTop_toBottomOf="@+id/tv_runnerup_3" />-->
 
 
-            <ImageView
-                android:id="@+id/iv_share"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:src="@drawable/ic_share"
-                android:visibility="gone"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.0"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/rv_judges"
-                tools:layout_editor_absoluteY="461dp" />
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>
 
@@ -402,3 +630,252 @@
         app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    <!-- <?xml version="1.0" encoding="utf-8"?>
+ <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+ xmlns:app="http://schemas.android.com/apk/res-auto"
+ xmlns:tools="http://schemas.android.com/tools"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent"
+ android:background="@drawable/img_bg"
+ tools:context=".fragments.WinnerFragment">
+
+
+ <ImageView
+     android:id="@+id/iv_logo"
+     android:layout_width="0dp"
+     android:layout_height="80dp"
+     android:layout_marginTop="16dp"
+     android:src="@drawable/ic_westend_vote"
+     app:layout_constraintEnd_toEndOf="parent"
+     app:layout_constraintStart_toStartOf="parent"
+     app:layout_constraintTop_toTopOf="parent" />
+
+ <ImageView
+     android:id="@+id/iv_back"
+     android:layout_width="wrap_content"
+     android:layout_height="wrap_content"
+     android:layout_marginStart="16dp"
+     android:layout_marginTop="8dp"
+     android:src="@drawable/ic_back"
+     app:layout_constraintStart_toStartOf="parent"
+     app:layout_constraintTop_toTopOf="@+id/iv_logo" />
+
+ <ImageView
+     android:id="@+id/iv_next"
+     android:layout_width="wrap_content"
+     android:layout_height="wrap_content"
+     android:layout_marginEnd="16dp"
+     android:rotation="180"
+     android:layout_marginTop="8dp"
+     android:src="@drawable/ic_back"
+     app:layout_constraintEnd_toEndOf="parent"
+     app:layout_constraintTop_toTopOf="@+id/iv_logo" />
+
+ <androidx.core.widget.NestedScrollView
+     android:id="@+id/scrool_view"
+     android:layout_width="match_parent"
+     android:layout_height="0dp"
+     app:layout_constraintBottom_toBottomOf="parent"
+     android:paddingBottom="16dp"
+     android:clipToPadding="false"
+     app:layout_constraintTop_toBottomOf="@+id/iv_logo">
+
+     <androidx.constraintlayout.widget.ConstraintLayout
+         android:layout_width="match_parent"
+         android:layout_height="match_parent">
+
+         <TextView
+             android:id="@+id/tv_title"
+             android:layout_width="0dp"
+             android:layout_height="wrap_content"
+             android:layout_marginTop="16dp"
+             android:fontFamily="@font/poppins_medium"
+             android:gravity="center"
+             android:includeFontPadding="false"
+             tools:text="Manchester Heat 1"
+             android:textColor="@color/white"
+             android:textSize="16sp"
+             app:layout_constraintEnd_toEndOf="parent"
+             app:layout_constraintStart_toStartOf="parent"
+             app:layout_constraintTop_toTopOf="parent" />
+
+         <TextView
+             android:id="@+id/tv_date"
+             android:layout_width="0dp"
+             android:layout_height="wrap_content"
+             android:fontFamily="@font/poppins_medium"
+             android:gravity="center"
+             android:includeFontPadding="false"
+             tools:text="23 June 2023"
+             android:textColor="@color/white"
+             android:textSize="12sp"
+             app:layout_constraintEnd_toEndOf="parent"
+             app:layout_constraintStart_toStartOf="parent"
+             app:layout_constraintTop_toBottomOf="@+id/tv_title" />
+
+         <TextView
+             android:id="@+id/tv_Judges_header"
+             android:layout_width="0dp"
+             android:layout_height="wrap_content"
+             android:layout_marginTop="16dp"
+             android:fontFamily="@font/poppins_medium"
+             android:gravity="center"
+             android:includeFontPadding="false"
+             android:text="@string/judges"
+             android:textAllCaps="true"
+             android:textColor="@color/white"
+             android:textSize="22sp"
+             app:layout_constraintEnd_toEndOf="parent"
+             app:layout_constraintStart_toStartOf="parent"
+             app:layout_constraintTop_toBottomOf="@+id/rv_runner_up" />
+
+
+
+         <androidx.recyclerview.widget.RecyclerView
+             android:id="@+id/rv_judges"
+             android:layout_width="wrap_content"
+             android:layout_height="wrap_content"
+             android:layout_marginTop="12dp"
+             android:orientation="horizontal"
+             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+             app:layout_constraintEnd_toEndOf="parent"
+             app:layout_constraintStart_toStartOf="parent"
+             app:layout_constraintTop_toBottomOf="@+id/tv_Judges_header"
+             tools:itemCount="3"
+             tools:listitem="@layout/adapter_judges_winnner_screen" />
+         &lt;!&ndash;
+
+         <TextView
+             android:id="@+id/tv_congratulation"
+             android:layout_width="0dp"
+             android:layout_height="wrap_content"
+             android:layout_marginTop="16dp"
+             android:fontFamily="@font/poppins_medium"
+             android:gravity="center"
+             android:text="@string/congratulation"
+             android:textColor="@color/white"
+             android:textSize="22sp"
+             app:layout_constraintEnd_toEndOf="parent"
+             app:layout_constraintStart_toStartOf="parent"
+             app:layout_constraintTop_toBottomOf="@+id/rv_judges" />
+ &ndash;&gt;
+
+         &lt;!&ndash;
+         <ImageView
+             android:id="@+id/iv_winner_bg"
+             android:layout_width="0dp"
+             android:layout_height="200dp"
+             android:layout_marginTop="16dp"
+             android:src="@drawable/img_westend_winner_bg"
+             app:layout_constraintEnd_toEndOf="parent"
+             app:layout_constraintStart_toStartOf="parent"
+             app:layout_constraintTop_toBottomOf="@+id/tv_congratulation"
+             tools:ignore="contentDescription" />&ndash;&gt;
+
+         <ImageView
+             android:id="@+id/iv_crown"
+             android:layout_width="0dp"
+             android:layout_height="40dp"
+             android:layout_marginStart="14dp"
+             android:layout_marginTop="16dp"
+             android:src="@drawable/ic_crown"
+             app:layout_constraintEnd_toEndOf="@+id/circleImageView2"
+             app:layout_constraintStart_toStartOf="@+id/circleImageView2"
+             app:layout_constraintTop_toBottomOf="@+id/tv_date"
+             tools:ignore="contentDescription" />
+
+         <de.hdodenhof.circleimageview.CircleImageView
+             android:id="@+id/circleImageView2"
+             android:layout_width="110dp"
+             android:layout_height="110dp"
+             android:layout_marginTop="-8dp"
+             android:foreground="@drawable/bg_circle_gold"
+             tools:src="@drawable/img_demo_1"
+             app:layout_constraintEnd_toEndOf="parent"
+             app:layout_constraintStart_toStartOf="parent"
+             app:layout_constraintTop_toBottomOf="@+id/iv_crown" />
+
+         <ImageView
+             android:id="@+id/iv_first"
+             android:layout_width="wrap_content"
+             android:layout_height="wrap_content"
+             android:src="@drawable/ic_first_winner"
+             app:layout_constraintBottom_toBottomOf="@+id/circleImageView2"
+             app:layout_constraintEnd_toEndOf="@+id/circleImageView2"
+             app:layout_constraintStart_toStartOf="@+id/circleImageView2"
+             app:layout_constraintTop_toBottomOf="@+id/circleImageView2"
+             tools:ignore="contentDescription" />
+
+         <TextView
+             android:id="@+id/tv_winner"
+             android:layout_width="0dp"
+             android:layout_height="wrap_content"
+             android:layout_marginTop="16dp"
+             android:fontFamily="@font/poppins_semi_bold"
+             android:gravity="center"
+             android:text="@string/winner"
+             android:textAllCaps="true"
+             android:textColor="@color/white"
+             android:textSize="16sp"
+             app:layout_constraintEnd_toEndOf="parent"
+             app:layout_constraintStart_toStartOf="parent"
+             app:layout_constraintTop_toBottomOf="@+id/circleImageView2" />
+
+         <TextView
+             android:id="@+id/tv_winner_name"
+             android:layout_width="0dp"
+             android:layout_height="wrap_content"
+             android:fontFamily="@font/poppins_medium"
+             android:gravity="center"
+             android:includeFontPadding="false"
+             android:text="Robert Fox"
+             android:textColor="@color/white"
+             android:textSize="16sp"
+             app:layout_constraintEnd_toEndOf="parent"
+             app:layout_constraintStart_toStartOf="parent"
+             app:layout_constraintTop_toBottomOf="@+id/tv_winner" />
+
+         <androidx.recyclerview.widget.RecyclerView
+             android:id="@+id/rv_runner_up"
+             android:layout_width="wrap_content"
+             android:layout_height="wrap_content"
+             android:orientation="horizontal"
+             android:layout_marginTop="22dp"
+             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+             app:layout_constraintEnd_toEndOf="parent"
+             app:layout_constraintStart_toStartOf="parent"
+             app:layout_constraintTop_toBottomOf="@+id/tv_winner_name"
+             tools:itemCount="3"
+             tools:listitem="@layout/adapter_runner_up" />
+
+         <ImageView
+             android:id="@+id/iv_share"
+             android:layout_width="0dp"
+             android:layout_height="wrap_content"
+             android:layout_marginTop="16dp"
+             android:src="@drawable/ic_share"
+             android:visibility="gone"
+             app:layout_constraintEnd_toEndOf="parent"
+             app:layout_constraintHorizontal_bias="0.0"
+             app:layout_constraintStart_toStartOf="parent"
+             app:layout_constraintTop_toBottomOf="@id/rv_judges"
+             tools:layout_editor_absoluteY="461dp" />
+     </androidx.constraintlayout.widget.ConstraintLayout>
+ </androidx.core.widget.NestedScrollView>
+
+ <ProgressBar
+     android:id="@+id/progress_bar"
+     android:layout_width="wrap_content"
+     android:layout_height="wrap_content"
+     android:layout_centerInParent="true"
+     android:indeterminate="true"
+     android:elevation="8dp"
+     android:visibility="gone"
+     app:layout_constraintBottom_toBottomOf="parent"
+     app:layout_constraintEnd_toEndOf="parent"
+     app:layout_constraintStart_toStartOf="parent"
+     app:layout_constraintTop_toTopOf="parent" />
+
+ </androidx.constraintlayout.widget.ConstraintLayout>-->

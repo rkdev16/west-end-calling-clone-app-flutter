@@ -1,6 +1,8 @@
 import android.content.ActivityNotFoundException
 import com.accountable.utils.AppLogger
-import com.google.gson.*
+import com.google.gson.FieldNamingPolicy
+import com.google.gson.Gson
+import com.google.gson.GsonBuilder
 import com.jakewharton.retrofit2.adapter.kotlin.coroutines.CoroutineCallAdapterFactory
 import com.westendcalling.network.RetrofitService
 import okhttp3.OkHttpClient
@@ -11,11 +13,15 @@ import java.util.concurrent.TimeUnit
 
 object ApiFactory {
     private const val API_TIMEOUT: Long = 120
-    const val BASE_URL = "https://westendcalling.appdeft.biz/api/"  // dev
-//    const val BASE_URL = "https://westendcalling.westendcalling.co.uk/api/"  // live
-//
-   const val IMAGE_BASE_URL = "https://westendcalling.appdeft.biz"  // dev
-//   const val IMAGE_BASE_URL = "https://westendcalling.westendcalling.co.uk"  // live
+
+//    testing dev url
+    const val BASE_URL = "https://westendcalling.appdeft.biz/api/"
+   const val IMAGE_BASE_URL = "https://westendcalling.appdeft.biz"
+
+
+    // live url
+//    const val BASE_URL = "https://westendcalling.westendcalling.co.uk/api/"
+//    const val IMAGE_BASE_URL = "https://westendcalling.westendcalling.co.uk"
 
 
     fun makeServiceApi(): RetrofitService {

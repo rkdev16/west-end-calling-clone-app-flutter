@@ -30,9 +30,7 @@ class RunnerUpAdapter(val context : Context) : ListAdapter<Contestants, RunnerUp
 
             binding.ivWinner.loadFromUrl(contestants.image?:"")
             binding.tvRunnerUpName.text = contestants.name
-
         }
-
 
     }
 

@@ -12,7 +12,6 @@
         android:id="@+id/iv_winner"
         android:layout_width="80dp"
         android:layout_height="80dp"
-
         android:src="@drawable/img_user_placeholder"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />

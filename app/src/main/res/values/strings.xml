@@ -85,6 +85,8 @@
     <string name="judges">Judges</string>
     <string name="congratulation">CONGRATULATION</string>
     <string name="winner">Winner</string>
+    <string name="judges_winner">JUDGES WINNER</string>
+    <string name="audience_winner">AUDIENCE WINNER</string>
     <string name="runner_up">Runner up</string>
     <string name="vote_added">Votes Added</string>
     <string name="contestant">Contestants</string>

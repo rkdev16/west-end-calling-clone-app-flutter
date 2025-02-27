@@ -1,8 +1,8 @@
-package com.accountable.utils
+package com.westendcalling.utils
 
 
 
-import com.westendcalling.BuildConfig
+//import com.westendcalling.BuildConfig
 import timber.log.Timber
 import timber.log.Timber.Forest.plant
 
@@ -35,9 +35,9 @@ object AppLogger {
 
     fun init() {
 
-        if (BuildConfig.DEBUG) {
-            plant(Timber.DebugTree())
-        }
+//        if (BuildConfig.DEBUG) {
+//            plant(Timber.DebugTree())
+//        }
     }
 
     fun w(s: String?, vararg objects: Any?) {

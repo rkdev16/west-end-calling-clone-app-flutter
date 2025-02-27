@@ -1,5 +1,5 @@
 import android.content.ActivityNotFoundException
-import com.accountable.utils.AppLogger
+import com.westendcalling.utils.AppLogger
 import com.google.gson.FieldNamingPolicy
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
@@ -15,13 +15,13 @@ object ApiFactory {
     private const val API_TIMEOUT: Long = 120
 
 //    testing dev url
-    const val BASE_URL = "https://westendcalling.appdeft.biz/api/"
-   const val IMAGE_BASE_URL = "https://westendcalling.appdeft.biz"
+//    const val BASE_URL = "https://westendcalling.appdeft.biz/api/"
+//   const val IMAGE_BASE_URL = "https://westendcalling.appdeft.biz"
 
 
     // live url
-//    const val BASE_URL = "https://westendcalling.westendcalling.co.uk/api/"
-//    const val IMAGE_BASE_URL = "https://westendcalling.westendcalling.co.uk"
+    const val BASE_URL = "https://westendcalling.westendcalling.co.uk/api/"
+    const val IMAGE_BASE_URL = "https://westendcalling.westendcalling.co.uk"
 
 
     fun makeServiceApi(): RetrofitService {

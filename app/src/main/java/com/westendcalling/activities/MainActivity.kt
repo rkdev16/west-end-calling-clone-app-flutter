@@ -2,11 +2,13 @@ package com.westendcalling.activities
 
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import android.view.LayoutInflater
 import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
@@ -16,12 +18,17 @@ import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import com.accountable.preference.PrefKeys
 import com.facebook.FacebookSdk
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.firebase.messaging.FirebaseMessaging
 import com.westendcalling.NavGraphDirections
 import com.westendcalling.R
 import com.westendcalling.databinding.ActivityMainBinding
 import timber.log.Timber
+import com.google.android.play.core.appupdate.AppUpdateManagerFactory
+import com.google.android.play.core.install.model.AppUpdateType
+import com.google.android.play.core.install.model.UpdateAvailability
+import com.westendcalling.databinding.CheckForUpdateVersionDialogBinding
 
 private const val PERMISSION_REQUEST_CODE = 112
 
@@ -65,7 +72,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
-        FacebookSdk.sdkInitialize(getApplicationContext())
+//        FacebookSdk.sdkInitialize(getApplicationContext())
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         getFcmToken()
@@ -110,11 +117,69 @@ class MainActivity : AppCompatActivity() {
 
 
        }
+        // Check for app update
+        checkForUpdate()
+    }
 
+    private fun checkForUpdate() {
+        try {
+            val appUpdateManager = AppUpdateManagerFactory.create(this)
+            val appUpdateInfoTask = appUpdateManager.appUpdateInfo
+
+            appUpdateInfoTask.addOnSuccessListener { appUpdateInfo ->
+                if (appUpdateInfo.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE &&
+                    appUpdateInfo.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE)) {
+                    // Show update dialog and start immediate update
+                    showUpdateDialog()
+                } else if (appUpdateInfo.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE &&
+                    appUpdateInfo.isUpdateTypeAllowed(AppUpdateType.FLEXIBLE)) {
+                    // Handle flexible update if needed
+                    showUpdateDialog()
+                }
+            }.addOnFailureListener { e ->
+                Log.e("AppUpdate", "Error checking for update: ${e.message}")
+            }
+        } catch (e: PackageManager.NameNotFoundException) {
+            Log.e("TAG", "Package name not found", e)
+        }
+    }
+
+    // Show dialog to prompt user to update the app
+    private fun showUpdateDialog() {
+        val binding = CheckForUpdateVersionDialogBinding.inflate(LayoutInflater.from(this))
+        val bottomSheetDialog = BottomSheetDialog(this, R.style.AppBottomSheetDialogTheme)
+        bottomSheetDialog.setCancelable(true)
+        bottomSheetDialog.setContentView(binding.root)
+        bottomSheetDialog.show()
+
+        binding.btSkip.setOnClickListener {
+            bottomSheetDialog.dismiss()
+        }
+        binding.btUpdate.setOnClickListener {
+            bottomSheetDialog.dismiss()
+            openPlayStore()
+        }
+    }
+
+    private fun openPlayStore() {
+        val appPackageName = packageName // This gets the current app's package name
+        try {
+            // Try to open the app's page in the Play Store directly
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$appPackageName"))
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            startActivity(intent)
+        } catch (e: Exception) {
+            // If market:// link fails, open the URL in a browser
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=$appPackageName"))
+            startActivity(intent)
+        }
     }
 
 
-        @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+
+
+
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
         fun getNotificationPermission() {
             try {
                 ActivityCompat.requestPermissions(

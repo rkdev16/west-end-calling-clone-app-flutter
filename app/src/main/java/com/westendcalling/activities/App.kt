@@ -1,8 +1,7 @@
 package com.westendcalling.activities
 
 import android.app.Application
-import android.util.Log
-import com.accountable.utils.AppLogger
+import com.westendcalling.utils.AppLogger
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.google.firebase.ktx.Firebase
 import com.google.firebase.ktx.initialize

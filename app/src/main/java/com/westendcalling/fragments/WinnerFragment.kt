@@ -21,7 +21,6 @@ import com.chirp.utils.extentions.setSafeOnClickListener
 import com.chirp.utils.extentions.show
 import com.chirp.utils.extentions.showNoInternetDialog
 import com.chirp.utils.extentions.showSimpleDialog
-import com.westendcalling.BuildConfig
 import com.westendcalling.NavGraphDirections
 import com.westendcalling.R
 import com.westendcalling.activities.pref
@@ -379,9 +378,11 @@ class WinnerFragment : Fragment() {
         outputStream.close()
         return FileProvider.getUriForFile(
             requireContext(),
-            BuildConfig.APPLICATION_ID + ".fileprovider",
+            ".fileprovider",
+//            BuildConfig.APPLICATION_ID + ".fileprovider",
             imageFile
         )
+
     }
 
 

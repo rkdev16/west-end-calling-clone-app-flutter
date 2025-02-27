@@ -1,4 +1,11 @@
 <resources>
+    <string name="google_client_id">82053312497-8un8rlkc5b5spajit8bm3se5o17qs13r.apps.googleusercontent.com</string>
+    <string name="facebook_app_id">1320923438822736</string>
+    <string name="facebook_client_token">53632a8e57dbfa8df1022503c4b116db</string>
+
+
+    <!--    we not change to chage -->
+
     <string name="app_name">WestEnd Calling</string>
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="skip">Skip</string>
@@ -119,10 +126,12 @@
     <string name="are_you_sure_vote">Are you sure you want to vote for</string>
     <string name="no_live_description">Voting opens at the end of the show where you will have 5 minutes to select your favourite performers. For more information on the competition, visit our website.</string>
     <string name="no_live_show">No show is live\nright now!</string>
-    <string name="facebook_app_id">1320923438822736</string>
-            <string name="allowNotification">Please allow notification permission from settings to receive App Notification.</string>
-    <string name="google_client_id">82053312497-8un8rlkc5b5spajit8bm3se5o17qs13r.apps.googleusercontent.com</string>
+    <string name="allowNotification">Please allow notification permission from settings to receive App Notification.</string>
     <string name="delete_account">Delete Account</string>
     <string name="delete">Delete</string>
     <string name="show_information">Show Information</string>
+
+    <string name="update">Update</string>
+    <string name="new_version_available">We\'ve made Nama even better! Update your app to get the best meditation experience.</string>
+
 </resources>

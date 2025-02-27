@@ -143,90 +143,90 @@ class LoginFragment : Fragment() {
         }
 
         binding.ivFacebook.setSafeOnClickListener {
-            signInFacebook()
+//            signInFacebook()
         }
     }
 
-    private fun signInFacebook() {
-        val loginManager: LoginManager = LoginManager.getInstance()
-        // disconnectFromFacebook()
-        loginManager.setLoginBehavior(LoginBehavior.WEB_ONLY)
-
-        loginManager.logInWithReadPermissions(
-            this,
-            listOf("public_profile", "email")
-        )
-
-        loginManager.registerCallback(mCallbackManager, object : FacebookCallback<LoginResult> {
-            override fun onSuccess(result: LoginResult) {
-
-                Timber.d("onSuccess: $result")
-                result.let {
-                    val request = GraphRequest.newMeRequest(
-                        it.accessToken
-                    ) { jsonObject, response ->
-                        jsonObject?.let { it ->
-                            try {
-                                val fbId = it.getString("id")
-                                val name =
-                                    "${it.getString("first_name")} ${it.optString("last_name")}"
-                                var email = it.optString("email")
-                                if (email.isNullOrEmpty()) email = "$fbId@facebook.com"
-                                val url = "http://graph.facebook.com/$fbId/picture?type=large"
-
-                                Timber.d("onSuccess: $jsonObject")
-
-                                /*   authViewModel.socialLogin(
-                                        email,
-                                        mDeviceUDID?:"",
-                                        mDeviceToken?:"",
-                                        name,
-                                        "",
-                                        fbId,
-                                        "",
-                                        "Facebook",
-                                        url
-                                    )
-*/
-                            } catch (e: Exception) {
-                                Timber.d("onSuccess: ")
-                                Global.showMessage(binding.root, e.localizedMessage)
-                            }
-
-                        }
-
-                    }
-
-                    val params = Bundle()
-                    params.putString(
-                        "fields",
-                        "id, first_name, last_name, email,gender, birthday, location"
-                    )
-
-
-                    request.parameters = params
-                    request.executeAsync()
-
-                }
-
-
-                /*  helper?.saveBoolean(PrefKeys.KEY_IS_USER_LOG_IN, true)
-                      Toast.makeText(this@LoginActivity, "Success", Toast.LENGTH_LONG).show()
-                      moveTo(MainActivity())*/
-
-            }
-
-            override fun onCancel() {
-                Toast.makeText(requireContext(), "cancel", Toast.LENGTH_LONG).show()
-
-            }
-
-            override fun onError(error: FacebookException) {
-                Toast.makeText(requireContext(), error.toString(), Toast.LENGTH_LONG).show()
-            }
-
-        })
-    }
+//    private fun signInFacebook() {
+//        val loginManager: LoginManager = LoginManager.getInstance()
+//        // disconnectFromFacebook()
+//        loginManager.setLoginBehavior(LoginBehavior.WEB_ONLY)
+//
+//        loginManager.logInWithReadPermissions(
+//            this,
+//            listOf("public_profile", "email")
+//        )
+//
+//        loginManager.registerCallback(mCallbackManager, object : FacebookCallback<LoginResult> {
+//            override fun onSuccess(result: LoginResult) {
+//
+//                Timber.d("onSuccess: $result")
+//                result.let {
+//                    val request = GraphRequest.newMeRequest(
+//                        it.accessToken
+//                    ) { jsonObject, response ->
+//                        jsonObject?.let { it ->
+//                            try {
+//                                val fbId = it.getString("id")
+//                                val name =
+//                                    "${it.getString("first_name")} ${it.optString("last_name")}"
+//                                var email = it.optString("email")
+//                                if (email.isNullOrEmpty()) email = "$fbId@facebook.com"
+//                                val url = "http://graph.facebook.com/$fbId/picture?type=large"
+//
+//                                Timber.d("onSuccess: $jsonObject")
+//
+//                                /*   authViewModel.socialLogin(
+//                                        email,
+//                                        mDeviceUDID?:"",
+//                                        mDeviceToken?:"",
+//                                        name,
+//                                        "",
+//                                        fbId,
+//                                        "",
+//                                        "Facebook",
+//                                        url
+//                                    )
+//*/
+//                            } catch (e: Exception) {
+//                                Timber.d("onSuccess: ")
+//                                Global.showMessage(binding.root, e.localizedMessage)
+//                            }
+//
+//                        }
+//
+//                    }
+//
+//                    val params = Bundle()
+//                    params.putString(
+//                        "fields",
+//                        "id, first_name, last_name, email,gender, birthday, location"
+//                    )
+//
+//
+//                    request.parameters = params
+//                    request.executeAsync()
+//
+//                }
+//
+//
+//                /*  helper?.saveBoolean(PrefKeys.KEY_IS_USER_LOG_IN, true)
+//                      Toast.makeText(this@LoginActivity, "Success", Toast.LENGTH_LONG).show()
+//                      moveTo(MainActivity())*/
+//
+//            }
+//
+//            override fun onCancel() {
+//                Toast.makeText(requireContext(), "cancel", Toast.LENGTH_LONG).show()
+//
+//            }
+//
+//            override fun onError(error: FacebookException) {
+//                Toast.makeText(requireContext(), error.toString(), Toast.LENGTH_LONG).show()
+//            }
+//
+//        })
+//    }
 
 
     private fun validateData() {
@@ -262,7 +262,9 @@ class LoginFragment : Fragment() {
     private fun signInGoogle() {
         mGoogleSignInClient?.signOut()
         val signInIntent = mGoogleSignInClient?.signInIntent
-        startActivityForResult(signInIntent, RC_SIGN_IN_GOOGLE)
+        if (signInIntent != null) {
+            startActivityForResult(signInIntent, RC_SIGN_IN_GOOGLE)
+        }
     }
 
     @Deprecated("Deprecated in Java")

@@ -59,36 +59,30 @@ private val navArgs : DashboardFragmentArgs by navArgs()
     }
 
     private fun setMenuItemClickListener() {
-        binding.bottomNavBar.setOnNavigationItemSelectedListener { menuItem ->
+        binding.bottomNavBar.setOnItemSelectedListener { menuItem ->
             when (menuItem.itemId) {
                 R.id.nav_home -> {
-                    navController.navigate(R.id.nav_home )
-                    return@setOnNavigationItemSelectedListener true
+                    navController.navigate(R.id.nav_home)
+                    true
                 }
                 R.id.nav_vote -> {
-                    val direction = NavBottomGraphDirections.actionGlobalNavVote("",false)
+                    val direction = NavBottomGraphDirections.actionGlobalNavVote("", false)
                     navController.navigate(direction)
-                    return@setOnNavigationItemSelectedListener true
+                    true
                 }
-                R.id.nav_result ->{
-                    navController.navigate(R.id.nav_result )
-                    return@setOnNavigationItemSelectedListener true
+                R.id.nav_result -> {
+                    navController.navigate(R.id.nav_result)
+                    true
                 }
-
-//                R.id.nav_profile ->{
-//                    navController.navigate(R.id.nav_profile )
-//                    return@setOnNavigationItemSelectedListener true
-//                }
-
-                // Handle other menu items if needed
-                else -> return@setOnNavigationItemSelectedListener false
+                else -> false
             }
         }
+
     }
 
 
     private fun setupBottomNavBar() {
-        binding.bottomNavBar.setItemIconTintList(null)
+        binding.bottomNavBar.itemIconTintList = null
         binding.bottomNavBar.setupWithNavController(navController)
     }
 

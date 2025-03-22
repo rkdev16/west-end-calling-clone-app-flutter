@@ -1,17 +1,38 @@
-<?xml version="1.0" encoding="utf-8"?>
-<menu xmlns:android="http://schemas.android.com/apk/res/android">
-<item  android:id="@+id/nav_home"
+<!--<?xml version="1.0" encoding="utf-8"?>-->
+<!--<menu xmlns:android="http://schemas.android.com/apk/res/android">-->
+<!--<item  android:id="@+id/nav_home"-->
+<!--        android:icon="@drawable/home_selector"-->
+<!--       android:title="@string/home" />-->
+<!--<item  android:id="@+id/nav_vote"-->
+<!--    android:icon="@drawable/vote_selector"-->
+<!--       android:title="@string/vote" />-->
+<!--<item  android:id="@+id/nav_result"-->
+<!--    android:icon="@drawable/result_selector"-->
+<!--       android:title="@string/result" />-->
+
+<!--&lt;!&ndash;<item  android:id="@+id/nav_profile"&ndash;&gt;-->
+<!--&lt;!&ndash;    android:icon="@drawable/profile_selector"&ndash;&gt;-->
+<!--&lt;!&ndash;       android:title="@string/profile" />&ndash;&gt;-->
+
+<!--</menu>-->
+
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/nav_home"
         android:icon="@drawable/home_selector"
-       android:title="@string/home" />
-<item  android:id="@+id/nav_vote"
-    android:icon="@drawable/vote_selector"
-       android:title="@string/vote" />
-<item  android:id="@+id/nav_result"
-    android:icon="@drawable/result_selector"
-       android:title="@string/result" />
+        android:title="@string/home"
+        app:showAsAction="ifRoom" />
 
-<!--<item  android:id="@+id/nav_profile"-->
-<!--    android:icon="@drawable/profile_selector"-->
-<!--       android:title="@string/profile" />-->
+    <item
+        android:id="@+id/nav_vote"
+        android:icon="@drawable/vote_selector"
+        android:title="@string/vote"
+        app:showAsAction="ifRoom" />
 
+    <item
+        android:id="@+id/nav_result"
+        android:icon="@drawable/result_selector"
+        android:title="@string/result"
+        app:showAsAction="ifRoom" />
 </menu>

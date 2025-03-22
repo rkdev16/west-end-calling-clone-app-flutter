@@ -34,7 +34,6 @@ import com.westendcalling.models.ShowDetailResModel
 import com.westendcalling.models.UserResModel
 import com.westendcalling.viewmodels.ShowsViewModel
 
-
 class VoteFragment : Fragment(),ContestantListAdapter.ISelectContestant {
 
 private lateinit var binding : FragmentVoteBinding
@@ -292,9 +291,9 @@ private var mContestantListAdapter : ContestantListAdapter?=null
 
         }
 
-        binding.btWestEnd.setSafeOnClickListener {
-            moveToBrowser(Constants.WEB_SITE_LINK)
-        }
+//        binding.btWestEnd.setSafeOnClickListener {
+//            moveToBrowser(Constants.WEB_SITE_LINK)
+//        }
 
         binding.btApply.setSafeOnClickListener {
             hideKeyboard(requireActivity().window, requireView())

@@ -82,6 +82,7 @@
     </com.google.android.material.card.MaterialCardView>
 
     <androidx.core.widget.NestedScrollView
+        android:id="@+id/nest_scroll_view"
         android:layout_width="0dp"
         android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -259,80 +260,17 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/gl_end"
         app:layout_constraintStart_toStartOf="@+id/gl_start"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toBottomOf="@+id/mcv_ticket">
 
 
-        <TextView
-            android:id="@+id/tv_no_live_header"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="16dp"
-            android:fontFamily="@font/poppins_semi_bold"
-            android:gravity="center"
-            android:includeFontPadding="false"
-            android:text="@string/no_live_show"
-            android:textColor="@color/black"
-            android:textSize="18sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.0"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/mcv_user_profile" />
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="200dp"
+            android:layout_height="200dp"
 
-        <TextView
-            android:id="@+id/tv_no_live_description"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="22dp"
-            android:layout_marginTop="12dp"
-            android:layout_marginEnd="22dp"
-            android:fontFamily="@font/poppins_regular"
-            android:gravity="center"
-            android:includeFontPadding="false"
-            android:text="@string/no_live_description"
-            android:textColor="@color/black"
-            android:textSize="14sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.0"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/mcv_user_profile" />
-
-        <Button
-            android:id="@+id/bt_west_end"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginStart="22dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="22dp"
-            app:backgroundTint="@null"
-            android:background="@drawable/button_gradient"
-            android:fontFamily="@font/poppins_semi_bold"
-            android:text="@string/west_end_calling"
-            android:textAppearance="@style/TextAppearance.MaterialComponents.Body2"
-            android:textColor="@color/white"
-            app:cornerRadius="8dp"
-            android:layout_marginBottom="16dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tv_date" />
+            android:src="@drawable/img_no_active_vote"/>
 
     </LinearLayout>
-    <Button
-        android:id="@+id/bt_vote"
-        android:layout_width="0dp"
-        android:layout_height="55dp"
-        android:fontFamily="@font/poppins_semi_bold"
-        android:text="@string/vote_here"
-        android:textAppearance="@style/TextAppearance.MaterialComponents.Body2"
-        android:textColor="@color/white"
-        app:cornerRadius="8dp"
-        app:backgroundTint="@null"
-        android:visibility="gone"
-        android:background="@drawable/button_gradient"
-        app:layout_constraintBottom_toBottomOf="@+id/rv_contestant"
-        app:layout_constraintEnd_toStartOf="@+id/gl_end"
-        app:layout_constraintStart_toStartOf="@+id/gl_start" />
+
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/gl_start"
@@ -351,6 +289,24 @@
 
       </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <Button
+        android:id="@+id/bt_vote"
+        android:layout_width="0dp"
+        android:layout_height="55dp"
+        android:layout_marginHorizontal="16dp"
+        android:background="@drawable/button_gradient"
+        android:fontFamily="@font/poppins_semi_bold"
+        android:text="@string/vote_here"
+        android:textAppearance="@style/TextAppearance.MaterialComponents.Body2"
+        android:textColor="@color/white"
+        android:visibility="gone"
+        app:cornerRadius="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+         />
+        />
     <ProgressBar
         android:id="@+id/progress_bar"
         android:layout_width="wrap_content"

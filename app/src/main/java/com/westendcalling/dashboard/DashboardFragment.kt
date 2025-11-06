@@ -47,7 +47,6 @@ private val navArgs : DashboardFragmentArgs by navArgs()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
         if (pref.isFromShowDetailScreen) {
             val direction = NavBottomGraphDirections.actionGlobalNavVote(navArgs.showId,true)
             navController.navigate(direction)
@@ -55,7 +54,6 @@ private val navArgs : DashboardFragmentArgs by navArgs()
         }
         setupBottomNavBar()
         setMenuItemClickListener()
-
     }
 
     private fun setMenuItemClickListener() {

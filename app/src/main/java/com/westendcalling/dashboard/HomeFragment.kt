@@ -18,7 +18,6 @@ import com.accountable.preference.PrefKeys
 import com.accountable.utils.Global
 import com.chirp.utils.InternetConnectivity
 import com.chirp.utils.extentions.hideKeyboard
-import com.chirp.utils.extentions.loadProfileFromUrl
 import com.chirp.utils.extentions.setSafeOnClickListener
 import com.chirp.utils.extentions.show
 import com.chirp.utils.extentions.showNoInternetDialog
@@ -36,17 +35,17 @@ import com.westendcalling.viewmodels.AuthViewModel
 import com.westendcalling.viewmodels.ShowsViewModel
 
 
-class HomeFragment : Fragment(),HomeShowAdapter.IShowInfo {
-    private lateinit var binding : FragmentHomeBinding
-    private var mHomeShowAdapter : HomeShowAdapter ?=null
-    private val showsViewModel : ShowsViewModel by viewModels()
-    private val authViewModel : AuthViewModel by viewModels()
-    private val mainNavController : NavController? by lazy { activity?.findNavController(R.id.nav_host_fragment) }
+class HomeFragment : Fragment(), HomeShowAdapter.IShowInfo {
+    private lateinit var binding: FragmentHomeBinding
+    private var mHomeShowAdapter: HomeShowAdapter? = null
+    private val showsViewModel: ShowsViewModel by viewModels()
+    private val authViewModel: AuthViewModel by viewModels()
+    private val mainNavController: NavController? by lazy { activity?.findNavController(R.id.nav_host_fragment) }
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-     mHomeShowAdapter = HomeShowAdapter()
+        mHomeShowAdapter = HomeShowAdapter()
         mHomeShowAdapter?.setonClickListener(this)
     }
 
@@ -54,7 +53,7 @@ class HomeFragment : Fragment(),HomeShowAdapter.IShowInfo {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        binding  = FragmentHomeBinding.inflate(inflater,container,false)
+        binding = FragmentHomeBinding.inflate(inflater, container, false)
         return binding.root
     }
 
@@ -62,19 +61,21 @@ class HomeFragment : Fragment(),HomeShowAdapter.IShowInfo {
     @RequiresApi(Build.VERSION_CODES.O)
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
-        binding.mcvUserProfile.background = ContextCompat.getDrawable(requireContext(),R.drawable.card_gradient)
+        binding.mcvUserProfile.background = ContextCompat.getDrawable(requireContext(), R.drawable.card_gradient)
         setUserData()
         updateDeviceToken()
         setupObserver()
-         getHomeShows()
+        getHomeShows()
         setupAdapter()
         setupClickListener()
-
     }
 
+
     private fun updateDeviceToken() {
-        authViewModel.updateFcmToken("Bearer ${pref.token}", pref.getStringValue(PrefKeys.KEY_PREF_DEVICE_FCM_TOKEN)?:"")
+        authViewModel.updateFcmToken(
+            "Bearer ${pref.token}",
+            pref.getStringValue(PrefKeys.KEY_PREF_DEVICE_FCM_TOKEN) ?: ""
+        )
     }
 
     private fun setUserData() {
@@ -96,27 +97,24 @@ class HomeFragment : Fragment(),HomeShowAdapter.IShowInfo {
         binding.tvRemainingVote.text = buildString {
             append(getString(R.string.vote_remaining))
             append(" ")
-            append(if(pref.user.vote_count == null) 0 else pref.user.vote_count )
+            append(if (pref.user.vote_count == null) 0 else pref.user.vote_count)
         }
     }
 
     private fun setupObserver() {
-        showsViewModel.getShowsObserver.observe(viewLifecycleOwner){
+        showsViewModel.getShowsObserver.observe(viewLifecycleOwner) {
             binding.progressBar.show(false)
             handleHomeShowsResponse(it)
-
         }
-        showsViewModel.getApplyTicketObserver.observe(viewLifecycleOwner){
+        showsViewModel.getApplyTicketObserver.observe(viewLifecycleOwner) {
             binding.progressBar.show(false)
             handleApplyTicketResponse(it)
         }
-
-
     }
 
     private fun handleApplyTicketResponse(it: CommonResModel<UserResModel>?) {
         it?.response?.let { response ->
-            if (response.success){
+            if (response.success) {
                 pref.user = response.userData
 
                 binding.tvRemainingVote.text = buildString {
@@ -125,9 +123,10 @@ class HomeFragment : Fragment(),HomeShowAdapter.IShowInfo {
                     append(pref.user.vote_count)
                 }
                 binding.etTicketCode.text.clear()
-                val builder = AlertDialog.Builder(requireContext(),R.style.CustomAlertDialog).create()
-                val view = layoutInflater.inflate(R.layout.custom_vote_dialog,null)
-                val  buttonOk = view.findViewById<Button>(R.id.bt_ok)
+                val builder =
+                    AlertDialog.Builder(requireContext(), R.style.CustomAlertDialog).create()
+                val view = layoutInflater.inflate(R.layout.custom_vote_dialog, null)
+                val buttonOk = view.findViewById<Button>(R.id.bt_ok)
                 builder.setView(view)
                 builder.setCancelable(true)
 
@@ -136,8 +135,8 @@ class HomeFragment : Fragment(),HomeShowAdapter.IShowInfo {
                 }
                 builder.setCanceledOnTouchOutside(false)
                 builder.show()
-            }else{
-                Global.showMessage(requireView(),response.message)
+            } else {
+                Global.showMessage(requireView(), response.message)
             }
 
         }
@@ -145,28 +144,28 @@ class HomeFragment : Fragment(),HomeShowAdapter.IShowInfo {
 
     private fun handleHomeShowsResponse(it: CommonResModel<ShowsResModel>?) {
         it?.response?.let { response ->
-        if (response.success){
-         if (response.shows.isEmpty()){
-             binding.ivNoData.show(true)
-             mHomeShowAdapter?.submitList(arrayListOf())
-         }else{
-             binding.ivNoData.show(false)
-             mHomeShowAdapter?.submitList(response.shows)
-         }
-        }else{
-            Global.showMessage(requireView(),response.message)
-        }
+            if (response.success) {
+                if (response.shows.isEmpty()) {
+                    binding.ivNoData.show(true)
+                    mHomeShowAdapter?.submitList(arrayListOf())
+                } else {
+                    binding.ivNoData.show(false)
+                    mHomeShowAdapter?.submitList(response.shows)
+                }
+            } else {
+                Global.showMessage(requireView(), response.message)
+            }
 
-        }?:run{
+        } ?: run {
             showSimpleDialog(
                 title = R.string.alert,
 
-                message =   if (it?.statusCode == 401) "Unauthenticated" else it?.message?:"",
-                positiveText =  if (it?.statusCode == 401) R.string.login else R.string.dismiss,
+                message = if (it?.statusCode == 401) "Unauthenticated" else it?.message ?: "",
+                positiveText = if (it?.statusCode == 401) R.string.login else R.string.dismiss,
                 isCancelable = false,
                 onResponse = {
-                    if (it?.statusCode == 401){
-                        pref.isUserLogin =false
+                    if (it?.statusCode == 401) {
+                        pref.isUserLogin = false
                         val direction = NavGraphDirections.actionGlobalLoginFragment()
                         mainNavController?.navigate(direction)
                     }
@@ -177,10 +176,10 @@ class HomeFragment : Fragment(),HomeShowAdapter.IShowInfo {
 
 
     private fun getHomeShows() {
-        if(InternetConnectivity.isConnected(requireContext())){
+        if (InternetConnectivity.isConnected(requireContext())) {
             binding.progressBar.show(true)
             showsViewModel.homeShows("Bearer ${pref.token}")
-        }else{
+        } else {
             showNoInternetDialog()
         }
     }
@@ -213,18 +212,18 @@ class HomeFragment : Fragment(),HomeShowAdapter.IShowInfo {
             if (InternetConnectivity.isConnected(requireContext())) {
                 binding.progressBar.show(true)
                 showsViewModel.applyTicket("Bearer ${pref.token}", ticketCode)
-         }else{
-            showNoInternetDialog()
-         }
-   }
+            } else {
+                showNoInternetDialog()
+            }
+        }
     }
 
-    override fun onShowInfo(position: Int,id : Int?) {
+    override fun onShowInfo(position: Int, id: Int?) {
         id?.let {
             val direction = NavBottomGraphDirections.actionGlobalShowsDetailFragment2(it.toString())
             findNavController().navigate(direction)
-          /*  val direction = NavGraphDirections.actionGlobalShowsDetailFragment(it.toString())
-            mainNavController?.navigate(direction)*/
+            /*  val direction = NavGraphDirections.actionGlobalShowsDetailFragment(it.toString())
+              mainNavController?.navigate(direction)*/
         }
 
     }

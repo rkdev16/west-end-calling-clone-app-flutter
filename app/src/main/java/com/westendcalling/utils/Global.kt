@@ -13,31 +13,31 @@ import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.os.Environment
 import android.provider.MediaStore
+import android.util.Log
 import android.view.Gravity
 import android.view.View
 import android.view.inputmethod.InputMethodManager
+import android.widget.ImageView
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
-import com.google.android.material.snackbar.Snackbar
-import java.io.File
-import java.io.IOException
-import java.text.SimpleDateFormat
-import java.util.*
-import android.util.Log
-import android.widget.ImageView
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.engine.DiskCacheStrategy
+import com.google.android.material.snackbar.Snackbar
 import com.westendcalling.R
-import okhttp3.MediaType
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
 import java.io.ByteArrayOutputStream
-import java.math.RoundingMode
-import java.text.DecimalFormat
+import java.io.File
+import java.io.IOException
 import java.text.ParseException
-import kotlin.collections.ArrayList
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
+import java.util.Random
+import java.util.TimeZone
 
 
 object Global {
@@ -55,7 +55,7 @@ object Global {
         return if (source.startsWith("https")) {
             source
         } else {
-          /*  ApiFactory.IMAGE_BASE_URL +*/ source
+            /*  ApiFactory.IMAGE_BASE_URL +*/ source
         }
     }
 
@@ -70,7 +70,7 @@ object Global {
 
 
         if (starSource.isNullOrEmpty() || endSource.isNullOrEmpty()) return "No Time Available"
-        val startDate = starSource
+        starSource
 
         // val formatter: DateTimeFormatter =
         //  DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.ENGLISH)
@@ -89,7 +89,10 @@ object Global {
         val minute = (timeDifference / (1000 * 60)).toInt()
         val seconds = (timeDifference / 1000).toInt()
 
-        Log.d("TAG", "getTimeDifference: timeDifference = $timeDifference , numDays  =$numDays ,hours = $hours ,minutes = $minute , seconds = $seconds")
+        Log.d(
+            "TAG",
+            "getTimeDifference: timeDifference = $timeDifference , numDays  =$numDays ,hours = $hours ,minutes = $minute , seconds = $seconds"
+        )
 
         return when {
             hours > 73 -> "${formatItemListingDate(starSource)}"
@@ -115,7 +118,8 @@ object Global {
 
         }
     }
-    fun formatDate(source:String) : String {
+
+    fun formatDate(source: String): String {
         return try {
             val date =
                 SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).parse(source)
@@ -155,7 +159,6 @@ object Global {
             else -> "${day}th"
         }
     }
-
 
 
     fun loadImageFile(
@@ -204,7 +207,7 @@ object Global {
         if (contentUri == null) return ""
         var path: String? = null
         val proj = arrayOf(MediaStore.MediaColumns.DATA)
-        val cursor: Cursor? = context.getContentResolver().query(contentUri, proj, null, null, null)
+        val cursor: Cursor? = context.contentResolver.query(contentUri, proj, null, null, null)
         cursor?.let {
             if (it.moveToFirst()) {
                 val column_index: Int = it.getColumnIndexOrThrow(MediaStore.MediaColumns.DATA)
@@ -212,18 +215,13 @@ object Global {
             }
             cursor.close()
         }
-
         return path
     }
-
 
     fun hideKeyboard(context: Context, view: View) {
         val imm = context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
         imm.hideSoftInputFromWindow(view.windowToken, 0)
     }
-
-
-
 
 
     fun hasFeatureCamera(context: Context): Boolean {
@@ -239,76 +237,83 @@ object Global {
                 context,
                 permission
             ) == PackageManager.PERMISSION_GRANTED)
-
         }
 
         return allGranted
     }
 
 
-/*
-
-    fun getGooglePlaceImageUrl(placeImgReference: String): String {
-        return "https://maps.googleapis.com/maps/api/place/photo?maxwidth=400&photo_reference=$placeImgReference&key=${Constants.API_KEY}"
-
-    }*/
-
+    /*
+        fun getGooglePlaceImageUrl(placeImgReference: String): String {
+            return "https://maps.googleapis.com/maps/api/place/photo?maxwidth=400&photo_reference=$placeImgReference&key=${Constants.API_KEY}"
+        }*/
 
     fun openLink(context: Context, url: String) {
         Intent(Intent.ACTION_VIEW, Uri.parse(url)).also {
             context.startActivity(it)
         }
-
     }
 
-
-
-
-
-
-
-    private fun  getDateTimeFromMillis(millis : Long,format : String){
-
-        val formatter:SimpleDateFormat = SimpleDateFormat(format,Locale.getDefault())
-
-       val calendar : Calendar = Calendar.getInstance()
-       calendar.timeInMillis = millis
-
-
-
-
+    private fun getDateTimeFromMillis(millis: Long, format: String) {
+        SimpleDateFormat(format, Locale.getDefault())
+        val calendar: Calendar = Calendar.getInstance()
+        calendar.timeInMillis = millis
     }
-
-
-
-
-
-
 
     fun prepareImagePart(partName: String, uri: Uri?, context: Context): MultipartBody.Part? {
-
-        if(uri ==null) return  null
+        if (uri == null) return null
         try {
             // val inputStream = context.contentResolver?.openInputStream(Uri.parse(uri))
             val inputStream = context.contentResolver?.openInputStream(uri)
             // Log.d("TAG", "prepareFilePart: input Stream = $inputStream")
             val bitmap = BitmapFactory.decodeStream(inputStream)
             val outputStream = ByteArrayOutputStream()
-            bitmap.compress(Bitmap.CompressFormat.JPEG,50,outputStream)
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 50, outputStream)
             //   val byteArray = getStreamByteFromImage(context, uri)
             val byteArray = outputStream.toByteArray()
 
             val requestBody =
                 byteArray.toRequestBody("file/*".toMediaTypeOrNull(), 0, byteArray.size)
 
-            return MultipartBody.Part.createFormData(partName, "accountable_${Random().nextInt(1000)}.jpg", requestBody
+            return MultipartBody.Part.createFormData(
+                partName, "accountable_${Random().nextInt(1000)}.jpg", requestBody
             )
-
 
         } catch (e: Exception) {
             Log.e("Exception", "prepareFilePart: exception = ${e.localizedMessage}")
             return null
+        }
+        //  val file = File(filePath)
+        //  val requestBody = saveBitmapToFile(file).asRequestBody("multipart/form-data".toMediaTypeOrNull())
+        //  return MultipartBody.Part.createFormData(partName, file.name, requestBody)
+    }
 
+    fun prepareMediaPart(partName: String, uri: String?, context: Context): MultipartBody.Part? {
+        if (uri == null) return null
+        try {
+            val inputFile = File(uri)
+            val uri = Uri.fromFile(inputFile)
+
+            val requestBody = context.contentResolver.openInputStream(uri)?.use { inputStream ->
+                val buffer = ByteArray(inputStream.available())
+                inputStream.read(buffer)
+                RequestBody.create("video/mp4".toMediaTypeOrNull(), buffer)
+            }
+            /* val contentResolver = context.contentResolver
+             val inputStream = contentResolver.openInputStream(uri)
+
+             val videoBytes = inputStream?.readBytes()*/
+
+            if (requestBody != null) {
+                return MultipartBody.Part.createFormData(partName, "video/mp4", requestBody)
+
+                // Use the video part in a Multipart request
+            }
+            return null
+
+        } catch (e: Exception) {
+            Log.e("Exception", "prepareFilePart: exception = ${e.localizedMessage}")
+            return null
         }
 
         //  val file = File(filePath)
@@ -316,44 +321,9 @@ object Global {
         //  return MultipartBody.Part.createFormData(partName, file.name, requestBody)
     }
 
- fun prepareMediaPart(partName: String, uri: String?, context: Context): MultipartBody.Part? {
-     if (uri == null) return null
-     try {
-         val inputFile = File(uri)
-         val uri = Uri.fromFile(inputFile)
 
-         val requestBody = context.contentResolver.openInputStream(uri)?.use { inputStream ->
-             val buffer = ByteArray(inputStream.available())
-             inputStream.read(buffer)
-             RequestBody.create("video/mp4".toMediaTypeOrNull(), buffer)
-         }
-        /* val contentResolver = context.contentResolver
-         val inputStream = contentResolver.openInputStream(uri)
-
-         val videoBytes = inputStream?.readBytes()*/
-
-         if (requestBody != null) {
-             return MultipartBody.Part.createFormData(partName, "video/mp4", requestBody)
-
-             // Use the video part in a Multipart request
-         }
-         return null
-
-
-     } catch (e: Exception) {
-         Log.e("Exception", "prepareFilePart: exception = ${e.localizedMessage}")
-         return null
-
-     }
-
-     //  val file = File(filePath)
-     //  val requestBody = saveBitmapToFile(file).asRequestBody("multipart/form-data".toMediaTypeOrNull())
-     //  return MultipartBody.Part.createFormData(partName, file.name, requestBody)
- }
-
-
-   fun shortSnackbar(view: View, message:String){
-        val snackbar : Snackbar = Snackbar.make(view,message,Snackbar.LENGTH_SHORT)
+    fun shortSnackbar(view: View, message: String) {
+        val snackbar: Snackbar = Snackbar.make(view, message, Snackbar.LENGTH_SHORT)
         snackbar.show()
     }
 

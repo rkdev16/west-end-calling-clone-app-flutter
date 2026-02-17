@@ -14,6 +14,7 @@ import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.app.ActivityCompat
+import androidx.core.view.ViewCompat
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import com.accountable.preference.PrefKeys
@@ -29,6 +30,9 @@ import com.google.android.play.core.appupdate.AppUpdateManagerFactory
 import com.google.android.play.core.install.model.AppUpdateType
 import com.google.android.play.core.install.model.UpdateAvailability
 import com.westendcalling.databinding.CheckForUpdateVersionDialogBinding
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+
 
 private const val PERMISSION_REQUEST_CODE = 112
 
@@ -71,10 +75,48 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
-//        FacebookSdk.sdkInitialize(getApplicationContext())
+
+        window.statusBarColor = getColor(android.R.color.transparent)
+
+        WindowCompat.getInsetsController(window, window.decorView)
+            .isAppearanceLightStatusBars = true
+
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
+
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+
+            view.setPadding(
+                systemBars.left,
+                systemBars.top,
+                systemBars.right,
+                systemBars.bottom
+            )
+
+            insets
+        }
+
+        val windowInsetsController = WindowCompat.getInsetsController(window, window.decorView)
+
+        // This makes Status Bar icons dark (for light backgrounds)
+        windowInsetsController.isAppearanceLightStatusBars = true
+
+        // ADD THIS: This makes the Navigation Gesture handle / Buttons dark
+        windowInsetsController.isAppearanceLightNavigationBars = true
+
+        // Ensure the bar itself is transparent so your background shows through
+        window.navigationBarColor = android.graphics.Color.TRANSPARENT
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            window.isNavigationBarContrastEnforced = false
+        }
+
         getFcmToken()
         if (Build.VERSION.SDK_INT > 32) {
             if (!shouldShowRequestPermissionRationale("112")){

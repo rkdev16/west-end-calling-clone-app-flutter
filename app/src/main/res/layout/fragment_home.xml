@@ -207,6 +207,7 @@
                 android:clipToPadding="false"
                 android:paddingTop="16dp"
                 android:visibility="visible"
+                tools:itemCount="1"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@+id/gl_end"

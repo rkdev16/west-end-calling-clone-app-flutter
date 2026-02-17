@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:context=".dashboard.DashboardFragment">
-
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/nav_host_fragment_dashboard"
@@ -19,24 +18,19 @@
         app:layout_constraintTop_toTopOf="parent"
         app:navGraph="@navigation/nav_bottom_graph" />
 
-
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottom_nav_bar"
         android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:visibility="visible"
-        app:labelVisibilityMode="labeled"
-        android:paddingBottom="4dp"
+        android:layout_height="64dp"
         android:background="@color/color_primary"
-        app:itemTextColor="@color/bottom_text_selector"
+        app:itemIconTint="@color/white"
+        app:itemTextColor="@color/white"
+        app:labelVisibilityMode="labeled"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:itemIconTint="@color/bottom_text_selector"
-        app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:menu="@menu/bottom_nav_bar">
+        app:menu="@menu/bottom_nav_bar" />
 
-    </com.google.android.material.bottomnavigation.BottomNavigationView>
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

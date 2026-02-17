@@ -62,6 +62,7 @@ class HomeFragment : Fragment(), HomeShowAdapter.IShowInfo {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.mcvUserProfile.background = ContextCompat.getDrawable(requireContext(), R.drawable.card_gradient)
+
         setUserData()
         updateDeviceToken()
         setupObserver()

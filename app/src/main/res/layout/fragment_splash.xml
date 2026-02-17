@@ -7,8 +7,9 @@
     tools:context=".fragments.SplashFragment">
 
     <ImageView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:id="@+id/iv_bg"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
         android:scaleType="centerCrop"
         android:src="@drawable/img_bg"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -17,19 +18,17 @@
         app:layout_constraintTop_toTopOf="parent"
         tools:ignore="contentDescription" />
 
-
- <pl.droidsonroids.gif.GifImageView
+    <pl.droidsonroids.gif.GifImageView
         android:id="@+id/iv_splash"
         android:layout_width="wrap_content"
-        android:layout_height="150dp"
-        android:scaleType="centerCrop"
+        android:layout_height="180dp"
+        android:scaleType="fitCenter"
         android:src="@drawable/westend"
         app:loopCount="1"
-        android:padding="40dp"
+        android:padding="20dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

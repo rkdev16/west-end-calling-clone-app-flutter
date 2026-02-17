@@ -29,14 +29,6 @@ private val navArgs : DashboardFragmentArgs by navArgs()
         navHostFragment.navController
     }
 
-    private val mainNavController : NavController? by lazy { activity?.findNavController(R.id.nav_host_fragment) }
-
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        requireActivity().window.clearFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS)
-    }
-
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -47,12 +39,14 @@ private val navArgs : DashboardFragmentArgs by navArgs()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        binding.bottomNavBar.setupWithNavController(navController)
+
+
         if (pref.isFromShowDetailScreen) {
             val direction = NavBottomGraphDirections.actionGlobalNavVote(navArgs.showId,true)
             navController.navigate(direction)
             pref.isFromShowDetailScreen = false
         }
-        setupBottomNavBar()
         setMenuItemClickListener()
     }
 
@@ -75,15 +69,7 @@ private val navArgs : DashboardFragmentArgs by navArgs()
                 else -> false
             }
         }
-
     }
-
-
-    private fun setupBottomNavBar() {
-        binding.bottomNavBar.itemIconTintList = null
-        binding.bottomNavBar.setupWithNavController(navController)
-    }
-
 
 
 }

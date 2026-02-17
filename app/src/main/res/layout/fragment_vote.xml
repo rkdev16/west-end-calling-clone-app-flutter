@@ -249,7 +249,7 @@
         app:layout_constraintStart_toStartOf="@+id/gl_start"
         app:layout_constraintTop_toBottomOf="@+id/tv_vote_description"
         app:layout_constraintVertical_bias="0.0"
-        tools:itemCount="4"
+        tools:itemCount="1"
         tools:listitem="@layout/adapter_contenstant_list" />
     <LinearLayout
         android:id="@+id/ll_no_live_show"
@@ -295,6 +295,7 @@
         android:layout_width="0dp"
         android:layout_height="55dp"
         android:layout_marginHorizontal="16dp"
+        android:layout_marginVertical="16dp"
         android:background="@drawable/button_gradient"
         android:fontFamily="@font/poppins_semi_bold"
         android:text="@string/vote_here"
@@ -306,7 +307,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
          />
-        />
     <ProgressBar
         android:id="@+id/progress_bar"
         android:layout_width="wrap_content"

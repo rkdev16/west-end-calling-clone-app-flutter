@@ -24,18 +24,18 @@ import com.westendcalling.models.CommonResModel
 import com.westendcalling.models.UserResModel
 import com.westendcalling.viewmodels.AuthViewModel
 
-
 private const val TAG ="SplashFragment"
 
 class SplashFragment : Fragment() {
     private lateinit var binding: FragmentSplashBinding
     private val authViewModel: AuthViewModel by viewModels()
-
+    private val handler = Handler(Looper.getMainLooper())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         requireActivity().window.addFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS)
+
     }
 
     override fun onCreateView(
@@ -48,19 +48,16 @@ class SplashFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
         setupObserver()
-
-        // get device id
         getDeviceId()
-
-//        moveToWelcomeScreen()
-
     }
 
     private fun setupObserver() {
-        authViewModel.getLoginUserObserver.observe(viewLifecycleOwner) {
-            handleLoginResponse(it)
+        authViewModel.getLoginUserObserver.observe(viewLifecycleOwner) { response ->
+            // Wait at least 2500ms before navigating, even if the data is ready
+            handler.postDelayed({
+                handleLoginResponse(response)
+            }, 2500)
         }
     }
 
@@ -105,22 +102,5 @@ class SplashFragment : Fragment() {
         }
     }
 
-
-    private fun moveToWelcomeScreen() {
-        Handler(Looper.getMainLooper()).postDelayed({
-            if (pref.isFirstVisit) {
-                val direction = NavGraphDirections.actionGlobalWelcomeScreenFragment()
-                findNavController().navigate(direction)
-
-            } else if (pref.isUserLogin) {
-                val direction = NavGraphDirections.actionGlobalDashboardFragment("1")
-                findNavController().navigate(direction)
-            } else {
-                val direction = NavGraphDirections.actionGlobalLoginFragment()
-                findNavController().navigate(direction)
-            }
-        }, 3000)
-
-    }
 
 }

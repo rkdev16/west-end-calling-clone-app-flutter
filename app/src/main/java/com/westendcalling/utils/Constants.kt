@@ -2,16 +2,15 @@ package com.accountable.utils
 
 object Constants {
     const val KEY_BEARER = "Bearer"
-    const val API_KEY = "AIzaSyAaVnz03Xmd1cZGKPcVcKFHg0rAX4o_BAs"
     const val IS_DEBUG = true
-        const val WEB_SITE_LINK = "https://www.westendcalling.co.uk"
-    const val FACEBOOK_LINK = "https://www.facebook.com/westendcalling"
-    const val INSTAGRAM_LINK = "https://www.instagram.com/westendcalling"
-    const val TWITTER_LINK = "https://accountable.appdeft.biz/api/terms-of-services"
-    const val YOU_TUBE_LINK = "https://www.youtube.com/channel/UCAnixxw-DvkWu9ZcT2StjyA"
-    const val TIK_TOK_LINK = "https://www.tiktok.com/"
-    const val PRIVACY_POLICY = "https://www.westendcalling.co.uk/copy-of-t-c"
-    const val TERMS_OF_SERVICE = "https://www.westendcalling.co.uk/termsandconditions"
+        const val WEB_SITE_LINK = ""
+    const val FACEBOOK_LINK = ""
+    const val INSTAGRAM_LINK = ""
+    const val TWITTER_LINK = ""
+    const val YOU_TUBE_LINK = ""
+    const val TIK_TOK_LINK = ""
+    const val PRIVACY_POLICY = ""
+    const val TERMS_OF_SERVICE = ""
 
 
 
